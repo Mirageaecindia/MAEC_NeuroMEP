@@ -33,7 +33,6 @@ import {
   drawBuildingFeeder,
   onPlanOf,
   sheetMapping,
-  resultOf,
   pfcRating,
   DisciplineSchema,
   typicalSet,
@@ -430,27 +429,6 @@ export function FloorSetupPage() {
   }
 
   /**
-   * Isolator / connection unit label (manager feedback, 7 Nov 2026): rating and poles, the
-   * equipment it feeds and its source. The rating is the breaker of the last Cable Size run
-   * ("- A" until sized or when out of date).
-   */
-  function loadPointLabel(e: (typeof onFloor)[number]): string[] | undefined {
-    if (e.kind !== 'isolator' && e.kind !== 'connection-unit') return undefined;
-    const found = resultOf(project, e.id);
-    const rating = found && !found.outOfDate ? found.result.device?.ratingA : undefined;
-    const poles = e.poles === 'SP' || e.poles === 'SPN' ? 'SP' : 'TP';
-    const fed = project.model.elements
-      .filter((x) => x.kind === 'equipment' && x.fedFromId === e.id)
-      .map((x) => x.tag);
-    const what = fed.length ? fed.join(', ') : e.description;
-    const source = fedFrom(e, project.model);
-    return [
-      `${rating ? `${rating} A` : '- A'} ${poles}${what ? ` · ${what}` : ''}`,
-      ...(source ? [`from ${source}`] : []),
-    ];
-  }
-
-  /**
    * PFC bank rating (10.15, user request 10 Nov 2026): live from the demand of the panel feeding
    * it, per demand category, at the target power factor (Lead override, else rule pack).
    */
@@ -481,7 +459,14 @@ export function FloorSetupPage() {
         image: symbols.get(itemOfElement(e)?.key ?? '') ?? null,
         scale: e.symbolScale,
         rotation: e.rotationDeg,
-        detail: loadPointLabel(e),
+        // The tag only (user request 29 Nov 2026: the rating / poles / source lines under load
+        // points crowded the plan; they stay in the tooltip and the Engineering Property).
+        ...(e.labelOffset && {
+          labelOffset: {
+            x: e.labelOffset.x / calibration.metresPerUnit,
+            y: e.labelOffset.y / calibration.metresPerUnit,
+          },
+        }),
         at: {
           x: e.position.x / calibration.metresPerUnit,
           y: e.position.y / calibration.metresPerUnit,
@@ -994,6 +979,19 @@ export function FloorSetupPage() {
                       type: 'moveElement',
                       id,
                       position: { x: at.x * m, y: at.y * m },
+                    });
+                  }}
+                  onMoveLabel={(id, offset) => {
+                    // Tag moved away from its symbol (drawing only, 29 Nov 2026); own layers only.
+                    const el = project.model.elements.find((x) => x.id === id);
+                    if (!calibration || !el || !editor.layers.includes(el.discipline)) return;
+                    const m = calibration.metresPerUnit;
+                    editor.dispatch({
+                      type: 'updateElement',
+                      id,
+                      patch: {
+                        labelOffset: offset ? { x: offset.x * m, y: offset.y * m } : undefined,
+                      },
                     });
                   }}
                 />

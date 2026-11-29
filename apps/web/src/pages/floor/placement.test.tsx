@@ -117,6 +117,44 @@ afterAll(() => {
 });
 
 describe('#TASK-12 placing components on Floor Setup (WBS 1.3.1)', () => {
+  it('drags a tag away from its symbol with a leader line; double-click puts it back (29 Nov 2026)', async () => {
+    const api = open(LEAD);
+    await planReady();
+    await userEvent.click(chip('DB'));
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 300, clientY: 300 });
+    await screen.findByRole('img', { name: 'DB-GF-01 (selected)' });
+    const tag = () =>
+      [...document.querySelectorAll('text.marker-tag')].find((t) =>
+        t.textContent?.startsWith('DB-GF-01'),
+      )!;
+    const at = () => {
+      const t = tag();
+      const px = parseFloat((t as SVGTextElement).style.fontSize);
+      return { x: Number(t.getAttribute('x')), y: Number(t.getAttribute('y')) - px * 0.35 };
+    };
+    const start = at();
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: start.x, clientY: start.y });
+    fireEvent.mouseMove(canvasArea(), { clientX: start.x + 120, clientY: start.y + 60 });
+    fireEvent.mouseUp(canvasArea());
+    await waitFor(() => expect(at().x).toBeCloseTo(start.x + 120, 0));
+    expect(document.querySelector('line.marker-leader')).not.toBeNull();
+    // The symbol stays where it was.
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(api.saveProject).toHaveBeenCalled());
+    let saved = api.saveProject.mock.calls.at(-1)![0];
+    expect(saved.model.elements[0]!.labelOffset!.x).toBeGreaterThan(0);
+    // Double-click the tag: back under the symbol, no leader line.
+    const moved = at();
+    fireEvent.doubleClick(canvasArea(), { clientX: moved.x, clientY: moved.y });
+    await waitFor(() => expect(document.querySelector('line.marker-leader')).toBeNull());
+    expect(at().x).toBeCloseTo(start.x, 0);
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => {
+      saved = api.saveProject.mock.calls.at(-1)![0];
+      expect(saved.model.elements[0]!.labelOffset).toBeUndefined();
+    });
+  });
+
   it('places an armed item with the next click and tags it automatically', async () => {
     const api = open(LEAD);
     await planReady();
@@ -814,7 +852,7 @@ describe('rotate, copy / paste, Replicate floor, floor names (user request 7 Nov
 });
 
 describe('Change type and isolator label (manager feedback, 7 Nov 2026)', () => {
-  it('changes an MDB to an SMDB keeping its feeders; an isolator shows poles, equipment and source', async () => {
+  it('changes an MDB to an SMDB keeping its feeders; the plan shows the tags only', async () => {
     const api = open(LEAD);
     await planReady();
     await userEvent.click(chip('MDB'));
@@ -838,16 +876,15 @@ describe('Change type and isolator label (manager feedback, 7 Nov 2026)', () => 
     fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 300, clientY: 300 });
     fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 600, clientY: 300 });
     await screen.findByRole('img', { name: /^Cable F/ });
-    // The isolator: "- A TP" until Cable Size, and its source.
-    expect(screen.getByText('- A TP')).toBeInTheDocument();
-    expect(screen.getByText('from MDB-GF-01')).toBeInTheDocument();
+    // The plan shows tags only: no rating / poles / source lines under the isolator (29 Nov 2026).
+    expect(screen.queryByText('- A TP')).not.toBeInTheDocument();
+    expect(screen.queryByText('from MDB-GF-01')).not.toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: 'Escape' });
     fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 300, clientY: 300 });
     const card = screen.getByRole('region', { name: 'Engineering Property' });
     await userEvent.selectOptions(within(card).getByLabelText('Name :'), 'SMDB');
     expect(await screen.findByRole('img', { name: /^SMDB-GF-01/ })).toBeInTheDocument();
-    expect(screen.getByText('from SMDB-GF-01')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(api.saveProject).toHaveBeenCalled());
     const saved = api.saveProject.mock.calls.at(-1)![0];

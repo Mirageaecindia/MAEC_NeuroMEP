@@ -483,6 +483,12 @@ export const SECTIONS: GuideSection[] = [
             Cable Size.
           </li>
           <li>
+            <Term>Tags</Term>: each component shows its tag under the symbol. Where symbols sit
+            close together, drag a tag away (your layers): a dashed line joins it to its symbol.
+            Double-click the tag to put it back. Ratings, poles and sources are in the tooltip and
+            the Engineering Property.
+          </li>
+          <li>
             <Term>Clone</Term> (Engineering Property of a selected component) copies the component
             and everything downstream of it - every board, load point and DB its feeders reach, on
             any floor, with linked equipment and meters - onto the floor you choose (floors with a

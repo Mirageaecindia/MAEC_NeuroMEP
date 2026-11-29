@@ -50,6 +50,8 @@ export interface PlanMarker {
   rotation?: number;
   /** Lines under the tag, e.g. an isolator's rating, poles, equipment and source (7 Nov 2026). */
   detail?: string[];
+  /** Tag moved away from the symbol: PDF units from its standard place (29 Nov 2026). */
+  labelOffset?: PdfPoint;
 }
 
 /** A cable drawn on the plan (#TASK-13): its tag and route in PDF points. */
@@ -132,6 +134,8 @@ export function PlanViewer(props: {
   /** Shift + drag on the empty plan: the components inside the box. */
   onSelectBox?: (ids: string[]) => void;
   onMove?: (id: string, at: PdfPoint) => void;
+  /** A tag dragged away from its symbol (offset in PDF units), or null = back under it. */
+  onMoveLabel?: (id: string, offset: PdfPoint | null) => void;
   /** Several selected components dragged together by `delta` (PDF units). */
   onMoveGroup?: (ids: string[], delta: PdfPoint) => void;
   /** Hover tooltip lines of a component or feeder (FR-36). */
@@ -199,6 +203,11 @@ export function PlanViewer(props: {
     group?: string[];
     start?: PdfPoint;
   } | null>(null);
+  /** A tag being dragged away from its symbol: its offset so far (PDF units). */
+  const labelDrag = useRef<{ id: string; start: PdfPoint; from: PdfPoint; moved: boolean } | null>(
+    null,
+  );
+  const [labelAt, setLabelAt] = useState<{ id: string; offset: PdfPoint } | null>(null);
   const [dragAt, setDragAt] = useState<{
     id: string;
     at: PdfPoint;
@@ -474,6 +483,37 @@ export function PlanViewer(props: {
           return Math.hypot(p.x - s.x, p.y - s.y) <= Math.max(HIT_PX, half(m));
         })
       : undefined;
+  /** Where a marker's tag is drawn on screen (centre of its text) and its size. */
+  const labelBox = (m: PlanMarker, offset = m.labelOffset) => {
+    const c = pdfToScreen(m.at, view, page!.transform);
+    const size = symbolPx * (m.scale ?? 1);
+    const tagPx = size * 0.31;
+    const o = offset
+      ? (() => {
+          const a = pdfToScreen(
+            { x: m.at.x + offset.x, y: m.at.y + offset.y },
+            view,
+            page!.transform,
+          );
+          return { x: a.x - c.x, y: a.y - c.y };
+        })()
+      : { x: 0, y: 0 };
+    return {
+      x: c.x + o.x,
+      y: c.y + size / 2 + tagPx * 0.75 + o.y,
+      w: Math.max(tagPx, m.tag.length * tagPx * 0.6),
+      h: tagPx * 1.2,
+      tagPx,
+    };
+  };
+  /** The marker whose tag is under a screen point (tags can be dragged, 29 Nov 2026). */
+  const hitLabel = (s: { x: number; y: number }) =>
+    page && props.onMoveLabel
+      ? markers.find((m) => {
+          const b = labelBox(m);
+          return Math.abs(s.x - b.x) <= b.w / 2 && Math.abs(s.y - b.y) <= b.h / 2;
+        })
+      : undefined;
   /** The selected component, when a screen point is on one of its corner handles. */
   const onHandle = (s: { x: number; y: number }) => {
     const m = markers.find((x) => x.id === props.selectedId);
@@ -531,6 +571,24 @@ export function PlanViewer(props: {
       if (corner) {
         e.preventDefault();
         setResizing({ id: corner.id, scale: corner.scale ?? 1 });
+        return;
+      }
+      // A tag: select its component and drag the tag away from the symbol.
+      // (the symbol's own square wins; its wider click radius does not cover its tag)
+      const onSymbol = markers.some((x) => {
+        const p = pdfToScreen(x.at, view, page.transform);
+        return Math.abs(p.x - s.x) <= half(x) && Math.abs(p.y - s.y) <= half(x);
+      });
+      const tagged = onSymbol ? undefined : hitLabel(s);
+      if (tagged && !(e.shiftKey || e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        props.onSelect?.(tagged.id);
+        labelDrag.current = {
+          id: tagged.id,
+          start: screenToPdf(s, view, page.transform),
+          from: tagged.labelOffset ?? { x: 0, y: 0 },
+          moved: false,
+        };
         return;
       }
       const m = hit(s);
@@ -612,6 +670,16 @@ export function PlanViewer(props: {
       const id = picking ? undefined : (hit(s)?.id ?? hitCable(s)?.id);
       setHovered(id ? { id, ...s } : null);
     } else setHovered(null);
+    if (labelDrag.current && page) {
+      const d = labelDrag.current;
+      const p = screenToPdf(local(e), view, page.transform);
+      d.moved = true;
+      setLabelAt({
+        id: d.id,
+        offset: { x: d.from.x + p.x - d.start.x, y: d.from.y + p.y - d.start.y },
+      });
+      return;
+    }
     if (drag.current && page) {
       drag.current.moved = true;
       setDragAt({
@@ -648,6 +716,9 @@ export function PlanViewer(props: {
       props.onSelectBox?.(inside.map((m) => m.id));
       setBox(null);
     }
+    if (labelDrag.current?.moved && labelAt) props.onMoveLabel?.(labelAt.id, labelAt.offset);
+    labelDrag.current = null;
+    setLabelAt(null);
     if (rotating && rotating.deg !== rotating.from) props.onRotate?.(rotating.id, rotating.deg);
     setRotating(null);
     if (resizing) props.onResize?.(resizing.id, resizing.scale);
@@ -862,6 +933,12 @@ export function PlanViewer(props: {
         ref={container}
         className={`viewer-canvas${picking || props.placing || props.cableMode ? ' picking' : ''}${panning ? ' panning' : ''}${overHandle || resizing ? ' resizing' : ''}${overRotate || rotating ? ' rotating' : ''}`}
         onMouseDown={onMouseDown}
+        onDoubleClick={(e) => {
+          // Double-click a moved tag: back under its symbol (29 Nov 2026).
+          if (!page) return;
+          const m = hitLabel(local(e));
+          if (m?.labelOffset) props.onMoveLabel?.(m.id, null);
+        }}
         onMouseMove={onMouseMove}
         onMouseUp={endPan}
         onMouseLeave={() => {
@@ -1046,15 +1123,60 @@ export function PlanViewer(props: {
                       transform={turn}
                     />
                   )}
-                  <text
-                    x={s.x}
-                    y={s.y + size / 2 + tagPx * 1.1}
-                    textAnchor="middle"
-                    className="marker-tag"
-                    style={{ fontSize: tagPx, strokeWidth: tagPx * 0.3 }}
-                  >
-                    {m.tag}
-                  </text>
+                  {(() => {
+                    const offset = labelAt?.id === m.id ? labelAt.offset : m.labelOffset;
+                    const moved = !!offset && (offset.x !== 0 || offset.y !== 0);
+                    const o = moved
+                      ? (() => {
+                          const a = pdfToScreen(m.at, view, page!.transform);
+                          const b = pdfToScreen(
+                            { x: m.at.x + offset!.x, y: m.at.y + offset!.y },
+                            view,
+                            page!.transform,
+                          );
+                          return { x: b.x - a.x, y: b.y - a.y };
+                        })()
+                      : { x: 0, y: 0 };
+                    const tx = s.x + o.x;
+                    const ty = s.y + size / 2 + tagPx * 1.1 + o.y;
+                    return (
+                      <>
+                        {moved && (
+                          <line
+                            className="marker-leader"
+                            {...(() => {
+                              // From the edge of the symbol towards the tag.
+                              const dx = tx - s.x;
+                              const dy = ty - tagPx * 0.35 - s.y;
+                              const k = Math.min(
+                                1,
+                                size / 2 / Math.max(Math.abs(dx), Math.abs(dy), 1),
+                              );
+                              return { x1: s.x + dx * k, y1: s.y + dy * k };
+                            })()}
+                            x2={tx}
+                            y2={ty - tagPx * 0.35}
+                            style={{ strokeWidth: Math.max(1, size * 0.03) }}
+                          />
+                        )}
+                        <text
+                          x={tx}
+                          y={ty}
+                          textAnchor="middle"
+                          className={`marker-tag${props.onMoveLabel ? ' movable' : ''}`}
+                          style={{ fontSize: tagPx, strokeWidth: tagPx * 0.3 }}
+                        >
+                          {m.tag}
+                          {props.onMoveLabel && (
+                            <title>
+                              Drag the tag to move it away from the symbol; double-click to put it
+                              back
+                            </title>
+                          )}
+                        </text>
+                      </>
+                    );
+                  })()}
                   {m.detail?.map((line, i) => (
                     <text
                       key={i}

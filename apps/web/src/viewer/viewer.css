@@ -296,3 +296,13 @@ polyline.focus-flash {
     animation: none;
   }
 }
+
+/* Tags moved away from their symbol (29 Nov 2026): a thin leader line back to the symbol. */
+.marker-leader {
+  stroke: #1d4ed8;
+  stroke-dasharray: 4 3;
+  opacity: 0.8;
+}
+.marker-tag.movable {
+  cursor: move;
+}

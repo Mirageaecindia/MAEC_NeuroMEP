@@ -71,6 +71,11 @@ const base = {
   symbolScale: z.number().min(0.5).max(4).optional(),
   /** Rotation of the symbol on the plan, degrees clockwise (drawing only; 7 Nov 2026). */
   rotationDeg: z.number().min(0).lt(360).optional(),
+  /**
+   * The tag moved away from its symbol (metres from the standard place under it; drawing only,
+   * a leader line joins them; user request 29 Nov 2026). Absent = under the symbol.
+   */
+  labelOffset: ModelPointSchema.optional(),
   /** Location / room; may be suggested from the nearest PDF text label. */
   location: z.string(),
   discipline: DisciplineSchema,

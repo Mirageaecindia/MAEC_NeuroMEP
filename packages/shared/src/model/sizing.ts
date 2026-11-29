@@ -80,6 +80,7 @@ export function inputsKey(p: Project): string {
       } = e as Element & {
         position?: unknown;
         rotationDeg?: unknown;
+        labelOffset?: unknown;
         symbolScale?: unknown;
         description?: unknown;
         location?: unknown;
@@ -88,6 +89,7 @@ export function inputsKey(p: Project): string {
         position: _p,
         symbolScale: _s,
         rotationDeg: _r,
+        labelOffset: _lo,
         description: _d,
         location: _l,
         ...inputs
