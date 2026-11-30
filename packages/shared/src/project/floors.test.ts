@@ -3,6 +3,7 @@ import { FIXED_NOW, sequentialIds } from '../testing.js';
 import { createEmptyProject } from './factory.js';
 import {
   applyRegistryChange,
+  upperFloorName,
   floorSlots,
   floorTags,
   generateRegistry,
@@ -166,5 +167,14 @@ describe('ground levels, podiums and the typical set (12.1, user request 7 Nov 2
     const tenth = floors.find((f) => f.code === '2')!;
     const set = typicalSet({ floors, mechanicalFloorIds: [tenth.id, null, null] });
     expect(set.map((f) => f.code)).toEqual(['1', '3', '4']);
+  });
+});
+
+describe('upperFloorName (words for every floor, 30 Nov 2026)', () => {
+  it('names floors beyond twenty in words', () => {
+    expect(upperFloorName(20)).toBe('Twentieth Floor');
+    expect(upperFloorName(21)).toBe('Twenty-First Floor');
+    expect(upperFloorName(30)).toBe('Thirtieth Floor');
+    expect(upperFloorName(45)).toBe('Forty-Fifth Floor');
   });
 });

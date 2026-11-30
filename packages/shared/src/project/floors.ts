@@ -43,9 +43,35 @@ const ORDINALS = [
   'Twentieth',
 ];
 
-/** "First Floor", "Second Floor" ... as in the Building tab (Figma); "Floor 21" beyond twenty. */
-export const upperFloorName = (n: number) =>
-  n >= 1 && n <= ORDINALS.length ? `${ORDINALS[n - 1]} Floor` : `Floor ${n}`;
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+const TENTHS = [
+  '',
+  '',
+  'Twentieth',
+  'Thirtieth',
+  'Fortieth',
+  'Fiftieth',
+  'Sixtieth',
+  'Seventieth',
+  'Eightieth',
+  'Ninetieth',
+];
+
+/** Ordinal in words: 1 First ... 21 Twenty-First ... 99; "Hundredth" and beyond in words too. */
+export function ordinalWord(n: number): string {
+  if (n >= 1 && n <= ORDINALS.length) return ORDINALS[n - 1]!;
+  if (n < 100) {
+    const t = Math.floor(n / 10);
+    const u = n % 10;
+    return u === 0 ? TENTHS[t]! : `${TENS[t]}-${ORDINALS[u - 1]}`;
+  }
+  if (n === 100) return 'Hundredth';
+  if (n < 200) return `Hundred and ${ordinalWord(n - 100)}`;
+  return `${n}th`;
+}
+
+/** "First Floor", "Second Floor" ... "Twenty-First Floor": words for every floor (30 Nov 2026). */
+export const upperFloorName = (n: number) => (n >= 1 ? `${ordinalWord(n)} Floor` : `Floor ${n}`);
 
 interface FloorSlot {
   code: string;

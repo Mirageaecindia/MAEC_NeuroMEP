@@ -299,6 +299,9 @@ a {
   border-radius: var(--radius-lg);
   padding: 20px;
   width: min(480px, calc(100vw - 32px));
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
   /* The same text wherever a dialog opens (23 Nov 2026): one opened from the Building Summary
      took on that panel's 9 px text. */
@@ -322,7 +325,13 @@ a {
   margin: 6px 0;
   padding-left: 20px;
 }
+.modal-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
 .modal-actions {
+  flex: 0 0 auto;
   display: flex;
   justify-content: flex-end;
   gap: 8px;

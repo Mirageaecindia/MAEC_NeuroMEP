@@ -247,7 +247,8 @@ export function Modal(props: {
     >
       <div className="modal" role="dialog" aria-modal="true" aria-labelledby={id}>
         <h2 id={id}>{props.title}</h2>
-        {props.children}
+        {/* The content scrolls; title and buttons stay in view (30 Nov 2026). */}
+        <div className="modal-body">{props.children}</div>
         <div className="modal-actions">{props.actions}</div>
       </div>
     </div>
