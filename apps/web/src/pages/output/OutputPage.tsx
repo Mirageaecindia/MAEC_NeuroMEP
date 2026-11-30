@@ -223,12 +223,11 @@ export function OutputPage() {
     missing.length === 0 &&
     !busy;
 
-  /** The last Download stopped on E3101: offer the draft (30 Nov 2026). */
-  const [blocked, setBlocked] = useState(false);
+  /** Download as draft, chosen in the format dropdown (30 Nov 2026). */
+  const [asDraft, setAsDraft] = useState(false);
 
   async function download(draft = false) {
     setBusy(true);
-    setBlocked(false);
     try {
       // Cable Size runs before every export (FR-21), on the whole project.
       const run = await cableSize.run({ kind: 'project' }, 'the whole project');
@@ -240,12 +239,11 @@ export function OutputPage() {
       // Draft (user decision 30 Nov 2026): downloads anyway, marked on every sheet and row.
       if (problems.length && !draft) {
         notice(
-          `E3101 Export blocked - ${problems.slice(0, 3).join('; ')}${problems.length > 3 ? ` and ${problems.length - 3} more` : ''}. Fix them, then download again - or use Download as draft.`,
+          `E3101 Export blocked - ${problems.slice(0, 3).join('; ')}${problems.length > 3 ? ` and ${problems.length - 3} more` : ''}. Fix them, then download again - or choose Draft in the format list.`,
         );
-        setBlocked(true);
         return;
       }
-      const isDraft = draft && problems.length > 0;
+      const isDraft = draft;
       const f = FORMATS[format];
       const base = safeFileName(project.details.name) || 'NeuroMEP';
       const saved: string[] = [];
@@ -364,12 +362,22 @@ export function OutputPage() {
         <div className="download-row">
           <select
             aria-label="Format"
-            value={format}
-            onChange={(e) => setFormat(e.target.value as Format)}
+            value={`${format}${asDraft ? ':draft' : ''}`}
+            title="Draft: schedules download even with problems, marked DRAFT - NOT FOR CONSTRUCTION"
+            onChange={(e) => {
+              const [f, d] = e.target.value.split(':');
+              setFormat(f as Format);
+              setAsDraft(d === 'draft');
+            }}
           >
             {(Object.keys(FORMATS) as Format[]).map((k) => (
               <option key={k} value={k}>
                 {FORMATS[k].label}
+              </option>
+            ))}
+            {(Object.keys(FORMATS) as Format[]).map((k) => (
+              <option key={`${k}:draft`} value={`${k}:draft`}>
+                {FORMATS[k].label} - Draft
               </option>
             ))}
           </select>
@@ -383,20 +391,10 @@ export function OutputPage() {
                   ? `Fill in before download: ${missing.slice(0, 4).join('; ')}${missing.length > 4 ? ' …' : ''}`
                   : 'Tick a report in the Report Library'
             }
-            onClick={() => void download()}
+            onClick={() => void download(asDraft)}
           >
-            {busy ? 'Preparing…' : 'Download'}
+            {busy ? 'Preparing…' : asDraft ? 'Download draft' : 'Download'}
           </button>
-          {blocked && schedules.length > 0 && (
-            <button
-              className="btn download-btn"
-              disabled={!canDownload}
-              title="Schedules with problems, every sheet marked DRAFT - NOT FOR CONSTRUCTION and each failing row named in its remarks"
-              onClick={() => void download(true)}
-            >
-              Download as draft
-            </button>
-          )}
         </div>
       }
       toolbar={

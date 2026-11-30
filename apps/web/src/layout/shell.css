@@ -6,6 +6,8 @@
 }
 .sidebar {
   width: 176px;
+  min-width: 0;
+  overflow: hidden;
   flex: none;
   background: var(--surface);
   border-right: 1px solid var(--border);
@@ -386,4 +388,32 @@
 .save-status.saved span {
   color: #15803d;
   font-weight: 700;
+}
+
+/* Drag handle on the left panel's right edge (30 Nov 2026). */
+.sidebar-resizer {
+  flex: none;
+  width: 6px;
+  margin-left: -3px;
+  margin-right: -3px;
+  z-index: 2;
+  cursor: col-resize;
+  position: relative;
+}
+.sidebar-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 36px;
+  transform: translate(-50%, -50%);
+  border-radius: 2px;
+  background: #9ca3af;
+  opacity: 0.6;
+}
+.sidebar-resizer:hover::after,
+.sidebar-resizer.dragging::after {
+  background: var(--primary, #2563eb);
+  opacity: 1;
 }

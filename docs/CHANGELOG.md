@@ -4,6 +4,7 @@ Record every change to the design document, CLAUDE.md decisions or reference dat
 
 | Date | Version | Change | Affects |
 |---|---|---|---|
+| 2026-11-30 | Web (user request) | Draft moved into the Output format list (Excel / PDF / Excel - Draft / PDF - Draft; the button reads Download draft), no separate button. Left panel resizable on every page by dragging its right edge (140-480 px, remembered per browser). | web, guide |
 | 2026-11-30 | Output (user decision, amends FR-21) | Download as draft: after E3101 blocks the schedules, a second button saves them anyway as `<project>_Schedules_DRAFT_v<n>` (Excel / PDF), every sheet headed DRAFT - NOT FOR CONSTRUCTION and each failing / not-calculated row's problem in its remarks. Normal Download unchanged. | web, guide |
 | 2026-11-30 | Shared (user request) | Projects saved earlier with default floor names "Floor 21" ... are renamed in words ("Twenty-First Floor") when loaded; names the Lead typed are kept. | shared |
 | 2026-11-30 | Web + shared (user request) | Every dialog scrolls its content with the title and buttons kept in view (floor plan matching on tall buildings showed no Upload / Cancel); upper floors named in words throughout (Twenty-First Floor ...) instead of switching to "Floor 21". | web, shared |

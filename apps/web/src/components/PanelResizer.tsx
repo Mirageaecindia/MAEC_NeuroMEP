@@ -36,7 +36,11 @@ export function PanelResizer(props: {
   min: number;
   max: number;
   onWidth: (w: number) => void;
+  /** The panel is on the left of the handle (the page's left panel, 30 Nov 2026). */
+  side?: 'left' | 'right';
+  className?: string;
 }) {
+  const sign = props.side === 'left' ? -1 : 1;
   const start = useRef<{ x: number; width: number } | null>(null);
   const [dragging, setDragging] = useState(false);
   useEffect(() => {
@@ -44,7 +48,8 @@ export function PanelResizer(props: {
     const move = (e: MouseEvent) => {
       if (!start.current) return;
       // Dragging left widens the panel.
-      props.onWidth(start.current.width + start.current.x - e.clientX);
+      // Dragging towards the main area widens the panel.
+      props.onWidth(start.current.width + sign * (start.current.x - e.clientX));
     };
     const up = () => {
       start.current = null;
@@ -56,16 +61,16 @@ export function PanelResizer(props: {
       window.removeEventListener('mousemove', move);
       window.removeEventListener('mouseup', up);
     };
-  }, [dragging, props]);
+  }, [dragging, props, sign]);
   const onKey = (e: KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') props.onWidth(props.width + 16);
-    else if (e.key === 'ArrowRight') props.onWidth(props.width - 16);
+    if (e.key === 'ArrowLeft') props.onWidth(props.width + 16 * sign);
+    else if (e.key === 'ArrowRight') props.onWidth(props.width - 16 * sign);
     else return;
     e.preventDefault();
   };
   return (
     <div
-      className={`panel-resizer${dragging ? ' dragging' : ''}`}
+      className={`panel-resizer${props.className ? ` ${props.className}` : ''}${dragging ? ' dragging' : ''}`}
       role="separator"
       aria-orientation="vertical"
       aria-label={props.label}

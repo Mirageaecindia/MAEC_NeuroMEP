@@ -11,6 +11,7 @@ import {
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth, useUser } from '../auth/AuthContext';
 import { Icons } from './icons';
+import { PanelResizer, usePanelWidth } from '../components/PanelResizer';
 import './shell.css';
 
 /** Top tabs (Figma, A-03). `path` is relative to the open project; null = no project needed. */
@@ -120,6 +121,8 @@ export function Shell(props: {
   const { signOut } = useAuth();
   const navigate = useNavigate();
   const [theme, setTheme] = useTheme();
+  // The left panel widens / narrows by dragging its edge (user request 30 Nov 2026).
+  const leftPanel = usePanelWidth('left', 176, 140, 480);
   const [toolbarHidden, setToolbarHidden] = useToolbarHidden();
   const reached = useContext(ReachedTabContext);
   // Tabs open in order (A-12): earlier tabs any time, later ones only through Next.
@@ -147,7 +150,7 @@ export function Shell(props: {
   return (
     <>
       <div className="shell">
-        <aside className="sidebar">
+        <aside className="sidebar" style={{ width: leftPanel.width }}>
           <NavLink to="/projects" className="brand" title="All projects">
             <span className="brand-name">
               {Icons.logo()}
@@ -173,6 +176,15 @@ export function Shell(props: {
             </div>
           </div>
         </aside>
+        <PanelResizer
+          label="Resize the left panel"
+          side="left"
+          className="sidebar-resizer"
+          width={leftPanel.width}
+          min={leftPanel.min}
+          max={leftPanel.max}
+          onWidth={leftPanel.setWidth}
+        />
         <div className="main">
           <header className="topbar">
             <nav className="tabs" aria-label="Pages">
