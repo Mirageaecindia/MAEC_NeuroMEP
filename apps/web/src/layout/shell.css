@@ -90,7 +90,7 @@
 .download-row .download-btn {
   /* Its own size, not the rest of the row, when the panel is widened (30 Nov 2026). */
   flex: 0 0 auto;
-  width: auto;
+  width: 136px;
   padding: 0 14px;
 }
 .pill-tabs {
