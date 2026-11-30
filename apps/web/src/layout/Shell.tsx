@@ -8,7 +8,6 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { CSSProperties } from 'react';
 import { NavLink, useLocation, useNavigate } from 'react-router';
 import { useAuth, useUser } from '../auth/AuthContext';
 import { Icons } from './icons';
@@ -124,11 +123,6 @@ export function Shell(props: {
   const [theme, setTheme] = useTheme();
   // The left panel widens / narrows by dragging its edge (user request 30 Nov 2026).
   const leftPanel = usePanelWidth('left', 176, 140, 480);
-  // Everything in it scales with the width (30 Nov 2026): wider = larger text, not just a longer
-  // Download button.
-  const zoom = leftPanel.width / 176;
-  // Height divided by the zoom so the scaled contents fill the panel exactly (footer at the bottom).
-  const leftZoom = { zoom, height: `${100 / zoom}%` } as CSSProperties;
   const [toolbarHidden, setToolbarHidden] = useToolbarHidden();
   const reached = useContext(ReachedTabContext);
   // Tabs open in order (A-12): earlier tabs any time, later ones only through Next.
@@ -157,30 +151,28 @@ export function Shell(props: {
     <>
       <div className="shell">
         <aside className="sidebar" style={{ width: leftPanel.width }}>
-          <div className="sidebar-scaled" style={leftZoom}>
-            <NavLink to="/projects" className="brand" title="All projects">
-              <span className="brand-name">
-                {Icons.logo()}
-                <span>
-                  Neuro<span className="brand-accent">MEP</span>
-                </span>
+          <NavLink to="/projects" className="brand" title="All projects">
+            <span className="brand-name">
+              {Icons.logo()}
+              <span>
+                Neuro<span className="brand-accent">MEP</span>
               </span>
-              <span className="brand-tagline">DESIGN. VALIDATE. DELIVER.</span>
-            </NavLink>
-            <hr className="sidebar-rule" />
-            <div className="sidebar-body">{props.sidebar}</div>
-            <div className="sidebar-footer">
-              {props.sidebarFooter}
-              <div className="appearance">
-                <span>Appearance</span>
-                <button
-                  className="theme-toggle"
-                  aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                >
-                  {theme === 'dark' ? '☾' : '☀'}
-                </button>
-              </div>
+            </span>
+            <span className="brand-tagline">DESIGN. VALIDATE. DELIVER.</span>
+          </NavLink>
+          <hr className="sidebar-rule" />
+          <div className="sidebar-body">{props.sidebar}</div>
+          <div className="sidebar-footer">
+            {props.sidebarFooter}
+            <div className="appearance">
+              <span>Appearance</span>
+              <button
+                className="theme-toggle"
+                aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              >
+                {theme === 'dark' ? '☾' : '☀'}
+              </button>
             </div>
           </div>
         </aside>
