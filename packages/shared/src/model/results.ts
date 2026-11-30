@@ -99,6 +99,19 @@ export const ElementResultSchema = z.object({
       faultRatingKa: z.number().positive().nullable(),
       /** The type the default logic gives, when the engineer chose another (A-34, W2004). */
       defaultType: z.enum(['MCB', 'MCCB', 'ACB']).optional(),
+      /** Tier of the panel the breaker sits in (A-38). */
+      tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+      /** The incoming device of the panel this feeder supplies (A-38). */
+      incomer: z
+        .object({
+          type: z.enum(['MCCB', 'ACB', 'Isolator']),
+          ratingA: z.number().positive(),
+          /** Breaking capacity, or the 1 s short-time withstand of an isolator (kA). */
+          faultRatingKa: z.number().positive(),
+          withstand: z.boolean(),
+          tier: z.union([z.literal(1), z.literal(2), z.literal(3)]).nullable(),
+        })
+        .optional(),
     })
     .nullable(),
   /** Connected and maximum-demand load (kW) per phase. */

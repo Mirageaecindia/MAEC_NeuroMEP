@@ -292,6 +292,14 @@ export const ERROR_CATALOGUE = [
     true,
   ),
   e(
+    'W2005',
+    'Fault level above the tier fault duty',
+    'warning',
+    'Ik"max where the breaker or incomer sits is above the fault duty of its panel tier (50 / 36 / 25 kA; Emaar tier 2 outgoing 25 kA) - for example a large transformer close to the panel.',
+    'Check the panel with the engineer: a higher breaking capacity or a different arrangement may be needed. The tier value is kept.',
+    true,
+  ),
+  e(
     'E2101',
     'Cable size outside the table',
     'blocks',

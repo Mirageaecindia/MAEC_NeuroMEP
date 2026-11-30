@@ -374,6 +374,11 @@
   ],
   "devices": {
     "note": "Generic breakers until the manufacturer catalogue arrives (OI-03): no trip-unit Im, curves, I2t or ambient derating - checks needing them show Device data required (W2402). User decision 27 Nov 2026: no MCBs (MCCB below 800 A, ACB from 800 A, PFC banks always MCCB) and the smallest rating is 20 A (a lower current still gets 20 A).",
+    "faultDutyTiers": {
+      "note": "Manager's rule (30 Nov 2026, A-38): tier 1 = first panel after the transformer (LV panel / MDB) 50 kA; tier 2 = panels fed from tier 1 36 kA (35 kA asked, 36 kA is the breaker value), Emaar: tier 2 incomer 36 kA, outgoing 25 kA; tier 3 = everything beyond 25 kA. By position, not by panel type.",
+      "uae": { "tier1": 50, "tier2Incomer": 36, "tier2Outgoing": 36, "tier3": 25 },
+      "emaar": { "tier1": 50, "tier2Incomer": 36, "tier2Outgoing": 25, "tier3": 25 }
+    },
     "breakerRatingsA": [
       20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 225, 250, 300, 320, 350, 400, 500,
       630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000, 5000, 6300, 8000, 10000

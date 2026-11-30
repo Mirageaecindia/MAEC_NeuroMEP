@@ -297,16 +297,28 @@ export function boardSchedule(
     .sort((a, b) => Number(a.to.port === 'standby') - Number(b.to.port === 'standby'));
   const riser = risers.findIndex((r) => r.feeds.includes(board.id));
   const incomers = inCables.map((c, i): ScheduleRow => {
-    const { cols, pending: wait, problem } = feederColumns(p, c, length, key);
+    const { cols, pending: wait, problem, result } = feederColumns(p, c, length, key);
     pending ||= wait;
+    // A-38: the panel's own incoming device (rating, type, tier fault duty), not the breaker at
+    // the panel above; an isolator's kA is its 1 s short-time withstand.
+    const inc = result?.device?.incomer;
+    const remark = [
+      c.to.port === 'standby' ? `Standby from ${tagOf(c.from.elementId) ?? '?'}` : '',
+      inc
+        ? `${inc.type}${inc.withstand ? ` - ${inc.faultRatingKa} kA short-time withstand (1 s)` : ''}`
+        : '',
+    ]
+      .filter(Boolean)
+      .join('; ');
     return {
       problem,
       feeder: inCables.length > 1 ? `INCOMER ${i + 1}` : 'INCOMER',
       wayNo: '-',
       poles: polesOf(board),
       ...cols,
+      ...(inc ? { breakerA: inc.ratingA, faultDutyKa: inc.faultRatingKa } : {}),
       ...loadColumns(p, s),
-      remarks: c.to.port === 'standby' ? `Standby from ${tagOf(c.from.elementId) ?? '?'}` : '',
+      remarks: remark,
       meters: metersOn(elements, board.id),
       childId: null,
     };
@@ -340,14 +352,8 @@ export function boardSchedule(
     .sort((a, b) => a.circuitRef.localeCompare(b.circuitRef, undefined, { numeric: true }))
     .map((c): ScheduleRow => {
       const child = elements.find((e) => e.id === c.to.elementId);
-      const { cols, pending: wait, problem, result } = feederColumns(p, c, length, key);
+      const { cols, pending: wait, problem } = feederColumns(p, c, length, key);
       pending ||= wait;
-      // A PFC bank is fed through an MCCB; an ACB only when the fault level is above every MCCB
-      // breaking capacity - said in the remarks (user decision 27 Nov 2026).
-      const acb =
-        child?.kind === 'pfc-bank' && result?.device?.type === 'ACB'
-          ? `Breaker changed to ACB: fault level ${result.values.ikMaxKa?.toFixed(2) ?? '-'} kA is above the highest MCCB breaking capacity (65 kA)`
-          : '';
       return {
         problem,
         feeder: child?.tag ?? '?',
@@ -355,7 +361,7 @@ export function boardSchedule(
         poles: polesOf(child),
         ...cols,
         ...loadColumns(p, summaries.get(c.to.elementId)),
-        remarks: [remarksOf(child, elements), acb].filter(Boolean).join('; '),
+        remarks: remarksOf(child, elements),
         meters: metersOn(elements, child?.id),
         childId: child?.id ?? null,
       };

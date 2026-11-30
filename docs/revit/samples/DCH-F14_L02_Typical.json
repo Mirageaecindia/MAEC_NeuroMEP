@@ -227,7 +227,7 @@
           "type": "MCCB",
           "ratingA": 200,
           "poles": "4P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 50
         },
         "cable": {
           "runs": 1,
@@ -262,7 +262,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 33.69 kA, ip 74.45 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 33.69 kA, ip 74.45 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -375,7 +375,7 @@
           "type": "MCCB",
           "ratingA": 100,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 50
         },
         "cable": {
           "runs": 1,
@@ -410,7 +410,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 27.01 kA, ip 48.94 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 27.01 kA, ip 48.94 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -680,7 +680,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -883,7 +883,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1086,7 +1086,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1289,7 +1289,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1492,7 +1492,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1695,7 +1695,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1898,7 +1898,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2101,7 +2101,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2304,7 +2304,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2507,7 +2507,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2657,7 +2657,7 @@
           "type": "MCCB",
           "ratingA": 200,
           "poles": "4P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 50
         },
         "cable": {
           "runs": 1,
@@ -2692,7 +2692,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 33.69 kA, ip 74.45 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 33.69 kA, ip 74.45 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2802,7 +2802,7 @@
           "type": "MCCB",
           "ratingA": 100,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 50
         },
         "cable": {
           "runs": 1,
@@ -2837,7 +2837,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 27.01 kA, ip 48.94 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 27.01 kA, ip 48.94 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3024,7 +3024,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3211,7 +3211,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3398,7 +3398,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3585,7 +3585,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3772,7 +3772,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -3943,7 +3943,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -4114,7 +4114,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -4285,7 +4285,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -4456,7 +4456,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -4627,7 +4627,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Ik\"max 26.10 kA, ip 45.87 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",

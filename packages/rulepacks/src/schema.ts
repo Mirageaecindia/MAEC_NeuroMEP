@@ -18,9 +18,25 @@ export const CalculationDefaultSchema = z.strictObject({
 });
 export type CalculationDefault = z.infer<typeof CalculationDefaultSchema>;
 
+/** Fault duty (kA) by panel tier: 1 = first panel after the source, 2 = next, 3 = beyond. */
+const TierDutySchema = z.strictObject({
+  tier1: z.number().positive(),
+  tier2Incomer: z.number().positive(),
+  tier2Outgoing: z.number().positive(),
+  tier3: z.number().positive(),
+});
+
 /** Device data (Appendix B, 10.5): generic breakers until the catalogue arrives (OI-03). */
 export const DevicesSchema = z.strictObject({
   note: z.string(),
+  /**
+   * Fault duty by panel tier (manager's rule, A-38, 30 Nov 2026): UAE / Emaar. A breaker gets the
+   * lowest breaking capacity of its type at or above its tier value; an isolator the tier value
+   * as its short-time withstand (1 s).
+   */
+  faultDutyTiers: z
+    .strictObject({ note: z.string(), uae: TierDutySchema, emaar: TierDutySchema })
+    .optional(),
   breakerRatingsA: z.array(z.number().positive()),
   cableSizesMm2: z.array(z.number().positive()),
   trayWidthsMm: z.array(z.number().positive()),

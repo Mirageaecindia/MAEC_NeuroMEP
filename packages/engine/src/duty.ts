@@ -1,4 +1,4 @@
-import type { Element, Project } from '@neuromep/shared';
+import { panelTiers, type Element, type Project, type Tier } from '@neuromep/shared';
 import { getRulePack, type BreakerType } from '@neuromep/rulepacks';
 import { checkNetworkFeeders, type CheckState, type FeederCheck, type Sizes } from './checks.js';
 import { faultLevels, type BusbarZ, type FaultResult } from './shortCircuit.js';
@@ -79,6 +79,27 @@ export interface DutyCheck extends FeederCheck {
   busbarWithstand: Withstand | null;
   /** Breaker type the default logic gives (moved up for the fault level when known), A-34. */
   defaultType: BreakerType | null;
+  /** Tier of the panel the breaker sits in (A-38); null for a source / load point. */
+  tier?: Tier | null;
+  /** Ik"max above the tier fault duty (A-38): C3 shown as a warning (W2005), never blocked. */
+  c3Warning?: boolean;
+  /**
+   * The incoming device of the panel this feeder supplies (A-38): rating = this breaker's In,
+   * type from the panel's Incomer device, fault duty from the panel's tier (an isolator: the
+   * tier value as its 1 s short-time withstand).
+   */
+  incomer?: IncomerDevice | null;
+}
+
+export interface IncomerDevice {
+  type: 'MCCB' | 'ACB' | 'Isolator';
+  ratingA: number;
+  /** Breaking capacity (MCCB / ACB) or short-time withstand for 1 s (isolator), kA. */
+  faultRatingKa: number;
+  withstand: boolean;
+  tier: Tier | null;
+  /** Ik"max at the panel (both scenarios), when known. */
+  ikMaxKa: number | null;
 }
 
 /** C1 / C2 (checks.ts), then the fault levels at the sizes found and C3 / C7 on every feeder. */
@@ -113,6 +134,30 @@ export function checkNetwork(project: Project, sized?: ReadonlyMap<string, Sizes
   );
   const ok = (r: FaultResult | undefined) => (r?.ok ? r : null);
   const elements = new Map(project.model.elements.map((e) => [e.id, e]));
+  // A-38: fault duty by panel tier (UAE, or Emaar with the Dubai - Emaar demand method).
+  const tierTable = pack.devices.faultDutyTiers
+    ? project.calculation.demandMethod === 'dubai-emaar'
+      ? pack.devices.faultDutyTiers.emaar
+      : pack.devices.faultDutyTiers.uae
+    : null;
+  const tiers = panelTiers(project.model);
+  const tierKa = (tier: Tier, side: 'incomer' | 'outgoing') =>
+    !tierTable
+      ? null
+      : tier === 1
+        ? tierTable.tier1
+        : tier === 2
+          ? side === 'incomer'
+            ? tierTable.tier2Incomer
+            : tierTable.tier2Outgoing
+          : tierTable.tier3;
+  /** The lowest breaking capacity of a type at or above a value (else its highest). */
+  const ofType = (type: BreakerType, ka: number) => {
+    const list = [
+      ...(pack.devices.breakerTypes.find((t) => t.type === type)?.faultRatingsKa ?? [ka]),
+    ].sort((a, b) => a - b);
+    return list.find((k) => k >= ka) ?? list.at(-1)!;
+  };
   const cables = new Map(project.model.cables.map((c) => [c.id, c]));
 
   return feeders.map((f): DutyCheck => {
@@ -150,8 +195,39 @@ export function checkNetwork(project: Project, sized?: ReadonlyMap<string, Sizes
       if (!result.errors.includes(blockedAt.code)) result.errors.push(blockedAt.code);
     }
     const fault = result.faultAtBreaker;
-    const pfc = elements.get(f.toId)?.kind === 'pfc-bank';
-    if (fault && f.device) {
+    // A-38: the breaker sits in the panel the feeder leaves - its tier sets the fault duty. A
+    // feeder from a source (transformer / generator / ATS) is the incomer of the panel it feeds.
+    const fromTier = tiers.get(fromId) ?? null;
+    const toTier = tiers.get(f.toId) ?? null;
+    const wantKa = fromTier
+      ? tierKa(fromTier, 'outgoing')
+      : toTier
+        ? tierKa(toTier, 'incomer')
+        : (tierTable?.tier3 ?? null);
+    if (f.device && wantKa !== null) {
+      const icu = ofType(f.device.type, wantKa);
+      result.duty = { type: f.device.type, icuKa: icu, icmKa: icu * makingFactor(icu) };
+      result.tier = fromTier;
+      result.defaultType = f.device.defaultType;
+      const where = fromTier ? `tier ${fromTier} panel` : 'source';
+      if (fault) {
+        const okDuty = icu >= fault.ikMaxKa && result.duty.icmKa >= fault.ipKa;
+        result.c3 = 'pass';
+        if (!okDuty) {
+          result.c3Warning = true;
+          if (!result.errors.includes('W2005')) result.errors.push('W2005');
+        }
+        result.trace.push({
+          step: 'C3',
+          detail: `Fault duty by tier (${where}): ${f.device.type} ${icu} kA (Icm ${result.duty.icmKa.toFixed(1)} kA) vs Ik"max ${fault.ikMaxKa.toFixed(2)} kA, ip ${fault.ipKa.toFixed(2)} kA at the breaker${okDuty ? '' : ' - the fault level is above the tier value: check with the engineer (W2005)'}.`,
+        });
+      } else {
+        result.trace.push({
+          step: 'C3',
+          detail: `Fault duty by tier (${where}): ${f.device.type} ${icu} kA (fault level not calculated).`,
+        });
+      }
+    } else if (fault && f.device) {
       const chosen = f.device.chosen;
       result.duty = breakerDuty(pack.devices, f.device.type, fault.ikMaxKa, fault.ipKa, chosen);
       result.c3 = result.duty ? 'pass' : 'fail';
@@ -185,12 +261,34 @@ export function checkNetwork(project: Project, sized?: ReadonlyMap<string, Sizes
         detail: `Breaker type ${f.device.type} chosen by the engineer; the default is ${result.defaultType} (W2004).`,
       });
     }
-    // A PFC bank is fed through an MCCB; only a fault level above every MCCB rating moves it to an
-    // ACB, and the schedule says so in its remarks (user decision 27 Nov 2026).
-    if (fault && f.device && result.duty && pfc && result.duty.type !== f.device.type) {
+    // A-38: the incoming device of the panel this feeder supplies.
+    const fed = elements.get(f.toId);
+    if (f.device && tierTable && fed && 'incomerDevice' in fed) {
+      const want =
+        (toTier ? tierKa(toTier, 'incomer') : null) ??
+        (fromTier ? tierKa(fromTier, 'outgoing') : null) ??
+        tierTable.tier3;
+      const type =
+        fed.incomerDevice === 'isolator'
+          ? 'Isolator'
+          : fed.incomerDevice === 'ACB'
+            ? 'ACB'
+            : 'MCCB';
+      const ka = type === 'Isolator' ? want : ofType(type, want);
+      const farMaxKa = far.length ? Math.max(...far.map((x) => x.ikMaxKa)) : null;
+      result.incomer = {
+        type,
+        ratingA: f.device.ratingA,
+        faultRatingKa: ka,
+        withstand: type === 'Isolator',
+        tier: toTier,
+        ikMaxKa: farMaxKa,
+      };
+      const over = farMaxKa !== null && farMaxKa > ka;
+      if (over && !result.errors.includes('W2005')) result.errors.push('W2005');
       result.trace.push({
-        step: 'C3',
-        detail: `PFC bank: breaker changed from ${f.device.type} to ${result.duty.type} - Ik"max ${fault.ikMaxKa.toFixed(2)} kA is above the highest ${f.device.type} breaking capacity.`,
+        step: 'Incomer',
+        detail: `${fed.tag} incomer: ${type} ${f.device.ratingA} A, ${ka} kA ${type === 'Isolator' ? 'short-time withstand (1 s)' : 'breaking capacity'}${toTier ? ` (tier ${toTier})` : ''}${farMaxKa !== null ? ` vs Ik"max ${farMaxKa.toFixed(2)} kA at the panel` : ''}${over ? ' - above the tier value (W2005)' : ''}.`,
       });
     }
     // C7 of a busbar feeder itself: its Icw / Ipk against the fault where it starts.

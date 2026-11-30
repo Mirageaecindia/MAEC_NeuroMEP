@@ -50,7 +50,15 @@ function feederResult(
     checks: {
       C1: fromState(f.c1, lastOf(f, 'C1')),
       C2: fromState(f.c2, lastOf(f, 'C2')),
-      C3: ticked.shortCircuit ? fromState(f.c3, lastOf(f, 'C3')) : NOT_SELECTED,
+      // A-38: a fault level above the tier fault duty is a warning, never a block.
+      C3: !ticked.shortCircuit
+        ? NOT_SELECTED
+        : f.c3Warning
+          ? {
+              state: 'warning',
+              detail: lastOf(f, 'C3') ?? 'Fault level above the tier value (W2005).',
+            }
+          : fromState(f.c3, lastOf(f, 'C3')),
       // C4 is a warning until the breaker let-through data exists (user decision 26 Nov 2026).
       C4:
         f.c4.state === 'fail'
@@ -86,6 +94,18 @@ function feederResult(
           ratingA: f.device.ratingA,
           poles: f.device.poles,
           faultRatingKa: f.duty?.icuKa ?? null,
+          ...(f.tier ? { tier: f.tier } : {}),
+          ...(f.incomer
+            ? {
+                incomer: {
+                  type: f.incomer.type,
+                  ratingA: f.incomer.ratingA,
+                  faultRatingKa: f.incomer.faultRatingKa,
+                  withstand: f.incomer.withstand,
+                  tier: f.incomer.tier,
+                },
+              }
+            : {}),
           ...(f.device.chosen && f.defaultType && f.defaultType !== f.device.type
             ? { defaultType: f.defaultType }
             : {}),

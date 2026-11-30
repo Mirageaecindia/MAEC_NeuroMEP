@@ -320,10 +320,11 @@ describe('#TASK-23 fault duty C3 / C7 (V-10)', () => {
     const all = checkNetwork(p);
     const main = all.find((c) => c.toId === 'lv')!;
     expect(main.faultAtBreaker?.ikMaxKa).toBeCloseTo(32.43, 2);
-    // 180 kW needs an MCCB; 36 kA covers Ik" 32.43 kA and its Icm 75.6 kA covers ip 72.2 kA.
+    // A-38: the feeder from the transformer is the LV panel's incomer - tier 1, 50 kA.
     expect(main.faultAtBreaker?.ipKa).toBeCloseTo(72.2, 1);
-    expect(main.duty).toMatchObject({ type: 'MCCB', icuKa: 36 });
+    expect(main.duty).toMatchObject({ type: 'MCCB', icuKa: 50 });
     expect(main.c3).toBe('pass');
+    expect(main.c3Warning).toBeFalsy();
     expect(main.c7?.state).toBe('pass');
     expect(main.ikMinFarKa).toBeLessThan(30.42);
     const db = all.find((c) => c.toId === 'db')!;
@@ -331,13 +332,16 @@ describe('#TASK-23 fault duty C3 / C7 (V-10)', () => {
     expect(db.c7).toBeNull(); // a DB has no Icw field
   });
 
-  it('checkNetwork: E2002 above 85 kA, E2301 when the source data is missing', () => {
+  it('checkNetwork: a fault level above the tier duty is a warning (W2005, A-38); E2301 without source data', () => {
     const p = example1();
     p.model.elements[0] = { ...p.model.elements[0]!, kva: 5000, ukPct: 4 } as Element;
     p.calculation.upstreamFaultMva = 10000;
     const main = checkNetwork(p).find((c) => c.toId === 'lv')!;
-    expect(main).toMatchObject({ c3: 'fail', status: 'blocked' });
-    expect(main.errors).toContain('E2002');
+    expect(main.faultAtBreaker!.ikMaxKa).toBeGreaterThan(50);
+    expect(main).toMatchObject({ c3: 'pass', c3Warning: true });
+    expect(main.duty?.icuKa).toBe(50);
+    expect(main.status).not.toBe('blocked');
+    expect(main.errors).toContain('W2005');
     const q = example1();
     q.calculation.upstreamFaultMva = null;
     const m = checkNetwork(q).find((c) => c.toId === 'lv')!;

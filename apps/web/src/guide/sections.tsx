@@ -1023,8 +1023,8 @@ export const SECTIONS: GuideSection[] = [
             component values or locked cables.
           </li>
           <li>
-            <a href="#calc-short-circuit">C3 short circuit</a> (a breaker failing it gets a higher
-            breaking capacity, never a bigger cable), C4 / C5 protection, C6 minimum, C7 board
+            <a href="#calc-short-circuit">C3 short circuit</a> (fault duty set by the panel tier; a
+            fault level above it is a warning, W2005), C4 / C5 protection, C6 minimum, C7 board
             withstand, C8 / C9 safety and <a href="#calc-ecc">the ECC</a>.
           </li>
         </ol>
@@ -1157,9 +1157,20 @@ export const SECTIONS: GuideSection[] = [
         <p>
           In = the lowest standard rating at or above Ib, and never below 20 A (a 6 A or 13 A load
           still gets 20 A). No MCBs: MCCB below 800 A, ACB from 800 A; a PFC bank is always fed
-          through an MCCB, whatever its rating (decisions of 27 Nov 2026). The breaking capacity
-          (Icu) is the lowest of the type that withstands the fault level (C3; MCCB 25 - 65 kA, ACB
-          50 - 85 kA).
+          through an MCCB, whatever its rating (decisions of 27 Nov 2026).
+        </p>
+        <p>
+          <Term>Fault duty by panel tier</Term> (30 Nov 2026): tier 1 = the first panel after the
+          transformer / generator (LV panel, MDB) <strong>50 kA</strong>; tier 2 = a panel fed from
+          tier 1 <strong>36 kA</strong> (incomer and ways; Emaar: incomer 36 kA, outgoing ways{' '}
+          <strong>25 kA</strong>); tier 3 = anything further <strong>25 kA</strong> - by position,
+          not by panel type (an SMDB fed from an SMDB is tier 3). Each breaker takes the lowest
+          breaking capacity of its type at or above its tier value (MCCB 25 / 36 / 50 / 65, ACB 50 /
+          65 / 85 kA). Every panel has its own <Term>incomer</Term>: the rating of the breaker
+          feeding it, its type from the panel&apos;s Incomer device and its own tier&apos;s kA; an
+          isolator gets the tier value as its 1 s short-time withstand. When Ik&quot; max at a
+          breaker or panel is above its tier value the row gets an orange warning (W2005); the tier
+          value is kept - the engineer decides.
         </p>
         <CalcButton example="breaker" />
       </>

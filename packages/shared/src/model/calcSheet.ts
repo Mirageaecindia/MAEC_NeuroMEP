@@ -63,6 +63,9 @@ export const CALC_COLUMNS: readonly CalcColumn[] = [
   { key: 'device', step: 'DEVICE', label: 'Breaker type', unit: '' },
   { key: 'poles', step: 'DEVICE', label: 'Poles', unit: '' },
   { key: 'icuKa', step: 'DEVICE', label: 'Fault duty', unit: 'kA', digits: 1 },
+  // A-38: the tier of the panel the breaker sits in, and the incoming device of the panel fed.
+  { key: 'tier', step: 'DEVICE', label: 'Tier', unit: '' },
+  { key: 'incomer', step: 'DEVICE', label: 'Incomer at the panel fed', unit: '' },
   { key: 'method', step: 'INSTALLATION', label: 'Method', unit: '' },
   { key: 'construction', step: 'INSTALLATION', label: 'Construction', unit: '' },
   { key: 'trays', step: 'INSTALLATION', label: 'Trays', unit: '' },
@@ -221,6 +224,10 @@ function figures(found: ReturnType<typeof resultOf>): CalcRow {
     'device:default': r.device?.defaultType ?? null,
     poles: r.device?.poles ?? null,
     icuKa: r.device?.faultRatingKa ?? null,
+    tier: r.device?.tier ?? null,
+    incomer: r.device?.incomer
+      ? `${r.device.incomer.type} ${r.device.incomer.ratingA} A, ${r.device.incomer.faultRatingKa} kA${r.device.incomer.withstand ? ' (1 s withstand)' : ''}`
+      : null,
     sizeMm2: r.size?.sizeMm2 ?? null,
     runs: r.size?.runs ?? null,
     busbarA: c?.busbarA ?? null,

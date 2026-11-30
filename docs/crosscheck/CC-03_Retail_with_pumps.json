@@ -853,7 +853,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 35.78 kA, ip 79.10 kA at the breaker: MCCB Icu 50 kA, Icm >= 105.0 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 35.78 kA, ip 79.10 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -891,7 +891,14 @@
           "type": "MCCB",
           "ratingA": 200,
           "poles": "4P",
-          "faultRatingKa": 50
+          "faultRatingKa": 50,
+          "incomer": {
+            "type": "ACB",
+            "ratingA": 200,
+            "faultRatingKa": 50,
+            "withstand": false,
+            "tier": 1
+          }
         },
         "load": {
           "connectedKw": {
@@ -974,7 +981,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 35.78 kA, ip 79.10 kA at the breaker: MCCB Icu 50 kA, Icm >= 105.0 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 35.78 kA, ip 79.10 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "LV-1 incomer: ACB 200 A, 50 kA breaking capacity (tier 1) vs Ik\"max 26.07 kA at the panel."
           },
           {
             "step": "C7",
@@ -1020,7 +1031,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -1058,7 +1069,15 @@
           "type": "MCCB",
           "ratingA": 40,
           "poles": "3P",
-          "faultRatingKa": 36
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 40,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {
@@ -1137,7 +1156,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "MCC-1 incomer: MCCB 40 A, 36 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
           },
           {
             "step": "ECC",
@@ -1175,7 +1198,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           "C4": {
             "state": "not-calculated",
@@ -1213,7 +1236,8 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2
         },
         "load": {
           "connectedKw": {
@@ -1292,7 +1316,7 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           {
             "step": "ECC",
@@ -1330,7 +1354,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           "C4": {
             "state": "not-calculated",
@@ -1368,7 +1392,8 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2
         },
         "load": {
           "connectedKw": {
@@ -1452,7 +1477,7 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           {
             "step": "ECC",
@@ -1494,7 +1519,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -1532,7 +1557,15 @@
           "type": "MCCB",
           "ratingA": 100,
           "poles": "3P",
-          "faultRatingKa": 36
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 100,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {
@@ -1611,7 +1644,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "SMDB-R incomer: MCCB 100 A, 36 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
           },
           {
             "step": "C7",
@@ -1657,7 +1694,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -1695,7 +1732,15 @@
           "type": "MCCB",
           "ratingA": 80,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 80,
+            "faultRatingKa": 25,
+            "withstand": false,
+            "tier": 3
+          }
         },
         "load": {
           "connectedKw": {
@@ -1774,7 +1819,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "DB-R1 incomer: MCCB 80 A, 25 kA breaking capacity (tier 3) vs Ik\"max 5.28 kA at the panel."
           },
           {
             "step": "ECC",
@@ -1816,7 +1865,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -1854,7 +1903,15 @@
           "type": "MCCB",
           "ratingA": 50,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 50,
+            "faultRatingKa": 25,
+            "withstand": false,
+            "tier": 3
+          }
         },
         "load": {
           "connectedKw": {
@@ -1933,7 +1990,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "DB-R2 incomer: MCCB 50 A, 25 kA breaking capacity (tier 3) vs Ik\"max 3.67 kA at the panel."
           },
           {
             "step": "ECC",
@@ -1975,7 +2036,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 35.78 kA, ip 79.10 kA at the breaker: MCCB Icu 50 kA, Icm >= 105.0 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 35.78 kA, ip 79.10 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -2013,7 +2074,14 @@
           "type": "MCCB",
           "ratingA": 200,
           "poles": "4P",
-          "faultRatingKa": 50
+          "faultRatingKa": 50,
+          "incomer": {
+            "type": "ACB",
+            "ratingA": 200,
+            "faultRatingKa": 50,
+            "withstand": false,
+            "tier": 1
+          }
         },
         "load": {
           "connectedKw": {
@@ -2096,7 +2164,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 35.78 kA, ip 79.10 kA at the breaker: MCCB Icu 50 kA, Icm >= 105.0 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (source): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 35.78 kA, ip 79.10 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "LV-1 incomer: ACB 200 A, 50 kA breaking capacity (tier 1) vs Ik\"max 26.07 kA at the panel."
           },
           {
             "step": "C7",
@@ -2142,7 +2214,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2180,7 +2252,15 @@
           "type": "MCCB",
           "ratingA": 40,
           "poles": "3P",
-          "faultRatingKa": 36
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 40,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {
@@ -2259,7 +2339,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "MCC-1 incomer: MCCB 40 A, 36 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
           },
           {
             "step": "ECC",
@@ -2297,7 +2381,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           "C4": {
             "state": "not-calculated",
@@ -2335,7 +2419,8 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2
         },
         "load": {
           "connectedKw": {
@@ -2414,7 +2499,7 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           {
             "step": "ECC",
@@ -2452,7 +2537,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           "C4": {
             "state": "not-calculated",
@@ -2490,7 +2575,8 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2
         },
         "load": {
           "connectedKw": {
@@ -2574,7 +2660,7 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 4.50 kA, ip 6.49 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 4.50 kA, ip 6.49 kA at the breaker."
           },
           {
             "step": "ECC",
@@ -2616,7 +2702,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -2654,7 +2740,15 @@
           "type": "MCCB",
           "ratingA": 100,
           "poles": "3P",
-          "faultRatingKa": 36
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 100,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {
@@ -2733,7 +2827,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 26.07 kA, ip 45.01 kA at the breaker: MCCB Icu 36 kA, Icm >= 75.6 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 1 panel): MCCB 50 kA (Icm 105.0 kA) vs Ik\"max 26.07 kA, ip 45.01 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "SMDB-R incomer: MCCB 100 A, 36 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
           },
           {
             "step": "C7",
@@ -2779,7 +2877,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
           },
           "C4": {
             "state": "pass",
@@ -2817,7 +2915,15 @@
           "type": "MCCB",
           "ratingA": 80,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 80,
+            "faultRatingKa": 25,
+            "withstand": false,
+            "tier": 3
+          }
         },
         "load": {
           "connectedKw": {
@@ -2896,7 +3002,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "DB-R1 incomer: MCCB 80 A, 25 kA breaking capacity (tier 3) vs Ik\"max 5.28 kA at the panel."
           },
           {
             "step": "ECC",
@@ -2938,7 +3048,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2976,7 +3086,15 @@
           "type": "MCCB",
           "ratingA": 50,
           "poles": "3P",
-          "faultRatingKa": 25
+          "faultRatingKa": 25,
+          "tier": 2,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 50,
+            "faultRatingKa": 25,
+            "withstand": false,
+            "tier": 3
+          }
         },
         "load": {
           "connectedKw": {
@@ -3055,7 +3173,11 @@
           },
           {
             "step": "C3",
-            "detail": "Ik\"max 11.62 kA, ip 17.34 kA at the breaker: MCCB Icu 25 kA, Icm >= 52.5 kA (IEC 60947-2 minimum until OI-03)"
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 25 kA (Icm 52.5 kA) vs Ik\"max 11.62 kA, ip 17.34 kA at the breaker."
+          },
+          {
+            "step": "Incomer",
+            "detail": "DB-R2 incomer: MCCB 50 A, 25 kA breaking capacity (tier 3) vs Ik\"max 3.67 kA at the panel."
           },
           {
             "step": "ECC",

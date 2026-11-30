@@ -26,6 +26,7 @@ const APPENDIX_D = [
   'E2001',
   'E2002',
   'W2004',
+  'W2005',
   'E2101',
   'E2102',
   'E2301',
@@ -50,7 +51,7 @@ describe('#TASK-32 error catalogue', () => {
     }
   });
 
-  it('contains the 28 engineer-facing errors of Appendix D (22 + 5 by A-16 + W2004 by A-34)', () => {
+  it('contains the 29 engineer-facing errors of Appendix D (22 + 5 by A-16 + W2004 / W2005)', () => {
     expect(ERROR_CATALOGUE.filter((x) => x.appendixD).map((x) => x.code)).toEqual(APPENDIX_D);
   });
 
@@ -61,7 +62,7 @@ describe('#TASK-32 error catalogue', () => {
     expect(isWarningCode('E1901')).toBe(true);
     expect(isWarningCode('E2102')).toBe(false);
     // 15 renamed warnings (A-26); W2004 (A-34) is new, its E form is kept as an alias too.
-    expect(Object.keys(CODE_ALIASES)).toHaveLength(16);
+    expect(Object.keys(CODE_ALIASES)).toHaveLength(17);
   });
 
   it('formats a message with its code', () => {
