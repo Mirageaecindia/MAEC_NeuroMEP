@@ -160,7 +160,15 @@ describe('Building tab Cost: busbar rating x 2.2 AED per riser (manager 3 Nov 20
     expect(riser.checks.C2?.state).toBe('pass');
     // SMDB on the tap-off: 300 kW at pf 0.85 -> Ib 509.4 A, tap-off breaker 630 A MCCB.
     const sm = results.find((r) => r.elementId === 'sm')!;
-    expect(sm.device).toEqual({ type: 'MCCB', ratingA: 630, poles: '3P', faultRatingKa: null });
+    // A-38: the tap-off box on the riser of a tier-1 panel - 50 kA; the SMDB's own incomer 36 kA.
+    expect(sm.device).toEqual({
+      type: 'MCCB',
+      ratingA: 630,
+      poles: '3P',
+      faultRatingKa: 50,
+      tier: 1,
+      incomer: { type: 'MCCB', ratingA: 630, faultRatingKa: 36, withstand: false, tier: 2 },
+    });
     expect(sm.values.ibA).toBeCloseTo(300_000 / (Math.sqrt(3) * 400 * 0.85), 6);
     expect(sm.values.vdTotalPct).toBe(riser.values.vdTotalPct);
     for (const r of results) expect(ElementResultSchema.safeParse(r).success).toBe(true);
