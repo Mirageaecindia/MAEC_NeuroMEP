@@ -1,3 +1,4 @@
+import { upperFloorName } from './floors.js';
 import { PROJECT_SCHEMA_VERSION } from './schema.js';
 
 type Rec = Record<string, unknown>;
@@ -16,6 +17,20 @@ function dropBusbarComponents(model: unknown) {
   const end = (c: Rec, k: 'from' | 'to') => (c[k] as Rec | undefined)?.elementId;
   if (Array.isArray(m.cables)) {
     m.cables = m.cables.filter((c) => !gone.has(end(c, 'from')) && !gone.has(end(c, 'to')));
+  }
+}
+
+/**
+ * Upper floors above twenty were named "Floor 21" ... until 30 Nov 2026; such default names become
+ * words ("Twenty-First Floor"). A name the Lead typed is kept.
+ */
+function wordFloorNames(building: unknown) {
+  const floors = (building as { floors?: Rec[] } | undefined)?.floors;
+  if (!Array.isArray(floors)) return;
+  for (const f of floors) {
+    if (typeof f.code === 'string' && /^\d+$/.test(f.code) && f.name === `Floor ${f.code}`) {
+      f.name = upperFloorName(Number(f.code));
+    }
   }
 }
 
@@ -49,5 +64,6 @@ export function migrateProjectData(data: unknown): unknown {
     p.schemaVersion = 2;
   }
   dropBusbarComponents(p.model);
+  wordFloorNames(p.building);
   return p.schemaVersion === PROJECT_SCHEMA_VERSION ? p : data;
 }
