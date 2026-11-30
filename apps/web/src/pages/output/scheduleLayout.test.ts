@@ -55,3 +55,21 @@ describe('scheduleLayout remarks (editable, 26 Nov 2026)', () => {
     expect(l.ways[1]!.at(-1)).toBe('ELCB 100 mA');
   });
 });
+
+describe('draft download (30 Nov 2026)', () => {
+  it('marks the sheet and names each failing row in its remarks', () => {
+    const failing = {
+      ...schedule,
+      ways: [
+        { ...row('DB-1', '1RYB', 'ELCB 30 mA'), problem: 'C2 failing' },
+        row('DB-2', '2RYB', ''),
+      ],
+    } as BoardSchedule;
+    const inputs = { logo: null, completionDate: '', client: '', meters: {} };
+    const l = scheduleLayout(failing, { ...inputs, draft: true });
+    expect(l.title.startsWith('DRAFT - NOT FOR CONSTRUCTION\n')).toBe(true);
+    expect(l.ways[0]!.at(-1)).toBe('DRAFT: C2 failing - ELCB 30 mA');
+    expect(l.ways[1]!.at(-1)).toBe('');
+    expect(scheduleLayout(failing, inputs).title.startsWith('PROJECT')).toBe(true);
+  });
+});

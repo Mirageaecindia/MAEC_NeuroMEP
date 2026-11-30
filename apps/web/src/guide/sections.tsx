@@ -836,7 +836,10 @@ export const SECTIONS: GuideSection[] = [
         <Rule>
           Schedules are blocked (E3101) while a row is out of date, not calculated, blocked or has a
           failing check - contractors build from them. The calculation sheet is never blocked: it
-          records blocked and failing rows as they are.
+          records blocked and failing rows as they are. After a blocked download, Download as draft
+          saves the schedules anyway as <code>_Schedules_DRAFT_v&lt;n&gt;</code>: every sheet headed
+          DRAFT - NOT FOR CONSTRUCTION and each failing row named in its remarks - never for
+          building from.
         </Rule>
         <p>
           File names carry a version: <code>_v1</code>, <code>_v2</code>... - a download never

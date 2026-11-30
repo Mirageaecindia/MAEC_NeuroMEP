@@ -223,8 +223,12 @@ export function OutputPage() {
     missing.length === 0 &&
     !busy;
 
-  async function download() {
+  /** The last Download stopped on E3101: offer the draft (30 Nov 2026). */
+  const [blocked, setBlocked] = useState(false);
+
+  async function download(draft = false) {
     setBusy(true);
+    setBlocked(false);
     try {
       // Cable Size runs before every export (FR-21), on the whole project.
       const run = await cableSize.run({ kind: 'project' }, 'the whole project');
@@ -233,12 +237,15 @@ export function OutputPage() {
       // Schedules are built from, so they wait for clean results; the calculation sheet records
       // the results as they are (status and check columns) and is never blocked.
       const problems = exportProblems(sheets);
-      if (problems.length) {
+      // Draft (user decision 30 Nov 2026): downloads anyway, marked on every sheet and row.
+      if (problems.length && !draft) {
         notice(
-          `E3101 Export blocked - ${problems.slice(0, 3).join('; ')}${problems.length > 3 ? ` and ${problems.length - 3} more` : ''}. Fix them, then download again.`,
+          `E3101 Export blocked - ${problems.slice(0, 3).join('; ')}${problems.length > 3 ? ` and ${problems.length - 3} more` : ''}. Fix them, then download again - or use Download as draft.`,
         );
+        setBlocked(true);
         return;
       }
+      const isDraft = draft && problems.length > 0;
       const f = FORMATS[format];
       const base = safeFileName(project.details.name) || 'NeuroMEP';
       const saved: string[] = [];
@@ -250,8 +257,9 @@ export function OutputPage() {
           client: project.details.clientName,
           meters,
           meterTotals: meterTotalsOf(run.project),
+          draft: isDraft,
         });
-        const name = `${base}_Schedules_v${version}.${format}`;
+        const name = `${base}_Schedules${isDraft ? '_DRAFT' : ''}_v${version}.${format}`;
         saveBlob(new Blob([data], { type: f.mime }), name);
         saved.push(`${name} (${sheets.length} schedule${sheets.length === 1 ? '' : 's'})`);
       }
@@ -379,6 +387,16 @@ export function OutputPage() {
           >
             {busy ? 'Preparing…' : 'Download'}
           </button>
+          {blocked && schedules.length > 0 && (
+            <button
+              className="btn download-btn"
+              disabled={!canDownload}
+              title="Schedules with problems, every sheet marked DRAFT - NOT FOR CONSTRUCTION and each failing row named in its remarks"
+              onClick={() => void download(true)}
+            >
+              Download as draft
+            </button>
+          )}
         </div>
       }
       toolbar={

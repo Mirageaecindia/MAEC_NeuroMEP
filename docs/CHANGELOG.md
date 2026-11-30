@@ -4,6 +4,7 @@ Record every change to the design document, CLAUDE.md decisions or reference dat
 
 | Date | Version | Change | Affects |
 |---|---|---|---|
+| 2026-11-30 | Output (user decision, amends FR-21) | Download as draft: after E3101 blocks the schedules, a second button saves them anyway as `<project>_Schedules_DRAFT_v<n>` (Excel / PDF), every sheet headed DRAFT - NOT FOR CONSTRUCTION and each failing / not-calculated row's problem in its remarks. Normal Download unchanged. | web, guide |
 | 2026-11-30 | Shared (user request) | Projects saved earlier with default floor names "Floor 21" ... are renamed in words ("Twenty-First Floor") when loaded; names the Lead typed are kept. | shared |
 | 2026-11-30 | Web + shared (user request) | Every dialog scrolls its content with the title and buttons kept in view (floor plan matching on tall buildings showed no Upload / Cancel); upper floors named in words throughout (Twenty-First Floor ...) instead of switching to "Floor 21". | web, shared |
 | 2026-11-30 | Engine + schedules (user decision) | Riser tap-off box breakers get a fault duty: the tier of the riser's source panel (outgoing); the board fed has its own incomer at its own tier (schedule INCOMER row). The fault level on the riser is not compared yet. `tierRules` shared by duty and results. | engine, shared |

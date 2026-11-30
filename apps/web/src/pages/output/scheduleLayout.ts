@@ -11,7 +11,21 @@ export interface ScheduleInputs {
   meters: Record<string, BoardMeters>;
   /** Meter totals per schedule, accumulated from the boards below (26 Nov 2026). */
   meterTotals?: Map<string, BoardMeterTotals>;
+  /**
+   * Draft download (user decision 30 Nov 2026, amends FR-21): every sheet is marked "DRAFT - NOT
+   * FOR CONSTRUCTION" and each row with a problem says it in its remarks.
+   */
+  draft?: boolean;
 }
+
+export const DRAFT_MARK = 'DRAFT - NOT FOR CONSTRUCTION';
+
+/** A draft row's remark: the problem first, then the engineer's remark. */
+const draftRemark = (
+  draft: boolean | undefined,
+  problem: string | null | undefined,
+  remark: string,
+) => (draft && problem ? `DRAFT: ${problem}${remark ? ` - ${remark}` : ''}` : remark);
 
 /** Column heads and Excel widths (characters) of the company format (Figma screen 5). */
 export const COLUMNS = [
@@ -87,7 +101,12 @@ export function scheduleLayout(s: BoardSchedule, inputs: ScheduleInputs): Schedu
   const mt = inputs.meterTotals?.get(s.id);
   const t = s.totals;
   return {
-    title: `PROJECT : ${s.project}\nPLANNED COMPLETION DATE : ${inputs.completionDate || '-'}\n\n${s.description ?? s.tag}`,
+    title: `${
+      inputs.draft
+        ? `${DRAFT_MARK}
+`
+        : ''
+    }PROJECT : ${s.project}\nPLANNED COMPLETION DATE : ${inputs.completionDate || '-'}\n\n${s.description ?? s.tag}`,
     heading: 'DETAILS OF CONNECTED LOAD, MAX. DEMAND & kWHR METERING',
     client: inputs.client,
     location: `LOCATION OF ${s.tag}: ${s.location || '-'}`,
@@ -96,14 +115,18 @@ export function scheduleLayout(s: BoardSchedule, inputs: ScheduleInputs): Schedu
       '-',
       ...rowValues(i),
       ...meterCells(i),
-      remarkOf(m, `in:${n}`, i.remarks),
+      draftRemark(
+        inputs.draft,
+        i.problem ?? (n === 0 && s.sizesPending ? 'results out of date or not calculated' : null),
+        remarkOf(m, `in:${n}`, i.remarks),
+      ),
     ]),
     ways: s.ways.map((w) => [
       w.feeder,
       w.wayNo,
       ...rowValues(w),
       ...(mt?.accumulated[w.wayNo]?.cells ?? meterCells(w)),
-      remarkOf(m, w.wayNo, w.remarks),
+      draftRemark(inputs.draft, w.problem, remarkOf(m, w.wayNo, w.remarks)),
     ]),
     emptyWays: s.ways.length === 0 ? `No outgoing feeders from ${s.tag}.` : null,
     connectedTo: `${s.tag} CONNECTED TO: ${s.connectedTo ?? '-'}\nTRANSFORMER: ${s.transformer ?? '-'}`,
