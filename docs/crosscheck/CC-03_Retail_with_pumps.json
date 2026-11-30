@@ -3274,8 +3274,8 @@
             "detail": "800 A powerbar busbar, 25 m, k 1.000 (1 tap-offs): Vd 0.05 %, total 0.34 % vs 2 %"
           },
           "C3": {
-            "state": "not-calculated",
-            "detail": "Tap-off breaker fault duty not calculated yet."
+            "state": "pass",
+            "detail": "Tap-off box breaker: MCCB 50 kA by tier (riser from a tier 1 panel); the fault level on the riser is not compared yet."
           }
         },
         "size": null,
@@ -3283,7 +3283,15 @@
           "type": "MCCB",
           "ratingA": 63,
           "poles": "3P",
-          "faultRatingKa": null
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 63,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {

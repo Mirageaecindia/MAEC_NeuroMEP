@@ -218,7 +218,7 @@ function tapOffColumns(p: Project, boardId: string, key: string) {
     eccMm2: null,
     lengthM: null,
   };
-  return { cols, pending, problem };
+  return { cols, pending, problem, result: r };
 }
 
 /**
@@ -331,15 +331,21 @@ export function boardSchedule(
       feeder: 'INCOMER',
       wayNo: '-',
       poles: polesOf(board),
-      ...(tapOff?.cols ?? {
-        breakerA: null,
-        faultDutyKa: null,
-        cores: '-',
-        type: '-',
-        sizeMm2: null,
-        eccMm2: null,
-        lengthM: null,
-      }),
+      ...(tapOff?.result?.device?.incomer
+        ? {
+            ...tapOff.cols,
+            breakerA: tapOff.result.device.incomer.ratingA,
+            faultDutyKa: tapOff.result.device.incomer.faultRatingKa,
+          }
+        : (tapOff?.cols ?? {
+            breakerA: null,
+            faultDutyKa: null,
+            cores: '-',
+            type: '-',
+            sizeMm2: null,
+            eccMm2: null,
+            lengthM: null,
+          })),
       ...loadColumns(p, s),
       remarks: riser >= 0 ? `Tap-off from Riser ${riser + 1}` : '',
       meters: metersOn(elements, board.id),

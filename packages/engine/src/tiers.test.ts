@@ -1,6 +1,8 @@
 import { panelTiers } from '@neuromep/shared';
 import { describe, expect, it } from 'vitest';
+import { cableSize } from './cableSize.js';
 import { checkNetwork } from './duty.js';
+import { elementResults } from './results.js';
 import { building } from './fixtures/network.js';
 
 /** TX > LV > SMDB-A > SMDB-B > DB (all cables), LV > MCC by a busbar riser. */
@@ -53,5 +55,26 @@ describe('A-38 fault duty by panel tier (30 Nov 2026)', () => {
       tier: 3,
       ratingA: f.device!.ratingA,
     });
+  });
+
+  it('a riser tap-off box takes the tier of the riser source panel; the board its own incomer', () => {
+    const b = building();
+    b.project.calculation.busbarMaker = 'gersan';
+    b.add('transformer', 'tx', { kva: 1000, ukPct: 5, urPct: 1.2 });
+    b.add('lv-panel', 'lv');
+    b.add('smdb', 'sm');
+    b.db('db', [10, 10, 10]);
+    b.feed('tx', 'lv', 10);
+    b.feed('sm', 'db', 20);
+    b.project.model.risers = [
+      { id: 'r1', fedFromId: 'lv', feeds: ['sm'], lengthM: 20, widthM: null } as never,
+    ];
+    const tapOff = elementResults(b.project, cableSize(b.project)).find(
+      (x) => x.elementId === 'sm',
+    )!;
+    // The tap-off box sits on the riser of the LV panel (tier 1): 50 kA; the SMDB is tier 2.
+    expect(tapOff.device).toMatchObject({ faultRatingKa: 50, tier: 1 });
+    expect(tapOff.device?.incomer).toMatchObject({ faultRatingKa: 36, tier: 2 });
+    expect(tapOff.checks.C3?.state).toBe('pass');
   });
 });

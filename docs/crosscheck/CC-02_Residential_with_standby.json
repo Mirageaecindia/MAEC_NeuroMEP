@@ -3066,8 +3066,8 @@
             "detail": "800 A schneider busbar, 20 m, k 0.750 (2 tap-offs): Vd 0.04 %, total 0.43 % vs 2 %"
           },
           "C3": {
-            "state": "not-calculated",
-            "detail": "Tap-off breaker fault duty not calculated yet."
+            "state": "pass",
+            "detail": "Tap-off box breaker: MCCB 50 kA by tier (riser from a tier 1 panel); the fault level on the riser is not compared yet."
           }
         },
         "size": null,
@@ -3075,7 +3075,15 @@
           "type": "MCCB",
           "ratingA": 63,
           "poles": "3P",
-          "faultRatingKa": null
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 63,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {
@@ -3125,8 +3133,8 @@
             "detail": "800 A schneider busbar, 20 m, k 0.750 (2 tap-offs): Vd 0.04 %, total 0.43 % vs 2 %"
           },
           "C3": {
-            "state": "not-calculated",
-            "detail": "Tap-off breaker fault duty not calculated yet."
+            "state": "pass",
+            "detail": "Tap-off box breaker: MCCB 50 kA by tier (riser from a tier 1 panel); the fault level on the riser is not compared yet."
           }
         },
         "size": null,
@@ -3134,7 +3142,15 @@
           "type": "MCCB",
           "ratingA": 63,
           "poles": "3P",
-          "faultRatingKa": null
+          "faultRatingKa": 50,
+          "tier": 1,
+          "incomer": {
+            "type": "MCCB",
+            "ratingA": 63,
+            "faultRatingKa": 36,
+            "withstand": false,
+            "tier": 2
+          }
         },
         "load": {
           "connectedKw": {

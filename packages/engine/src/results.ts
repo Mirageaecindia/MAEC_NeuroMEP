@@ -3,6 +3,7 @@ import { breakerTypeFor, getRulePack, loadPowerFactors } from '@neuromep/rulepac
 import type { CableSizeOutcome, SizedFeeder } from './cableSize.js';
 import type { RiserCheck } from './checks.js';
 import { cableZ } from './shortCircuit.js';
+import { tierRules } from './duty.js';
 
 /**
  * A Cable Size run as the results the project stores (FR-18, WBS 1.7.1): one per feeder, and one
@@ -248,6 +249,11 @@ function riserResults(
     },
     trace,
   };
+  // A-38: a tap-off box breaker sits on the riser of its source panel - that panel's tier
+  // (outgoing); the board it feeds has its own incomer at its own tier.
+  const rules = tierRules(project);
+  const riserRow = project.model.risers.find((x) => x.id === r.riserId);
+  const sourceTier = riserRow?.fedFromId ? (rules.tiers.get(riserRow.fedFromId) ?? null) : null;
   const tapOffs = r.tapOffs
     .filter((t) => !fedByFeeder.has(t.boardId))
     .map((t): ElementResult => {
@@ -255,6 +261,32 @@ function riserResults(
       const board = project.model.elements.find((e) => e.id === t.boardId);
       const single = board && 'poles' in board && board.poles === 'SPN';
       const type = t.inA === null ? null : breakerTypeFor(pack.devices, t.inA);
+      const boardTier = rules.tiers.get(t.boardId) ?? null;
+      const want = sourceTier
+        ? rules.tierKa(sourceTier, 'outgoing')
+        : boardTier
+          ? rules.tierKa(boardTier, 'incomer')
+          : (rules.tierTable?.tier3 ?? null);
+      const ka = type && want !== null ? rules.ofType(type.type, want) : null;
+      const incWant = boardTier ? rules.tierKa(boardTier, 'incomer') : want;
+      const incType =
+        board && 'incomerDevice' in board
+          ? board.incomerDevice === 'isolator'
+            ? ('Isolator' as const)
+            : board.incomerDevice === 'ACB'
+              ? ('ACB' as const)
+              : ('MCCB' as const)
+          : null;
+      const incomer =
+        t.inA !== null && incType && incWant !== null
+          ? {
+              type: incType,
+              ratingA: t.inA,
+              faultRatingKa: incType === 'Isolator' ? incWant : rules.ofType(incType, incWant),
+              withstand: incType === 'Isolator',
+              tier: boardTier,
+            }
+          : undefined;
       return {
         elementId: t.boardId,
         status: t.ibA === null ? 'awaiting-load' : status,
@@ -263,12 +295,25 @@ function riserResults(
         sizedBy: null,
         checks: {
           C2: c2,
-          C3: { state: 'not-calculated', detail: 'Tap-off breaker fault duty not calculated yet.' },
+          C3:
+            ka !== null
+              ? {
+                  state: 'pass',
+                  detail: `Tap-off box breaker: ${type!.type} ${ka} kA by tier (${sourceTier ? `riser from a tier ${sourceTier} panel` : 'riser from the source'}); the fault level on the riser is not compared yet.`,
+                }
+              : { state: 'not-calculated', detail: 'No breaker rating yet.' },
         },
         size: null,
         device:
           t.inA !== null && type
-            ? { type: type.type, ratingA: t.inA, poles: single ? '1P' : '3P', faultRatingKa: null }
+            ? {
+                type: type.type,
+                ratingA: t.inA,
+                poles: single ? '1P' : '3P',
+                faultRatingKa: ka,
+                ...(sourceTier ? { tier: sourceTier } : {}),
+                ...(incomer ? { incomer } : {}),
+              }
             : null,
         load: s
           ? { connectedKw: s.connected, maxDemandKw: s.maxDemandKw, standbyKw: s.standbyKw }

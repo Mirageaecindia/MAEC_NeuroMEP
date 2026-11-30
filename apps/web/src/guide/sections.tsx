@@ -1554,7 +1554,10 @@ export const SECTIONS: GuideSection[] = [
           in conduit or buried, 2-core cables on trays (OI-37), the 400 mm² earth conductor with a
           PVC ECC (OI-36), busbars below 800 A or aluminium, riser C7.
         </li>
-        <li>The fault duty of a riser tap-off box breaker is not calculated yet.</li>
+        <li>
+          A riser tap-off box breaker takes the tier fault duty of the riser&apos;s source panel;
+          the fault level along the riser is not compared with it yet.
+        </li>
         <li>
           PFC banks: standard bank sizes and the detuned-bank current factor are open (OI-20) - the
           calculated kVAr and the 1.5 factor are used.

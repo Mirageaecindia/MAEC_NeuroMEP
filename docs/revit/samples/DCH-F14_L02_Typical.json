@@ -521,7 +521,7 @@
           "type": "MCCB",
           "ratingA": 300,
           "poles": "3P",
-          "breakingCapacityKa": null
+          "breakingCapacityKa": 50
         },
         "cable": null,
         "designCurrentA": 251.36,
@@ -544,8 +544,8 @@
           },
           "C3": {
             "name": "Breaking / making capacity",
-            "state": "not-calculated",
-            "detail": "Tap-off breaker fault duty not calculated yet."
+            "state": "pass",
+            "detail": "Tap-off box breaker: MCCB 50 kA by tier (riser from a tier 1 panel); the fault level on the riser is not compared yet."
           }
         }
       },
@@ -4689,7 +4689,7 @@
               "type": "MCCB",
               "ratingA": 300,
               "poles": "3P",
-              "breakingCapacityKa": null
+              "breakingCapacityKa": 50
             },
             "cable": null,
             "designCurrentA": 251.36,
@@ -4712,8 +4712,8 @@
               },
               "C3": {
                 "name": "Breaking / making capacity",
-                "state": "not-calculated",
-                "detail": "Tap-off breaker fault duty not calculated yet."
+                "state": "pass",
+                "detail": "Tap-off box breaker: MCCB 50 kA by tier (riser from a tier 1 panel); the fault level on the riser is not compared yet."
               }
             }
           }

@@ -134,30 +134,7 @@ export function checkNetwork(project: Project, sized?: ReadonlyMap<string, Sizes
   );
   const ok = (r: FaultResult | undefined) => (r?.ok ? r : null);
   const elements = new Map(project.model.elements.map((e) => [e.id, e]));
-  // A-38: fault duty by panel tier (UAE, or Emaar with the Dubai - Emaar demand method).
-  const tierTable = pack.devices.faultDutyTiers
-    ? project.calculation.demandMethod === 'dubai-emaar'
-      ? pack.devices.faultDutyTiers.emaar
-      : pack.devices.faultDutyTiers.uae
-    : null;
-  const tiers = panelTiers(project.model);
-  const tierKa = (tier: Tier, side: 'incomer' | 'outgoing') =>
-    !tierTable
-      ? null
-      : tier === 1
-        ? tierTable.tier1
-        : tier === 2
-          ? side === 'incomer'
-            ? tierTable.tier2Incomer
-            : tierTable.tier2Outgoing
-          : tierTable.tier3;
-  /** The lowest breaking capacity of a type at or above a value (else its highest). */
-  const ofType = (type: BreakerType, ka: number) => {
-    const list = [
-      ...(pack.devices.breakerTypes.find((t) => t.type === type)?.faultRatingsKa ?? [ka]),
-    ].sort((a, b) => a - b);
-    return list.find((k) => k >= ka) ?? list.at(-1)!;
-  };
+  const { tierTable, tiers, tierKa, ofType } = tierRules(project);
   const cables = new Map(project.model.cables.map((c) => [c.id, c]));
 
   return feeders.map((f): DutyCheck => {
@@ -317,4 +294,36 @@ export function checkNetwork(project: Project, sized?: ReadonlyMap<string, Sizes
     }
     return result;
   });
+}
+
+/**
+ * Fault duty by panel tier (A-38): the panels' tiers, the kA of a tier for an incomer or an
+ * outgoing breaker (UAE, or Emaar with the Dubai - Emaar demand method), and the lowest breaking
+ * capacity of a breaker type at or above a value. tierTable is null without rule-pack tiers.
+ */
+export function tierRules(project: Project) {
+  const pack = getRulePack(project.rulePackId!, project.rulePackVersion!);
+  const tierTable = pack.devices.faultDutyTiers
+    ? project.calculation.demandMethod === 'dubai-emaar'
+      ? pack.devices.faultDutyTiers.emaar
+      : pack.devices.faultDutyTiers.uae
+    : null;
+  const tiers = panelTiers(project.model);
+  const tierKa = (tier: Tier, side: 'incomer' | 'outgoing') =>
+    !tierTable
+      ? null
+      : tier === 1
+        ? tierTable.tier1
+        : tier === 2
+          ? side === 'incomer'
+            ? tierTable.tier2Incomer
+            : tierTable.tier2Outgoing
+          : tierTable.tier3;
+  const ofType = (type: BreakerType, ka: number) => {
+    const list = [
+      ...(pack.devices.breakerTypes.find((t) => t.type === type)?.faultRatingsKa ?? [ka]),
+    ].sort((a, b) => a - b);
+    return list.find((k) => k >= ka) ?? list.at(-1)!;
+  };
+  return { tierTable, tiers, tierKa, ofType };
 }
