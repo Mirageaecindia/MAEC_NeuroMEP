@@ -226,6 +226,12 @@ export function FloorSetupPage() {
   } | null>(null);
   const length = lengthRule(project);
 
+  /** A feeder being drawn goes back to the point clicked before; from its start it is cancelled. */
+  function stepBack() {
+    if (!draft) return;
+    setDraft(draft.points.length > 1 ? { ...draft, points: draft.points.slice(0, -1) } : null);
+  }
+
   function cableClick(at: PdfPoint, componentId: string | null, square = false) {
     if (!floor || !calibration || !construction) {
       notice('Calibrate the plan before drawing cables (E0701).');
@@ -314,10 +320,19 @@ export function FloorSetupPage() {
         setArmed(null);
         setSelectedId(null);
         setDraft(null);
-      } else if (e.key === 'Backspace' && draft) {
-        // While drawing, Backspace takes back the last bend.
+      } else if ((e.key === 'Backspace' || (ctrl && e.key.toLowerCase() === 'z')) && draft) {
+        // While drawing, Backspace / Ctrl+Z take back the last point clicked (1 Dec 2026).
         e.preventDefault();
-        setDraft(draft.points.length > 1 ? { ...draft, points: draft.points.slice(0, -1) } : null);
+        stepBack();
+      } else if (ctrl && !e.shiftKey && e.key.toLowerCase() === 'z') {
+        e.preventDefault();
+        if (editor.canUndo) editor.undo();
+      } else if (
+        ctrl &&
+        (e.key.toLowerCase() === 'y' || (e.shiftKey && e.key.toLowerCase() === 'z'))
+      ) {
+        e.preventDefault();
+        if (editor.canRedo) editor.redo();
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && selection.length > 0) {
         e.preventDefault();
         removeSelection();
@@ -713,6 +728,8 @@ export function FloorSetupPage() {
     guide: () => openGuide(building ? SECTION_OF_PAGE.building : SECTION_OF_PAGE.floor),
     status: () =>
       floor ? setStatusOpen(true) : notice('Set the number of floors on Import File first.'),
+    // While a feeder is being drawn, Undo takes back its last point, not the last change.
+    undo: () => (draft ? stepBack() : editor.undo()),
     clear: () =>
       mine.length > 0
         ? setClearing(true)
@@ -742,7 +759,7 @@ export function FloorSetupPage() {
       // Plans and the model: the Technical Lead and the engineers of the project (Section 2).
       !(!editor.canEdit && (k === 'open' || k === 'save' || k === 'clear')) &&
       !(k === 'open' && uploading) &&
-      !(k === 'undo' && !editor.canUndo) &&
+      !(k === 'undo' && !editor.canUndo && !draft) &&
       !(k === 'redo' && !editor.canRedo),
   );
 

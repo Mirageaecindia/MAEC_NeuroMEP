@@ -509,8 +509,10 @@ export const SECTIONS: GuideSection[] = [
           <li>
             Click on the plan to add bends: each click is joined to the last by a straight line, at
             any angle. Hold Shift while clicking to keep a leg horizontal or vertical (the last leg
-            then reaches the component with a right-angle bend). Backspace removes the last bend.
-            The length is measured along the line as drawn.
+            then reaches the component with a right-angle bend). A feeder connects only when you
+            click on the symbol itself; a click beside it is a bend. Backspace, Ctrl+Z or the
+            toolbar Undo take back the last point clicked (from the start point they cancel the
+            feeder). The length is measured along the line as drawn.
           </li>
           <li>Click the component it feeds. The feeder gets a tag, a way number and a length.</li>
         </ol>
@@ -837,9 +839,9 @@ export const SECTIONS: GuideSection[] = [
           Schedules are blocked (E3101) while a row is out of date, not calculated, blocked or has a
           failing check - contractors build from them. The calculation sheet is never blocked: it
           records blocked and failing rows as they are. Choosing Excel - Draft or PDF - Draft in the
-          format list saves the schedules anyway as <code>_Schedules_DRAFT_v&lt;n&gt;</code>: every sheet headed
-          DRAFT - NOT FOR CONSTRUCTION and each failing row named in its remarks - never for
-          building from.
+          format list saves the schedules anyway as <code>_Schedules_DRAFT_v&lt;n&gt;</code>: every
+          sheet headed DRAFT - NOT FOR CONSTRUCTION and each failing row named in its remarks -
+          never for building from.
         </Rule>
         <p>
           File names carry a version: <code>_v1</code>, <code>_v2</code>... - a download never

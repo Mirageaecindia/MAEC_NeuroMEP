@@ -334,6 +334,36 @@ describe('#TASK-13 drawing cables (WBS 1.3.2)', () => {
     expect(chip('Feeder')).toHaveAttribute('aria-pressed', 'true');
   });
 
+  it('connects only on a click on the symbol, and Undo / Ctrl+Z step back one point (1 Dec 2026)', async () => {
+    open(LEAD);
+    await planReady();
+    await placeAt('SMDB', 300, 300);
+    await placeAt('DB', 600, 450);
+    // The selected DB's outline is its symbol + 8 px.
+    const outline = screen.getByRole('img', { name: 'DB-GF-01 (selected)' }).querySelector('rect');
+    const half = (Number(outline?.getAttribute('width')) - 8) / 2;
+    expect(half).toBeLessThan(14); // so the click below is within the old 20 px reach
+    await userEvent.click(chip('Feeder'));
+    await chooseConstruction();
+    const points = () =>
+      document.querySelector('.cable-preview')?.getAttribute('points')?.trim().split(/\s+/)
+        .length ?? 0;
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 300, clientY: 300 }); // SMDB
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 600, clientY: 310 }); // bend
+    // Just beside the DB symbol (outside it): a bend, not a connection.
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 600, clientY: 450 - half - 6 });
+    expect(screen.queryByRole('img', { name: /^Cable / })).not.toBeInTheDocument();
+    expect(points()).toBe(3);
+    // Ctrl+Z, then the toolbar Undo: back one point each time, the feeder is still being drawn.
+    fireEvent.keyDown(window, { key: 'z', ctrlKey: true });
+    expect(points()).toBe(2);
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(points()).toBe(1);
+    // On the symbol: connects.
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 600, clientY: 450 });
+    expect(await screen.findByRole('img', { name: 'Cable FGF-1 (selected)' })).toBeInTheDocument();
+  });
+
   it('starts a feeder on any component, a DB too (A-20), and Escape cancels it', async () => {
     open(LEAD);
     await planReady();

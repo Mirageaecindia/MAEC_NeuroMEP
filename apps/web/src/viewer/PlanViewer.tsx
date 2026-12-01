@@ -483,6 +483,18 @@ export function PlanViewer(props: {
           return Math.hypot(p.x - s.x, p.y - s.y) <= Math.max(HIT_PX, half(m));
         })
       : undefined;
+  /**
+   * The component whose symbol itself is under a screen point - no margin around it. A feeder
+   * connects only when the click is on the symbol, not near it (user request 1 Dec 2026).
+   */
+  const hitSymbol = (s: { x: number; y: number }) =>
+    page
+      ? markers.find((m) => {
+          const p = pdfToScreen(m.at, view, page.transform);
+          const r = Math.max(half(m), 4);
+          return Math.abs(p.x - s.x) <= r && Math.abs(p.y - s.y) <= r;
+        })
+      : undefined;
   /** Where a marker's tag is drawn on screen (centre of its text) and its size. */
   const labelBox = (m: PlanMarker, offset = m.labelOffset) => {
     const c = pdfToScreen(m.at, view, page!.transform);
@@ -554,7 +566,11 @@ export function PlanViewer(props: {
     if (e.button === 0 && !picking && page) {
       const s = local(e);
       if (props.cableMode) {
-        props.onCableClick?.(screenToPdf(s, view, page.transform), hit(s)?.id ?? null, e.shiftKey);
+        props.onCableClick?.(
+          screenToPdf(s, view, page.transform),
+          hitSymbol(s)?.id ?? null,
+          e.shiftKey,
+        );
         return;
       }
       if (props.placing) {
