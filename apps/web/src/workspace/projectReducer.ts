@@ -138,6 +138,8 @@ export type ProjectAction =
         busbar?: BusbarSpec;
         /** Typed length of a feeder drawn in the Building tab (8 Nov 2026). */
         manualLengthM?: number;
+        /** Length typed over the calculated one (1 Dec 2026); null = calculated again. */
+        lengthOverrideM?: number | null;
       };
     }
   | { type: 'removeCables'; ids: string[] }
@@ -423,7 +425,7 @@ export function projectReducer(p: Project, a: ProjectAction): Project {
         model: {
           ...p.model,
           cables: p.model.cables.map((c) =>
-            c.id === a.id ? { ...c, ...a.patch, version: c.version + 1 } : c,
+            c.id === a.id ? patchCable(c, a.patch) : c,
           ),
         },
       };
@@ -564,4 +566,13 @@ export function projectReducer(p: Project, a: ProjectAction): Project {
         meta: { ...p.meta, lastPage: a.page, reachedPage: laterPage(reachedPage(p.meta), a.page) },
       };
   }
+}
+
+/** A cable patch; lengthOverrideM null removes the typed length (calculated again). */
+function patchCable(c: Cable, patch: Record<string, unknown>): Cable {
+  const { lengthOverrideM, ...rest } = patch;
+  const next = { ...c, ...rest, version: c.version + 1 } as Cable;
+  if (lengthOverrideM === null) delete next.lengthOverrideM;
+  else if (typeof lengthOverrideM === 'number') next.lengthOverrideM = lengthOverrideM;
+  return next;
 }

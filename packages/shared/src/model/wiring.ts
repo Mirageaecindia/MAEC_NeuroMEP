@@ -105,7 +105,7 @@ export interface LengthRule {
  * addition per cable (5 m in the Dubai pack, replacing 1 m + 10 %), plus any percentage allowance.
  */
 export function cableLength(
-  cable: Pick<Cable, 'route' | 'verticalM' | 'manualLengthM'>,
+  cable: Pick<Cable, 'route' | 'verticalM' | 'manualLengthM' | 'lengthOverrideM'>,
   rule: LengthRule,
 ): { routedM: number; additionM: number; allowanceM: number; totalM: number } {
   // A feeder between floors: the length the engineer typed, as it is (8 Nov 2026).
@@ -115,7 +115,9 @@ export function cableLength(
   const routedM = segmentsLength(cable.route);
   const additionM = rule.additionM ?? cable.verticalM;
   const allowanceM = ((routedM + additionM) * rule.allowancePct) / 100;
-  return { routedM, additionM, allowanceM, totalM: routedM + additionM + allowanceM };
+  // Typed over the calculated length in the Engineering Property (1 Dec 2026): used as it is.
+  const totalM = cable.lengthOverrideM ?? routedM + additionM + allowanceM;
+  return { routedM, additionM, allowanceM, totalM };
 }
 
 // ----- outgoing ways and tags ---------------------------------------------------------------------

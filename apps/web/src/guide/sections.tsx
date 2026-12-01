@@ -1089,6 +1089,13 @@ export const SECTIONS: GuideSection[] = [
           floor&apos;s calibration, <Term>plus 5 m</Term> (rule pack) for the ends and vertical
           drops. A riser&apos;s length is the one typed in Busbar Riser Design.
         </p>
+        <p>
+          The length can be changed: click the feeder and type a length in{' '}
+          <Term>Length (m)</Term> of the Engineering Property (Enter or leaving the field saves it).
+          The typed length is used as it is, with no 5 m added, until it is emptied or{' '}
+          <Term>Use calculated length</Term> is clicked; the calculated figure stays shown beside
+          it. A change marks the sizes out of date.
+        </p>
         <CalcButton example="length" />
       </>
     ),

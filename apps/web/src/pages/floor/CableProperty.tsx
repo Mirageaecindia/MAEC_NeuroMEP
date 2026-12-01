@@ -24,7 +24,15 @@ export function CableProperty(props: {
   length: (LengthRule & { interim: boolean }) | null;
   editable: boolean;
   takenTags: string[];
-  onChange: (patch: { tag?: string; feederType?: FeederType; busbar?: BusbarSpec }) => void;
+  onChange: (patch: {
+    tag?: string;
+    feederType?: FeederType;
+    busbar?: BusbarSpec;
+    /** Typed over the calculated length (1 Dec 2026); null = calculated again. */
+    lengthOverrideM?: number | null;
+    /** Typed length of a feeder between floors (Building tab, A-21). */
+    manualLengthM?: number;
+  }) => void;
   onEditConstruction: () => void;
   onDelete: () => void;
 }) {
@@ -41,6 +49,27 @@ export function CableProperty(props: {
     return `${e?.tag ?? '?'}${port === 'normal' || port === 'standby' ? ` (${port})` : ''}`;
   };
   const length = cableLength(cable, props.length ?? { allowancePct: 0, additionM: null });
+  const between = cable.manualLengthM !== undefined;
+  const typed = between || cable.lengthOverrideM !== undefined;
+  const calculatedM = length.routedM + length.additionM + length.allowanceM;
+  const [lengthText, setLengthText] = useState(length.totalM.toFixed(2));
+  const lengthValue = Number(lengthText);
+  const lengthError =
+    lengthText.trim() !== '' && !(Number.isFinite(lengthValue) && lengthValue > 0)
+      ? 'Enter a length above 0 m.'
+      : null;
+  /** Commits the typed length (Enter or leaving the field); empty = calculated again. */
+  function commitLength() {
+    if (lengthError) return setLengthText(length.totalM.toFixed(2));
+    if (lengthText.trim() === '') {
+      if (between) return setLengthText(length.totalM.toFixed(2));
+      if (cable.lengthOverrideM !== undefined) props.onChange({ lengthOverrideM: null });
+      return setLengthText(calculatedM.toFixed(2));
+    }
+    const v = Math.round(lengthValue * 100) / 100;
+    if (v.toFixed(2) === length.totalM.toFixed(2)) return;
+    props.onChange(between ? { manualLengthM: v } : { lengthOverrideM: v });
+  }
   const c = cable.construction;
   const isBusbar = cable.feederType === 'busbar';
   const bb = cable.busbar ?? DEFAULT_BUSBAR;
@@ -164,16 +193,46 @@ export function CableProperty(props: {
             </dd>
           </>
         )}
-        <dt>Length :</dt>
+        <dt>
+          <label htmlFor="cable-length">Length (m) :</label>
+        </dt>
         <dd>
-          <span>
-            <strong>{m(length.totalM)}</strong>
-          </span>
-          <span className="muted">
-            routed {m(length.routedM)} + {m(length.additionM)} added
-            {length.allowanceM > 0 &&
-              ` + ${props.length!.allowancePct} %${props.length!.interim ? ' (interim, OI-17)' : ''} ${m(length.allowanceM)}`}
-          </span>
+          <input
+            id="cable-length"
+            className="pill-input"
+            inputMode="decimal"
+            value={lengthText}
+            disabled={!props.editable}
+            aria-invalid={lengthError !== null}
+            title="Calculated by the application; type a length to use it instead (empty = calculated again)."
+            onChange={(e) => setLengthText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') e.currentTarget.blur();
+            }}
+            onBlur={commitLength}
+          />
+          {lengthError && <span className="field-error">{lengthError}</span>}
+          {between ? (
+            <span className="muted">typed for a feeder between floors</span>
+          ) : (
+            <span className="muted">
+              {typed ? `typed by the engineer; calculated ${m(calculatedM)} = ` : ''}
+              routed {m(length.routedM)} + {m(length.additionM)} added
+              {length.allowanceM > 0 &&
+                ` + ${props.length!.allowancePct} %${props.length!.interim ? ' (interim, OI-17)' : ''} ${m(length.allowanceM)}`}
+            </span>
+          )}
+          {!between && typed && props.editable && (
+            <button
+              className="btn-link"
+              onClick={() => {
+                props.onChange({ lengthOverrideM: null });
+                setLengthText(calculatedM.toFixed(2));
+              }}
+            >
+              Use calculated length
+            </button>
+          )}
         </dd>
         {isBusbar ? (
           <>

@@ -98,6 +98,11 @@ export const CableSchema = z.object({
    */
   manualLengthM: z.number().positive().optional(),
   /**
+   * Length typed by the engineer over the calculated one for a feeder drawn on a plan (user
+   * request 1 Dec 2026): used as the whole length (no + 5 m added); absent = calculated.
+   */
+  lengthOverrideM: z.number().positive().optional(),
+  /**
    * Corners of a feeder drawn in the Building tab, in that diagram's units (user request 9 Nov
    * 2026: the engineer draws the path, as on a plan). Drawing only: the length is typed.
    */

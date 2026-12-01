@@ -143,6 +143,21 @@ describe('#TASK-13 routes and length (FR-15, A-05)', () => {
       44,
     );
   });
+
+  it('uses a length typed over the calculated one as it is (1 Dec 2026)', () => {
+    const route = [
+      { x: 0, y: 0 },
+      { x: 30, y: 0 },
+    ];
+    const rule = { allowancePct: 0, additionM: 5 };
+    expect(cableLength({ route, verticalM: 1, lengthOverrideM: 52.5 }, rule)).toEqual({
+      routedM: 30,
+      additionM: 5,
+      allowanceM: 0,
+      totalM: 52.5,
+    });
+    expect(cableLength({ route, verticalM: 1 }, rule).totalM).toBe(35);
+  });
 });
 
 describe('#TASK-13 outgoing ways and tags (FR-15, 12.4)', () => {
