@@ -269,6 +269,7 @@ export function ElementFields(props: {
                   defaultValue={(value as string) ?? ''}
                   disabled={!props.editable}
                   onBlur={(e) => e.target.value !== value && commit(f.key, e.target.value)}
+                  onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
                 />
               ) : f.type === 'bool' ? (
                 <input

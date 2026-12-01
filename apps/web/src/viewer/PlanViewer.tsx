@@ -543,6 +543,12 @@ export function PlanViewer(props: {
     (Math.atan2(s.y - c.y, s.x - c.x) * 180) / Math.PI;
 
   function onMouseDown(e: ReactMouseEvent) {
+    // A field being typed in (e.g. the Engineering Property) saves on blur; the plan's handlers
+    // call preventDefault, which would keep the focus there, so the typed value was lost when
+    // another component was selected (user report 1 Dec 2026). Blur it first: it saves to the
+    // component it belongs to before the selection changes.
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && active.matches('input, textarea, select')) active.blur();
     // Outside calibration the left button places (armed item), selects / moves a component, or
     // pans the empty plan. Middle or Shift + right button always pan.
     if (e.button === 0 && !picking && page) {

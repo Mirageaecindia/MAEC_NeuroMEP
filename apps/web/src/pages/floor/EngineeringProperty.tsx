@@ -112,6 +112,7 @@ export function EngineeringProperty(props: {
             disabled={!props.editable}
             aria-invalid={tagError !== null}
             onChange={(e) => setTag(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             onBlur={() => {
               if (tagError) setTag(element.tag);
               else if (tag.trim() !== element.tag) props.onChange({ tag: tag.trim() });
@@ -129,6 +130,7 @@ export function EngineeringProperty(props: {
             value={description}
             disabled={!props.editable}
             onChange={(e) => setDescription(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             onBlur={() => {
               if (description !== element.description) props.onChange({ description });
             }}
@@ -148,6 +150,7 @@ export function EngineeringProperty(props: {
             value={rotation}
             disabled={!props.editable}
             onChange={(e) => setRotation(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
             onBlur={() => {
               const deg = Number(rotation);
               if (rotation.trim() === '' || !Number.isFinite(deg)) {

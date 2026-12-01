@@ -4,6 +4,7 @@ Record every change to the design document, CLAUDE.md decisions or reference dat
 
 | Date | Version | Change | Affects |
 |---|---|---|---|
+| 2026-12-01 | Web (user report) | Engineering Property: a value typed in a text / number field (location, description, tag, rotation, power factor ...) was lost when another component was clicked on the plan - the plan's mouse-down kept the focus in the field, so it never saved. The plan now ends the edit first (the value saves to its own component); Enter also saves. Test added. | web |
 | 2026-11-30 | Web (user feedback) | Left panel resizing works as the Floor Setup right panel: the zoom scaling is removed, contents rewrap at the same text size, the Download button keeps its own width, 10 px handle. | web |
 | 2026-11-30 | Web (user feedback) | Left panel: contents scale with its width (text, ticks, format list and Download together) instead of only the Download button stretching. | web |
 | 2026-11-30 | Web (user request) | Draft moved into the Output format list (Excel / PDF / Excel - Draft / PDF - Draft; the button reads Download draft), no separate button. Left panel resizable on every page by dragging its right edge (140-480 px, remembered per browser). | web, guide |

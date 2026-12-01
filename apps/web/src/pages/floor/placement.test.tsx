@@ -522,6 +522,24 @@ describe('#TASK-15 load and equipment entry (WBS 1.3.4, 12.3)', () => {
     });
   });
 
+  it('keeps a typed location when another component is clicked on the plan (1 Dec 2026)', async () => {
+    open(LEAD);
+    await planReady();
+    await placeAt('DB', 300, 300);
+    await placeAt('DB', 500, 300);
+    // DB-GF-02 is selected: type its location, then click DB-GF-01 without leaving the field.
+    const where = within(card()).getByLabelText('Location / room :');
+    await userEvent.type(where, 'Elect Room 2');
+    expect(where).toHaveFocus();
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 300, clientY: 300 });
+    fireEvent.mouseUp(canvasArea());
+    expect(await screen.findByRole('img', { name: 'DB-GF-01 (selected)' })).toBeInTheDocument();
+    fireEvent.mouseDown(canvasArea(), { button: 0, clientX: 500, clientY: 300 });
+    fireEvent.mouseUp(canvasArea());
+    expect(await screen.findByRole('img', { name: 'DB-GF-02 (selected)' })).toBeInTheDocument();
+    expect(within(card()).getByLabelText('Location / room :')).toHaveValue('Elect Room 2');
+  });
+
   it('updates the live load table and connected kVA as loads are entered (FR-18)', async () => {
     open(LEAD);
     await planReady();
