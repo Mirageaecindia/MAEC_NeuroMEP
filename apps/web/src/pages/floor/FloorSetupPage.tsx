@@ -226,6 +226,9 @@ export function FloorSetupPage() {
   } | null>(null);
   const length = lengthRule(project);
 
+  /** Building tab: steps its feeder being drawn back; whether one is being drawn. */
+  const buildingStepBack = useRef<(() => boolean) | null>(null);
+  const [buildingDrawing, setBuildingDrawing] = useState(false);
   /** A feeder being drawn goes back to the point clicked before; from its start it is cancelled. */
   function stepBack() {
     if (!draft) return;
@@ -311,11 +314,23 @@ export function FloorSetupPage() {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const typing = (e.target as HTMLElement | null)?.closest?.('input, textarea, select');
+      const ctrl = e.ctrlKey || e.metaKey;
       if (typing || building) {
         if (e.key === 'Escape') setDraft(null);
+        // Building tab: Ctrl+Z / Ctrl+Y undo / redo changes when no feeder is being drawn (the
+        // tab itself steps a feeder being drawn back).
+        if (!typing && !buildingDrawing && ctrl) {
+          const k = e.key.toLowerCase();
+          if (k === 'z' && !e.shiftKey && editor.canUndo) {
+            e.preventDefault();
+            editor.undo();
+          } else if ((k === 'y' || (k === 'z' && e.shiftKey)) && editor.canRedo) {
+            e.preventDefault();
+            editor.redo();
+          }
+        }
         return;
       }
-      const ctrl = e.ctrlKey || e.metaKey;
       if (e.key === 'Escape') {
         setArmed(null);
         setSelectedId(null);
@@ -729,7 +744,8 @@ export function FloorSetupPage() {
     status: () =>
       floor ? setStatusOpen(true) : notice('Set the number of floors on Import File first.'),
     // While a feeder is being drawn, Undo takes back its last point, not the last change.
-    undo: () => (draft ? stepBack() : editor.undo()),
+    undo: () =>
+      building ? buildingStepBack.current?.() || editor.undo() : draft ? stepBack() : editor.undo(),
     clear: () =>
       mine.length > 0
         ? setClearing(true)
@@ -759,7 +775,7 @@ export function FloorSetupPage() {
       // Plans and the model: the Technical Lead and the engineers of the project (Section 2).
       !(!editor.canEdit && (k === 'open' || k === 'save' || k === 'clear')) &&
       !(k === 'open' && uploading) &&
-      !(k === 'undo' && !editor.canUndo && !draft) &&
+      !(k === 'undo' && !editor.canUndo && !(building ? buildingDrawing : draft)) &&
       !(k === 'redo' && !editor.canRedo),
   );
 
@@ -863,6 +879,8 @@ export function FloorSetupPage() {
           }
           onSave={() => void editor.save()}
           feederArmed={armed === 'cable'}
+          stepBackRef={buildingStepBack}
+          onDrawing={setBuildingDrawing}
           symbols={symbols}
           onFeeder={(from, to, lengthM, path) => {
             if (!construction)

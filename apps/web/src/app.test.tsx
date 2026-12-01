@@ -926,6 +926,23 @@ describe('#TASK-06 / #TASK-17 / #TASK-18 Floor Setup and Building tab (Figma 3.1
       clientX: 600,
       clientY: 10,
     });
+    // Ctrl+Z and the toolbar Undo take back one point each, the feeder stays drawn (1 Dec 2026).
+    const draftPoints = () =>
+      document.querySelector('.building-feeder-draft')?.getAttribute('points')?.split(' ').length ??
+      0;
+    fireEvent.click(screen.getByRole('img', { name: 'Riser diagram' }), {
+      clientX: 600,
+      clientY: 200,
+    });
+    expect(draftPoints()).toBe(3);
+    fireEvent.keyDown(window, { key: 'z', ctrlKey: true });
+    expect(draftPoints()).toBe(2);
+    fireEvent.click(screen.getByRole('img', { name: 'Riser diagram' }), {
+      clientX: 600,
+      clientY: 200,
+    });
+    await userEvent.click(screen.getByRole('button', { name: 'Undo' }));
+    expect(draftPoints()).toBe(2);
     await userEvent.click(screen.getByRole('button', { name: 'SMDB-1-01 board' }));
     const ask = screen.getByRole('dialog', { name: 'Feeder length' });
     const connect = within(ask).getByRole('button', { name: 'Connect' });

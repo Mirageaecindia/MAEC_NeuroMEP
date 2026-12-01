@@ -668,7 +668,8 @@ export const SECTIONS: GuideSection[] = [
           <li>
             Draw the path: each click on the diagram makes a corner, kept horizontal or vertical
             like a riser diagram; the path always ends on the two components and moves with them
-            when the diagram is re-spaced. Backspace removes the last corner.
+            when the diagram is re-spaced. Backspace, Ctrl+Z or the toolbar Undo take back the last
+            corner (from the start the feeder is cancelled).
           </li>
           <li>
             Click the component it feeds, on any floor (Escape or the same component cancels).

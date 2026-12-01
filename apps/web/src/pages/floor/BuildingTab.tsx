@@ -33,12 +33,14 @@ import {
 } from '@neuromep/shared';
 import {
   useEffect,
+  useImperativeHandle,
   useMemo,
   useRef,
   useState,
   type KeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type ReactNode,
+  type Ref,
 } from 'react';
 import type { EngineReply } from '../../workspace/engineRun';
 import { Modal, NumberInput } from '../../components/fields';
@@ -112,6 +114,13 @@ export function BuildingTab(props: {
    * floor, then one on another, and type the feeder's length.
    */
   feederArmed?: boolean;
+  /**
+   * Set to a function taking back the last point of the feeder being drawn (true when there was
+   * one): the toolbar Undo uses it (1 Dec 2026).
+   */
+  stepBackRef?: Ref<() => boolean>;
+  /** Told when a feeder starts or stops being drawn (Undo is enabled while drawing). */
+  onDrawing?: (drawing: boolean) => void;
   /** A new feeder between two components with the length typed; returns why it cannot be. */
   onFeeder?: (from: Element, to: Element, lengthM: number, path: BuildingCorner[]) => string | null;
   /** Library symbols by item key (data URLs), drawn as in the Component Library (9 Nov 2026). */
@@ -402,14 +411,30 @@ export function BuildingTab(props: {
     const r = svgRef.current!.getBoundingClientRect();
     return { x: (e.clientX - r.left) / props.zoom, y: (e.clientY - r.top) / props.zoom };
   };
-  // Escape cancels the feeder being drawn; Backspace removes its last corner.
+  /** Back to the point clicked before; from the start point the feeder is cancelled. */
+  const stepBack = () => {
+    if (!drawing) return false;
+    setDraft(
+      drawing.points.length > 1 ? { ...drawing, points: drawing.points.slice(0, -1) } : null,
+    );
+    return true;
+  };
+  useImperativeHandle(props.stepBackRef, () => stepBack);
+  const isDrawing = drawing !== null;
+  const { onDrawing } = props;
+  useEffect(() => onDrawing?.(isDrawing), [isDrawing, onDrawing]);
+  // Escape cancels the feeder being drawn; Backspace / Ctrl+Z take back the last point.
   useEffect(() => {
     if (!drawing) return;
     const onKey = (e: globalThis.KeyboardEvent) => {
+      if ((e.target as HTMLElement | null)?.closest?.('input, textarea, select')) return;
       if (e.key === 'Escape') setDraft(null);
-      if (e.key === 'Backspace' && drawing.points.length > 1) {
+      const undo = (e.ctrlKey || e.metaKey) && !e.shiftKey && e.key.toLowerCase() === 'z';
+      if (e.key === 'Backspace' || undo) {
         e.preventDefault();
-        setDraft({ ...drawing, points: drawing.points.slice(0, -1) });
+        setDraft(
+          drawing.points.length > 1 ? { ...drawing, points: drawing.points.slice(0, -1) } : null,
+        );
       }
     };
     window.addEventListener('keydown', onKey);
