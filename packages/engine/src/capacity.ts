@@ -56,8 +56,8 @@ const isBlocked = (x: unknown): x is Blocked =>
 
 /** Grouping factor K2 by installation method (CableSizer GROUPB / GROUPJ / GROUPD). */
 function groupingFactor(c: Construction): TableValue {
-  const cir = c.groupedCircuits;
-  if (cir === null) return { found: false, detail: 'Enter the number of grouped circuits.' };
+  // No. of cables / circuits side by side; empty = 1, not grouped (user decision 1 Dec 2026).
+  const cir = c.groupedCircuits ?? 1;
   if (c.method === 'B') return tableValue('GROUPB', { CIR: cir });
   if (c.separation === null) return { found: false, detail: 'Enter the separation of the cables.' };
   const sep = c.separation === 'touching' ? 'TOUCHING' : c.separation;

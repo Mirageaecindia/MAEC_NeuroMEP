@@ -430,7 +430,7 @@ describe('#TASK-13 drawing cables (WBS 1.3.2)', () => {
       trays: null,
       depthM: 0.8,
       separation: '0.30',
-      groupedCircuits: null,
+      groupedCircuits: 1, // No. of cables / circuits starts at 1 (1 Dec 2026)
     });
   });
 

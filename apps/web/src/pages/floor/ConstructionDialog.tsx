@@ -46,7 +46,8 @@ export function ConstructionDialog(props: {
     trays: props.initial?.trays ?? null,
     depthM: props.initial?.depthM ?? null,
     separation: props.initial?.separation ?? null,
-    groupedCircuits: props.initial?.groupedCircuits ?? null,
+    // 1 = runs alone, not grouped (user decision 1 Dec 2026).
+    groupedCircuits: props.initial?.groupedCircuits ?? 1,
   }));
   const buried = draft.method === 'D-direct' || draft.method === 'D-duct';
   const onTray = draft.method === 'J';
@@ -107,7 +108,9 @@ export function ConstructionDialog(props: {
           </label>
         ))}
       </div>
-      <h3 className="construction-subhead">Installation (optional - empty = TBC)</h3>
+      <h3 className="construction-subhead">
+        Installation (empty = TBC; No. of cables / circuits empty = 1)
+      </h3>
       <div className="construction-grid">
         {onTray && (
           <label className="construction-row">
@@ -121,11 +124,13 @@ export function ConstructionDialog(props: {
           </label>
         )}
         <label className="construction-row">
-          <span>Grouped circuits</span>
+          <span title="Cables / circuits side by side in the same tray, duct or trench, this one included. 1 = runs alone (not grouped); empty counts as 1.">
+            No. of cables / circuits
+          </span>
           <NumberInput
             value={install.groupedCircuits}
             onChange={(groupedCircuits) => setInstall((i) => ({ ...i, groupedCircuits }))}
-            placeholder="TBC"
+            placeholder="1"
           />
         </label>
         {separations.length > 0 && (
@@ -168,7 +173,7 @@ export function ConstructionDialog(props: {
 
 const FIELD_LABELS: Record<string, string> = {
   trays: 'Trays',
-  groupedCircuits: 'Grouped circuits',
+  groupedCircuits: 'No. of cables / circuits',
   depthM: 'Depth of laying',
 };
 

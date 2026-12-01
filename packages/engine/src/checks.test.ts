@@ -87,7 +87,7 @@ describe('#TASK-21 / #TASK-22 C1 and C2 across the network (10.2 steps 4-6)', ()
 
   it('blocks C1 when installation data is missing (E2102) and keeps going with C2', () => {
     const p = network();
-    p.model.cables[1]!.construction = { ...TRAY, groupedCircuits: null };
+    p.model.cables[1]!.construction = { ...TRAY, separation: null };
     const db = toDb(p);
     expect(db).toMatchObject({ c1: 'blocked', status: 'blocked' });
     expect(db.errors).toContain('E2102');

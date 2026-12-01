@@ -204,7 +204,7 @@ export function CableProperty(props: {
 function installation(c: Cable['construction']): string {
   return [
     c.trays !== null && `${c.trays} tray${c.trays === 1 ? '' : 's'}`,
-    c.groupedCircuits !== null && `${c.groupedCircuits} grouped circuits`,
+    `${c.groupedCircuits ?? 1} cable${(c.groupedCircuits ?? 1) === 1 ? '' : 's'} / circuits${c.groupedCircuits === null ? ' (default)' : ''}`,
     c.separation !== null && `separation ${c.separation}`,
     c.depthM !== null && `${c.depthM} m deep`,
   ]

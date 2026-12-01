@@ -219,7 +219,7 @@ describe('#TASK-26 auto-sizing (10.13)', () => {
 
   it('does not size what it cannot: missing installation input stays blocked (E2102)', () => {
     const p = example2([8, 6, 6]);
-    p.model.cables[1]!.construction = { ...TRAY, groupedCircuits: null };
+    p.model.cables[1]!.construction = { ...TRAY, separation: null };
     const run = sizeCables(p);
     const db = checkFeeders(p, run.sized).find((f) => f.toId === 'db')!;
     expect(db.c1).toBe('blocked');

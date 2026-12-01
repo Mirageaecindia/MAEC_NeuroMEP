@@ -79,12 +79,16 @@ describe('#TASK-21 current-carrying capacity C1 (10.6, CableSizer tables)', () =
     expect(r.ok && r.warnings[0]).toMatch(/^W2103: NOMRATCU rates 300 mm² at 461 A, below 240 mm²/);
   });
 
-  it('blocks instead of assuming: missing grouping, trays, depth, temperature, FR cable', () => {
+  it('blocks instead of assuming: missing trays, depth, temperature, FR cable', () => {
     const reason = (c: C, site = SITE) => {
       const r = cableRating(c, 3, 10, 1, site);
       return r.ok ? 'ok' : `${r.code} ${r.detail}`;
     };
-    expect(reason({ ...TRAY, groupedCircuits: null })).toMatch(/E2102 Enter the number of grouped/);
+    // No. of cables / circuits empty = 1, not grouped (user decision 1 Dec 2026): sized, not blocked.
+    expect(reason({ ...TRAY, groupedCircuits: null })).toBe('ok');
+    expect(cableRating({ ...TRAY, groupedCircuits: null }, 3, 10, 1, SITE)).toEqual(
+      cableRating({ ...TRAY, groupedCircuits: 1 }, 3, 10, 1, SITE),
+    );
     expect(reason({ ...TRAY, trays: null })).toMatch(/Enter the number of trays/);
     expect(reason({ ...TRAY, separation: null })).toMatch(/Enter the separation/);
     expect(reason({ ...TRAY, method: 'D-duct', separation: 'touching', depthM: null })).toMatch(

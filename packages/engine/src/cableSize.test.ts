@@ -187,7 +187,7 @@ describe('#TASK-26 result status (10.13)', () => {
     b.project.model.cables = b.project.model.cables.filter((c) => c.id !== 'c-tx-mdb');
     expect(feederTo(b, 'db').provisionalReasons).toContain('upstream-not-connected');
     const m = simple();
-    m.project.model.cables[1]!.construction.groupedCircuits = null;
+    m.project.model.cables[1]!.construction.separation = null;
     expect(feederTo(m, 'db').status).toBe('blocked');
   });
 

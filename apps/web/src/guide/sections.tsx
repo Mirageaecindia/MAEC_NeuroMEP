@@ -585,7 +585,7 @@ export const SECTIONS: GuideSection[] = [
           its two ends (e.g. <code>F-01 (MDB-1 → DB-1)</code>) and a few words - unlinked equipment
           (W1803), fire-rated feeders (W2701 / W2702) and, from the last Cable Size, blocked feeders
           and failing checks (a blocked feeder names what is missing, e.g.{' '}
-          <em>Enter the number of grouped circuits</em> for E2102). Hover for the full message and
+          <em>Enter the separation of the cables</em> for E2102). Hover for the full message and
           what to do; click to select the item, open its floor and show it on the plan (it flashes
           orange).
         </p>
