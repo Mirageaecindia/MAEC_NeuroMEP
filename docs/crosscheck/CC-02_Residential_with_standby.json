@@ -1713,7 +1713,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 20,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -1799,7 +1799,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "DB-EL incomer: MCCB 20 A, 36 kA breaking capacity (tier 2) vs Ik\"max 2.00 kA at the panel."
+            "detail": "DB-EL incomer: MCCB 20 A, 35 kA breaking capacity (tier 2) vs Ik\"max 2.00 kA at the panel."
           },
           {
             "step": "ECC",
@@ -1880,7 +1880,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 32,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -1966,7 +1966,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "DB-LL incomer: MCCB 32 A, 36 kA breaking capacity (tier 2) vs Ik\"max 3.28 kA at the panel."
+            "detail": "DB-LL incomer: MCCB 32 A, 35 kA breaking capacity (tier 2) vs Ik\"max 3.28 kA at the panel."
           },
           {
             "step": "ECC",
@@ -2716,7 +2716,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 20,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -2802,7 +2802,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "DB-EL incomer: MCCB 20 A, 36 kA breaking capacity (tier 2) vs Ik\"max 2.00 kA at the panel."
+            "detail": "DB-EL incomer: MCCB 20 A, 35 kA breaking capacity (tier 2) vs Ik\"max 2.00 kA at the panel."
           },
           {
             "step": "ECC",
@@ -2883,7 +2883,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 32,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -2969,7 +2969,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "DB-LL incomer: MCCB 32 A, 36 kA breaking capacity (tier 2) vs Ik\"max 3.28 kA at the panel."
+            "detail": "DB-LL incomer: MCCB 32 A, 35 kA breaking capacity (tier 2) vs Ik\"max 3.28 kA at the panel."
           },
           {
             "step": "ECC",
@@ -3080,7 +3080,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 63,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -3147,7 +3147,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 63,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }

@@ -2069,7 +2069,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2107,7 +2107,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -2194,7 +2194,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -2236,7 +2236,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2274,7 +2274,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -2361,7 +2361,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -2403,7 +2403,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2441,7 +2441,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -2528,7 +2528,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -2570,7 +2570,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2608,7 +2608,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -2695,7 +2695,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -2737,7 +2737,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2775,7 +2775,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -2862,7 +2862,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -2904,7 +2904,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -2942,7 +2942,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -3029,7 +3029,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -3071,7 +3071,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -3109,7 +3109,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -3196,7 +3196,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -3238,7 +3238,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -3276,7 +3276,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -3363,7 +3363,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -3405,7 +3405,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -3443,7 +3443,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -3530,7 +3530,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -3572,7 +3572,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -3610,7 +3610,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -3697,7 +3697,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4088,7 +4088,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4126,7 +4126,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -4213,7 +4213,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4255,7 +4255,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4293,7 +4293,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -4380,7 +4380,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4422,7 +4422,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4460,7 +4460,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -4547,7 +4547,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4589,7 +4589,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4627,7 +4627,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -4714,7 +4714,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4756,7 +4756,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4794,7 +4794,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -4881,7 +4881,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -4923,7 +4923,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -4961,7 +4961,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -5048,7 +5048,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -5090,7 +5090,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -5128,7 +5128,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -5215,7 +5215,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -5257,7 +5257,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -5295,7 +5295,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -5382,7 +5382,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -5424,7 +5424,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -5462,7 +5462,7 @@
           "type": "MCCB",
           "ratingA": 25,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -5549,7 +5549,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -5591,7 +5591,7 @@
           },
           "C3": {
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           "C4": {
             "state": "warning",
@@ -5629,7 +5629,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "faultRatingKa": 36,
+          "faultRatingKa": 35,
           "tier": 2,
           "incomer": {
             "type": "MCCB",
@@ -5716,7 +5716,7 @@
           },
           {
             "step": "C3",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 26.10 kA, ip 45.87 kA at the breaker."
           },
           {
             "step": "Incomer",
@@ -5831,7 +5831,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 300,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }

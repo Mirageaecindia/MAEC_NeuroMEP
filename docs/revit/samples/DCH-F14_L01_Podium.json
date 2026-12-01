@@ -949,7 +949,7 @@
           "type": "MCCB",
           "ratingA": 20,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -984,7 +984,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1107,7 +1107,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -1142,7 +1142,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -1574,7 +1574,7 @@
           "type": "MCCB",
           "ratingA": 63,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -1609,7 +1609,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2542,7 +2542,7 @@
           "type": "MCCB",
           "ratingA": 20,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -2577,7 +2577,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2689,7 +2689,7 @@
           "type": "MCCB",
           "ratingA": 32,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -2724,7 +2724,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",
@@ -2860,7 +2860,7 @@
           "type": "MCCB",
           "ratingA": 63,
           "poles": "3P",
-          "breakingCapacityKa": 36
+          "breakingCapacityKa": 35
         },
         "cable": {
           "runs": 1,
@@ -2895,7 +2895,7 @@
           "C3": {
             "name": "Breaking / making capacity",
             "state": "pass",
-            "detail": "Fault duty by tier (tier 2 panel): MCCB 36 kA (Icm 75.6 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
+            "detail": "Fault duty by tier (tier 2 panel): MCCB 35 kA (Icm 73.5 kA) vs Ik\"max 21.39 kA, ip 32.66 kA at the breaker."
           },
           "C4": {
             "name": "Thermal withstand",

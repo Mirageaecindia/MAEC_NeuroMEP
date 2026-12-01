@@ -29,19 +29,19 @@ describe('A-38 fault duty by panel tier (30 Nov 2026)', () => {
     expect(Object.fromEntries(t)).toEqual({ lv: 1, sa: 2, sb: 3, db: 3 });
   });
 
-  it('UAE: tier 1 50 kA, tier 2 36 kA in and out, tier 3 25 kA', () => {
+  it('UAE: tier 1 50 kA, tier 2 35 kA in and out, tier 3 25 kA', () => {
     const b = net();
     expect(at(b, 'lv').duty?.icuKa).toBe(50); // from the transformer: the LV incomer, tier 1
     expect(at(b, 'sa')).toMatchObject({ tier: 1, duty: { icuKa: 50 } });
-    expect(at(b, 'sa').incomer).toMatchObject({ type: 'MCCB', faultRatingKa: 36, tier: 2 });
-    expect(at(b, 'sb')).toMatchObject({ tier: 2, duty: { icuKa: 36 } });
+    expect(at(b, 'sa').incomer).toMatchObject({ type: 'MCCB', faultRatingKa: 35, tier: 2 });
+    expect(at(b, 'sb')).toMatchObject({ tier: 2, duty: { icuKa: 35 } });
     expect(at(b, 'db')).toMatchObject({ tier: 3, duty: { icuKa: 25 } });
   });
 
-  it('Emaar: tier 2 incomer 36 kA, its outgoing ways 25 kA', () => {
+  it('Emaar: tier 2 incomer 35 kA, its outgoing ways 25 kA', () => {
     const b = net();
     b.project.calculation.demandMethod = 'dubai-emaar';
-    expect(at(b, 'sa').incomer?.faultRatingKa).toBe(36);
+    expect(at(b, 'sa').incomer?.faultRatingKa).toBe(35);
     expect(at(b, 'sb').duty?.icuKa).toBe(25);
   });
 
@@ -74,7 +74,7 @@ describe('A-38 fault duty by panel tier (30 Nov 2026)', () => {
     )!;
     // The tap-off box sits on the riser of the LV panel (tier 1): 50 kA; the SMDB is tier 2.
     expect(tapOff.device).toMatchObject({ faultRatingKa: 50, tier: 1 });
-    expect(tapOff.device?.incomer).toMatchObject({ faultRatingKa: 36, tier: 2 });
+    expect(tapOff.device?.incomer).toMatchObject({ faultRatingKa: 35, tier: 2 });
     expect(tapOff.checks.C3?.state).toBe('pass');
   });
 });

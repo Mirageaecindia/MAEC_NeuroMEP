@@ -4,6 +4,7 @@ Record every change to the design document, CLAUDE.md decisions or reference dat
 
 | Date | Version | Change | Affects |
 |---|---|---|---|
+| 2026-12-01 | Doc A-38 + rule pack + engine (user decision) | Fault duty tier 2 = 35 kA (UAE incomer and outgoing, Emaar incomer), replacing 36 kA; an MCCB takes the tier value itself instead of the next listed rating; ACBs keep their lowest rating >= the tier value (50 kA). Tests, guide, cross-check pack and Revit samples updated. | rulepacks, engine, shared, web, docs |
 | 2026-12-01 | Web (user request) | Building tab: Ctrl+Z and the toolbar Undo take back the last corner of a feeder between floors being drawn (as Backspace), instead of undoing a change; Ctrl+Z / Ctrl+Y undo / redo there otherwise. Test added. | web, guide |
 | 2026-12-01 | Web (user request) | Drawing feeders: a click connects only on the symbol itself (the 20 px reach around small symbols made a bend near a panel connect to it); Undo, Ctrl+Z and Backspace take back the last point clicked instead of the whole feeder; Ctrl+Z / Ctrl+Y undo / redo on Floor Setup. Test added. | web, guide |
 | 2026-12-01 | Web (user report) | Engineering Property: a value typed in a text / number field (location, description, tag, rotation, power factor ...) was lost when another component was clicked on the plan - the plan's mouse-down kept the focus in the field, so it never saved. The plan now ends the edit first (the value saves to its own component); Enter also saves. Test added. | web |

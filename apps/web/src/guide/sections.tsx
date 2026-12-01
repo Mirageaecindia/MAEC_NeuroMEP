@@ -1168,15 +1168,15 @@ export const SECTIONS: GuideSection[] = [
         <p>
           <Term>Fault duty by panel tier</Term> (30 Nov 2026): tier 1 = the first panel after the
           transformer / generator (LV panel, MDB) <strong>50 kA</strong>; tier 2 = a panel fed from
-          tier 1 <strong>36 kA</strong> (incomer and ways; Emaar: incomer 36 kA, outgoing ways{' '}
+          tier 1 <strong>35 kA</strong> (incomer and ways; Emaar: incomer 35 kA, outgoing ways{' '}
           <strong>25 kA</strong>); tier 3 = anything further <strong>25 kA</strong> - by position,
-          not by panel type (an SMDB fed from an SMDB is tier 3). Each breaker takes the lowest
-          breaking capacity of its type at or above its tier value (MCCB 25 / 36 / 50 / 65, ACB 50 /
-          65 / 85 kA). Every panel has its own <Term>incomer</Term>: the rating of the breaker
-          feeding it, its type from the panel&apos;s Incomer device and its own tier&apos;s kA; an
-          isolator gets the tier value as its 1 s short-time withstand. When Ik&quot; max at a
-          breaker or panel is above its tier value the row gets an orange warning (W2005); the tier
-          value is kept - the engineer decides.
+          not by panel type (an SMDB fed from an SMDB is tier 3). An MCCB takes its tier value
+          itself (50 / 35 / 25 kA); an ACB the lowest of its ratings at or above it (50 / 65 / 85
+          kA). Every panel has its own <Term>incomer</Term>: the rating of the breaker feeding it,
+          its type from the panel&apos;s Incomer device and its own tier&apos;s kA; an isolator gets
+          the tier value as its 1 s short-time withstand. When Ik&quot; max at a breaker or panel is
+          above its tier value the row gets an orange warning (W2005); the tier value is kept - the
+          engineer decides.
         </p>
         <CalcButton example="breaker" />
       </>

@@ -319,7 +319,13 @@ export function tierRules(project: Project) {
             ? tierTable.tier2Incomer
             : tierTable.tier2Outgoing
           : tierTable.tier3;
+  /**
+   * Fault duty of a breaker type in a tier: an MCCB takes the tier value itself (35 kA at tier 2,
+   * user decision 1 Dec 2026 - not rounded up to 36 kA); an ACB the lowest of its listed
+   * ratings at or above it.
+   */
   const ofType = (type: BreakerType, ka: number) => {
+    if (type === 'MCCB') return ka;
     const list = [
       ...(pack.devices.breakerTypes.find((t) => t.type === type)?.faultRatingsKa ?? [ka]),
     ].sort((a, b) => a - b);

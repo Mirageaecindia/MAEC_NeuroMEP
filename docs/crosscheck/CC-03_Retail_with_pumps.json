@@ -1074,7 +1074,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 40,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -1160,7 +1160,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "MCC-1 incomer: MCCB 40 A, 36 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
+            "detail": "MCC-1 incomer: MCCB 40 A, 35 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
           },
           {
             "step": "ECC",
@@ -1562,7 +1562,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 100,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -1648,7 +1648,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "SMDB-R incomer: MCCB 100 A, 36 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
+            "detail": "SMDB-R incomer: MCCB 100 A, 35 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
           },
           {
             "step": "C7",
@@ -2257,7 +2257,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 40,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -2343,7 +2343,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "MCC-1 incomer: MCCB 40 A, 36 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
+            "detail": "MCC-1 incomer: MCCB 40 A, 35 kA breaking capacity (tier 2) vs Ik\"max 4.50 kA at the panel."
           },
           {
             "step": "ECC",
@@ -2745,7 +2745,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 100,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
@@ -2831,7 +2831,7 @@
           },
           {
             "step": "Incomer",
-            "detail": "SMDB-R incomer: MCCB 100 A, 36 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
+            "detail": "SMDB-R incomer: MCCB 100 A, 35 kA breaking capacity (tier 2) vs Ik\"max 11.62 kA at the panel."
           },
           {
             "step": "C7",
@@ -3288,7 +3288,7 @@
           "incomer": {
             "type": "MCCB",
             "ratingA": 63,
-            "faultRatingKa": 36,
+            "faultRatingKa": 35,
             "withstand": false,
             "tier": 2
           }
