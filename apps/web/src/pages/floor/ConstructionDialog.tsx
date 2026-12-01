@@ -31,8 +31,8 @@ interface Installation {
 /**
  * Cable construction, chosen while drawing (D-05). The project default is TBC in the rule pack
  * (12.2), so nothing is pre-selected the first time; the choice is then remembered for the
- * project. Trays, depth of laying, separation and grouping (12.3) are optional: empty = TBC for
- * the engine. Size, runs and the earth conductor are never chosen here: Cable Size calculates
+ * project. Trays, depth of laying and separation (12.3) may be left TBC while drawing, but Cable
+ * Size needs them (E2102 until entered); No. of cables / circuits empty = 1. Size, runs and the earth conductor are never chosen here: Cable Size calculates
  * them (D-04).
  */
 export function ConstructionDialog(props: {
@@ -109,7 +109,8 @@ export function ConstructionDialog(props: {
         ))}
       </div>
       <h3 className="construction-subhead">
-        Installation (empty = TBC; No. of cables / circuits empty = 1)
+        Installation (needed for Cable Size: may be left TBC while drawing, but the feeder is not sized
+        until they are entered; No. of cables / circuits empty = 1)
       </h3>
       <div className="construction-grid">
         {onTray && (

@@ -4,6 +4,7 @@ Record every change to the design document, CLAUDE.md decisions or reference dat
 
 | Date | Version | Change | Affects |
 |---|---|---|---|
+- 2026-12-01 WBS 1.3.2 #TASK-13 Construction dialog: Installation heading says trays / separation / depth are needed for Cable Size (may be TBC while drawing); No. of cables / circuits used as typed (user decision, own runs not added).
 | 2026-12-01 | Engine + web (user decision) | 'Grouped circuits' renamed 'No. of cables / circuits'; it starts at 1 in the construction dialog and an empty value counts as 1 (not grouped, K2 from the 1-circuit row) instead of blocking with E2102. Trays, separation and depth still block when empty. Calculation sheet column renamed. Tests updated. | engine, shared, web, guide |
 | 2026-12-01 | Doc A-38 + rule pack + engine (user decision) | Fault duty tier 2 = 35 kA (UAE incomer and outgoing, Emaar incomer), replacing 36 kA; an MCCB takes the tier value itself instead of the next listed rating; ACBs keep their lowest rating >= the tier value (50 kA). Tests, guide, cross-check pack and Revit samples updated. | rulepacks, engine, shared, web, docs |
 | 2026-12-01 | Web (user request) | Building tab: Ctrl+Z and the toolbar Undo take back the last corner of a feeder between floors being drawn (as Backspace), instead of undoing a change; Ctrl+Z / Ctrl+Y undo / redo there otherwise. Test added. | web, guide |
