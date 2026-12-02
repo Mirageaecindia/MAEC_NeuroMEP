@@ -35,7 +35,6 @@ import {
   sheetMapping,
   pfcRating,
   DisciplineSchema,
-  typicalSet,
   LIBRARY_ITEMS,
   libraryItem,
   placeElement,
@@ -79,7 +78,13 @@ import { LoadTable } from './LoadTable';
 import { SaveBanner, useProjectToolbar, useWorkspace } from '../../workspace/ProjectWorkspace';
 import { BuildingTab } from './BuildingTab';
 import { FloorStatusDialog } from './FloorStatusDialog';
-import { CloneDialog, ReplicateDialog, SelectionBar, replicate } from './SelectionTools';
+import {
+  CloneDialog,
+  ReplicateDialog,
+  SelectionBar,
+  SharePlanDialog,
+  replicate,
+} from './SelectionTools';
 import './floor.css';
 import { openGuide, SECTION_OF_PAGE } from '../../guide/openGuide';
 
@@ -191,11 +196,10 @@ export function FloorSetupPage() {
   const [replicating, setReplicating] = useState(false);
   /** Component whose Clone dialog is open (28 Nov 2026). */
   const [cloning, setCloning] = useState<string | null>(null);
-  /** A plan just uploaded on a typical floor: offer it to the whole typical set. */
+  /** A plan just uploaded: offer it to other floors (2 Dec 2026; was the typical set, A-19). */
   const [sharePlan, setSharePlan] = useState<{
     floor: Floor;
     plan: Awaited<ReturnType<typeof uploadPlanFile>>;
-    others: Floor[];
   } | null>(null);
   const [clearing, setClearing] = useState(false);
   const [statusOpen, setStatusOpen] = useState(false);
@@ -698,15 +702,14 @@ export function FloorSetupPage() {
     setUploading(true);
     try {
       const plan = await uploadPlanFile(api, project.id, file, user.id);
-      // A typical floor: the other typical floors (not flagged done) may take the same plan.
-      const set = typicalSet(project.building);
-      const others = set.filter(
+      // Other floors (not flagged done) may take the same plan, calibrated once (2 Dec 2026).
+      const others = project.building.floors.filter(
         (f) =>
           f.id !== target.id &&
           !DisciplineSchema.options.some((d) => isFlagged(project.model.floorFlags, f.id, d)),
       );
-      if (set.some((f) => f.id === target.id) && others.length > 0) {
-        setSharePlan({ floor: target, plan, others });
+      if (others.length > 0) {
+        setSharePlan({ floor: target, plan });
       } else {
         editor.dispatch({
           type: 'planUploaded',
@@ -1275,52 +1278,25 @@ export function FloorSetupPage() {
         />
       )}
       {sharePlan && (
-        <Modal
-          title="Use this plan for all typical floors?"
-          onClose={() => setSharePlan(null)}
-          actions={
-            <>
-              <button
-                className="btn"
-                onClick={() => {
-                  editor.dispatch({
-                    type: 'planUploaded',
-                    floorId: sharePlan.floor.id,
-                    plan: sharePlan.plan,
-                    now: new Date().toISOString(),
-                  });
-                  setSharePlan(null);
-                }}
-              >
-                {sharePlan.floor.name} only
-              </button>
-              <button
-                className="btn btn-primary"
-                onClick={() => {
-                  editor.dispatch({
-                    type: 'planUploaded',
-                    floorId: sharePlan.floor.id,
-                    plan: sharePlan.plan,
-                    now: new Date().toISOString(),
-                    alsoFloorIds: sharePlan.others.map((f) => f.id),
-                  });
-                  notice(
-                    `The plan is used on ${sharePlan.others.length + 1} typical floors. Calibrate it once; the calibration applies to all of them.`,
-                  );
-                  setSharePlan(null);
-                }}
-              >
-                All {sharePlan.others.length + 1} typical floors
-              </button>
-            </>
-          }
-        >
-          <p>
-            {sharePlan.floor.name} is a typical floor. Typical floors are identical, so the same
-            plan can be used for {sharePlan.others.map((f) => f.name).join(', ')} as well. Plans
-            already on those floors are replaced. Mechanical floors keep their own plan.
-          </p>
-        </Modal>
+        <SharePlanDialog
+          project={project}
+          floor={sharePlan.floor}
+          fileName={sharePlan.plan.fileName}
+          onConfirm={(alsoFloorIds) => {
+            editor.dispatch({
+              type: 'planUploaded',
+              floorId: sharePlan.floor.id,
+              plan: sharePlan.plan,
+              now: new Date().toISOString(),
+              ...(alsoFloorIds.length ? { alsoFloorIds } : {}),
+            });
+            if (alsoFloorIds.length)
+              notice(
+                `The plan is used on ${alsoFloorIds.length + 1} floors. Calibrate it once; the calibration applies to all of them.`,
+              );
+            setSharePlan(null);
+          }}
+        />
       )}
       {clearing && floor && (
         <Modal

@@ -1013,3 +1013,14 @@ svg.drawing-feeder {
   border-radius: 6px;
   padding: 8px 10px;
 }
+
+/* Tick a range of floors (2 Dec 2026). */
+.floor-range,
+.floor-range-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 13px;
+}

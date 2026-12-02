@@ -58,6 +58,11 @@ function fakeApi(project: Project) {
       return { project: current };
     }),
     downloadPlan: async () => new ArrayBuffer(8),
+    uploadPlan: vi.fn(async (_id: string, file: File) => ({
+      fileId: `plan-${file.name}`,
+      fileName: file.name,
+      uploadedAt: '2026-12-02T00:00:00.000Z',
+    })),
     symbols: async () => ({
       symbols: [{ key: 'db', cmpCode: 'CMP-001', status: 'draft', svg: '<svg></svg>' }],
     }),
@@ -1016,5 +1021,29 @@ describe('PFC bank and meter (components workbook, user request 10 Nov 2026)', (
     await userEvent.type(secondary, '415');
     await userEvent.tab();
     expect(card()).toHaveTextContent('W2803 Secondary voltage 415 V differs from the 400 V');
+  });
+});
+
+describe('#TASK-10 Open: one plan on several floors (user request 2 Dec 2026)', () => {
+  it('uploads the plan once and uses it on the floors ticked, sharing one file', async () => {
+    const project = completeProject();
+    for (const f of project.building.floors) f.plan = null;
+    const api = open(LEAD, project);
+    const input = await screen.findByLabelText('Floor plan PDF');
+    await userEvent.upload(input, new File(['%PDF'], 'L01.pdf', { type: 'application/pdf' }));
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Use this plan on other floors too?',
+    });
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: /^First Floor/ }));
+    await userEvent.click(within(dialog).getByRole('checkbox', { name: /^Second Floor/ }));
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Use on 3 floors' }));
+    expect(api.uploadPlan).toHaveBeenCalledTimes(1);
+    await userEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(api.saveProject).toHaveBeenCalled());
+    const saved = api.saveProject.mock.calls.at(-1)![0];
+    const withPlan = saved.building.floors.filter((f) => f.plan?.fileId === 'plan-L01.pdf');
+    // The floor open in the picker, and the two ticked.
+    expect(withPlan).toHaveLength(3);
+    expect(withPlan.map((f) => f.code)).toEqual(expect.arrayContaining(['1', '2']));
   });
 });

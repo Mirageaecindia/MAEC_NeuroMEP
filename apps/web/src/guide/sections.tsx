@@ -386,8 +386,8 @@ export const SECTIONS: GuideSection[] = [
         <ul>
           <li>
             <Term>Typical floors</Term> are identical floors: upload one plan on Floor Setup and
-            choose &quot;All typical floors&quot; to use it on every one of them; calibrating it
-            once calibrates them all. Then use Replicate floor to copy the components.
+            keep the typical floors ticked to use it on every one of them; calibrating it once
+            calibrates them all. Then use Replicate floor to copy the components.
           </li>
           <li>
             <Term>Mechanical floor refs</Term> (optional) choose which floors above ground are
@@ -419,6 +419,11 @@ export const SECTIONS: GuideSection[] = [
           <li>Choose the floor in the floor picker.</li>
           <li>
             <Term>Open &gt; Floor plan (PDF)</Term> uploads its plan (one page, up to 20 MB).
+            NeuroMEP then asks <Term>Use this plan on other floors too?</Term>: tick the floors that
+            have the same plan, one by one or with From / To and <Term>Tick range</Term> (e.g. First
+            to Tenth Floor; on a typical floor the other typical floors start ticked). They share
+            the file and its calibration, so calibrating one calibrates them all. Floors flagged
+            done are not offered; a plan already on a ticked floor is replaced.
           </li>
           <li>
             The first time a plan is shown, NeuroMEP asks you to <Term>calibrate</Term> it: click
@@ -477,10 +482,10 @@ export const SECTIONS: GuideSection[] = [
           <li>
             <Term>Replicate floor…</Term> copies all components of your layer on this floor to the
             floors you tick (only floors with a calibrated plan; &quot;Tick all typical floors&quot;
-            ticks the typical set), at the same place on each sheet. A floor that already has
-            components asks: add alongside, replace them, or skip that floor. Risers and Cable Size
-            results are not copied: connect the copies to their riser in the Building tab and press
-            Cable Size.
+            ticks the typical set, From / To and Tick range a run of floors), at the same place on
+            each sheet. A floor that already has components asks: add alongside, replace them, or
+            skip that floor. Risers and Cable Size results are not copied: connect the copies to
+            their riser in the Building tab and press Cable Size.
           </li>
           <li>
             <Term>Tags</Term>: each component shows its tag under the symbol. Where symbols sit
@@ -1090,9 +1095,9 @@ export const SECTIONS: GuideSection[] = [
           drops. A riser&apos;s length is the one typed in Busbar Riser Design.
         </p>
         <p>
-          The length can be changed: click the feeder and type a length in{' '}
-          <Term>Length (m)</Term> of the Engineering Property (Enter or leaving the field saves it).
-          The typed length is used as it is, with no 5 m added, until it is emptied or{' '}
+          The length can be changed: click the feeder and type a length in <Term>Length (m)</Term>{' '}
+          of the Engineering Property (Enter or leaving the field saves it). The typed length is
+          used as it is, with no 5 m added, until it is emptied or{' '}
           <Term>Use calculated length</Term> is clicked; the calculated figure stays shown beside
           it. A change marks the sizes out of date.
         </p>

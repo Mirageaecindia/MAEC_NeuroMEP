@@ -5,6 +5,7 @@ import {
   sheetMapping,
   isFlagged,
   typicalSet,
+  DisciplineSchema,
   type Cable,
   type Discipline,
   type Element,
@@ -193,6 +194,11 @@ export function ReplicateDialog(props: {
           Tick all typical floors ({typical.length})
         </button>
       )}
+      <FloorRangeTick
+        floors={project.building.floors}
+        usable={(f) => f.id !== source.id && !blocked(f)}
+        onTick={(ids) => setTicked(new Set([...ticked, ...ids]))}
+      />
       <ul className="replicate-floors" aria-label="Floors to replicate to">
         {others.map((f) => {
           const reason = blocked(f);
@@ -315,6 +321,147 @@ export function CloneDialog(props: {
           );
         })}
       </fieldset>
+    </Modal>
+  );
+}
+
+/**
+ * Ticks a range of floors in one go (user request 2 Dec 2026: 40-floor buildings): From / To in
+ * building order, bottom-up; floors that cannot be chosen are skipped.
+ */
+export function FloorRangeTick(props: {
+  floors: readonly Floor[];
+  usable: (f: Floor) => boolean;
+  onTick: (ids: string[]) => void;
+}) {
+  const { floors } = props;
+  const [from, setFrom] = useState(floors[0]?.id ?? '');
+  const [to, setTo] = useState(floors[floors.length - 1]?.id ?? '');
+  const range = () => {
+    const a = floors.findIndex((f) => f.id === from);
+    const b = floors.findIndex((f) => f.id === to);
+    if (a < 0 || b < 0) return [];
+    return floors.slice(Math.min(a, b), Math.max(a, b) + 1).filter(props.usable);
+  };
+  const pick = (label: string, value: string, set: (v: string) => void) => (
+    <select aria-label={label} value={value} onChange={(e) => set(e.target.value)}>
+      {floors.map((f) => (
+        <option key={f.id} value={f.id}>
+          {f.name}
+        </option>
+      ))}
+    </select>
+  );
+  return (
+    <div className="floor-range">
+      Floors {pick('From floor', from, setFrom)} to {pick('To floor', to, setTo)}
+      <button className="btn btn-sm" onClick={() => props.onTick(range().map((f) => f.id))}>
+        Tick range
+      </button>
+    </div>
+  );
+}
+
+/**
+ * One plan on several floors (user request 2 Dec 2026; was the typical set only, A-19): after a
+ * plan is opened on a floor, the floors ticked here take the same file and share its calibration,
+ * so it is calibrated once. Floors flagged done are not offered. Plans already on a ticked floor
+ * are replaced (their components stay where they are, in metres).
+ */
+export function SharePlanDialog(props: {
+  project: Project;
+  floor: Floor;
+  fileName: string;
+  onConfirm: (alsoFloorIds: string[]) => void;
+}) {
+  const { project, floor } = props;
+  const flagged = (f: Floor) =>
+    DisciplineSchema.options.some((d) => isFlagged(project.model.floorFlags, f.id, d));
+  const usable = (f: Floor) => f.id !== floor.id && !flagged(f);
+  const others = [...project.building.floors].reverse().filter((f) => f.id !== floor.id);
+  const typical = typicalSet(project.building).filter(usable);
+  // A typical floor starts with the rest of the typical set ticked (A-19); other floors none.
+  const isTypical = typicalSet(project.building).some((f) => f.id === floor.id);
+  const [ticked, setTicked] = useState<Set<string>>(
+    new Set(isTypical ? typical.map((f) => f.id) : []),
+  );
+  const toggle = (id: string, on: boolean) =>
+    setTicked((t) => {
+      const n = new Set(t);
+      if (on) n.add(id);
+      else n.delete(id);
+      return n;
+    });
+  const replaced = others.filter((f) => ticked.has(f.id) && f.plan);
+  const ids = others.filter((f) => ticked.has(f.id)).map((f) => f.id);
+  return (
+    <Modal
+      title="Use this plan on other floors too?"
+      onClose={() => props.onConfirm([])}
+      actions={
+        <>
+          <button className="btn" onClick={() => props.onConfirm([])}>
+            {floor.name} only
+          </button>
+          <button
+            className="btn btn-primary"
+            disabled={ids.length === 0}
+            onClick={() => props.onConfirm(ids)}
+          >
+            Use on {ids.length + 1} floors
+          </button>
+        </>
+      }
+    >
+      <p>
+        {props.fileName} is opened on {floor.name}. Tick the other floors that use the same plan:
+        they share it and its calibration, so it is calibrated once. Then place the components on
+        one floor and use Replicate floor to copy them.
+      </p>
+      <div className="floor-range-row">
+        {typical.length > 0 && (
+          <button
+            className="btn btn-sm"
+            onClick={() => setTicked(new Set([...ticked, ...typical.map((f) => f.id)]))}
+          >
+            Tick all typical floors ({typical.length})
+          </button>
+        )}
+        <button className="btn btn-sm" onClick={() => setTicked(new Set())}>
+          Untick all
+        </button>
+      </div>
+      <FloorRangeTick
+        floors={project.building.floors}
+        usable={usable}
+        onTick={(add) => setTicked(new Set([...ticked, ...add]))}
+      />
+      <ul className="replicate-floors" aria-label="Floors to use the plan on">
+        {others.map((f) => (
+          <li key={f.id}>
+            <label>
+              <input
+                type="checkbox"
+                checked={ticked.has(f.id)}
+                disabled={!usable(f)}
+                onChange={(e) => toggle(f.id, e.target.checked)}
+              />{' '}
+              {f.name}
+              {flagged(f) ? (
+                <span className="muted"> - Flagged done (locked)</span>
+              ) : (
+                f.plan && <span className="muted"> - has {f.plan.fileName}</span>
+              )}
+            </label>
+          </li>
+        ))}
+      </ul>
+      {replaced.length > 0 && (
+        <p className="field-hint">
+          The plan already on {replaced.length} ticked floor{replaced.length === 1 ? '' : 's'} is
+          replaced; components there stay where they are.
+        </p>
+      )}
     </Modal>
   );
 }

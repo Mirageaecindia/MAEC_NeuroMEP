@@ -109,8 +109,8 @@ export function ConstructionDialog(props: {
         ))}
       </div>
       <h3 className="construction-subhead">
-        Installation (needed for Cable Size: may be left TBC while drawing, but the feeder is not sized
-        until they are entered; No. of cables / circuits empty = 1)
+        Installation (needed for Cable Size: may be left TBC while drawing, but the feeder is not
+        sized until they are entered; No. of cables / circuits empty = 1)
       </h3>
       <div className="construction-grid">
         {onTray && (

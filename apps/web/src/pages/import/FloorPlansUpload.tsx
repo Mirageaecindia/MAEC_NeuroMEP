@@ -35,20 +35,26 @@ export function FloorPlansUpload() {
     if (!review) return;
     setBusy(true);
     const failed: string[] = [];
+    // One upload per file (2 Dec 2026): the floors given the same file share it and its
+    // calibration, so it is calibrated once.
+    const byFile = new Map<number, Floor[]>();
     for (const floor of floors) {
       const i = review.match[floor.id];
-      const file = i == null ? undefined : review.files[i];
-      if (!file) continue;
+      if (i == null || !review.files[i]) continue;
+      byFile.set(i, [...(byFile.get(i) ?? []), floor]);
+    }
+    for (const [i, [first, ...rest]] of byFile) {
       try {
-        const plan = await uploadPlanFile(api, project.id, file, user.id);
+        const plan = await uploadPlanFile(api, project.id, review.files[i]!, user.id);
         editor.dispatch({
           type: 'planUploaded',
-          floorId: floor.id,
+          floorId: first!.id,
           plan,
           now: new Date().toISOString(),
+          ...(rest.length ? { alsoFloorIds: rest.map((f) => f.id) } : {}),
         });
       } catch (e) {
-        failed.push(`${floor.name}: ${(e as Error).message}`);
+        failed.push(`${[first!, ...rest].map((f) => f.name).join(', ')}: ${(e as Error).message}`);
       }
     }
     setBusy(false);
@@ -108,7 +114,7 @@ export function FloorPlansUpload() {
         >
           <p>
             Files are matched in the order chosen, from the lowest floor up. Change any match before
-            uploading.
+            uploading. Floors given the same file share it and its calibration (calibrated once).
           </p>
           <table className="plan-match">
             <tbody>
