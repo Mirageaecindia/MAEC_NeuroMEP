@@ -26,6 +26,7 @@ import {
   SIZING_LEVELS,
   type SizingCriterion,
   type SizingLevel,
+  plotLoadUnitFor,
 } from '@neuromep/shared';
 import {
   demandFactorsFor,
@@ -91,6 +92,7 @@ function Row(props: {
 export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
   const { project, dispatch, readOnly, errorFor, touch, user } = props;
   const d = project.details;
+  const regionUnit = plotLoadUnitFor(project.calculation.region);
   const c = project.calculation;
   const pack =
     project.rulePackId && project.rulePackVersion
@@ -290,8 +292,13 @@ export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
             <select
               className="pill-input pill-select unit"
               aria-label="Plot load unit"
-              value={d.plotLoad.unit}
-              disabled={readOnly}
+              value={regionUnit ?? d.plotLoad.unit}
+              disabled={readOnly || regionUnit !== null}
+              title={
+                regionUnit
+                  ? `Set by the region: Dubai in kW, Abu Dhabi in kVA (${regionUnit} here).`
+                  : undefined
+              }
               onChange={(e) =>
                 dispatch({
                   type: 'details',

@@ -43,10 +43,20 @@ export interface CapacitySummary {
     /** The compared load (connected or demand) in the allocation's unit. */
     demand: number;
     over: boolean;
+    /** Loads left out of a kVA comparison because their power factor is missing (never 0). */
+    missingPf: number;
   } | null;
 }
 
 const kva = (kw: number, pf: number | null) => (pf ? kw / pf : null);
+
+/**
+ * The plot allocation's unit by region (user request 3 Dec 2026): Dubai (DEWA) in kW, Abu Dhabi
+ * in kVA; null = other regions, the unit entered on Import File.
+ */
+export function plotLoadUnitFor(region: string | null | undefined): 'kW' | 'kVA' | null {
+  return region === 'dubai' ? 'kW' : region === 'abu-dhabi' ? 'kVA' : null;
+}
 
 /**
  * The project's top-level items: each load counted once. A load reaches the transformers through
@@ -110,7 +120,8 @@ export function capacitySummary(
   });
   const installed = transformers.reduce((t, x) => t + (x.ratingKva ?? 0), 0);
 
-  const p = project.details.plotLoad;
+  const entered = project.details.plotLoad;
+  const p = { ...entered, unit: plotLoadUnitFor(project.calculation?.region) ?? entered.unit };
   const plotKva = p.value === null ? null : p.unit === 'kVA' ? p.value : kva(p.value, defaultPf);
   // Dubai: the total connected load must stay within the allocation; Abu Dhabi and other regions:
   // the cumulative maximum demand (user request 3 Dec 2026).
@@ -144,6 +155,7 @@ export function capacitySummary(
             basis,
             demand: plotDemand,
             over: plotDemand > p.value,
+            missingPf: p.unit === 'kVA' ? tops.filter((s) => !s.pf && s.connectedKw > 0).length : 0,
           },
   };
 }

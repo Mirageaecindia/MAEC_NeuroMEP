@@ -27,6 +27,15 @@ describe('Page 1 project reducer', () => {
     expect(p.site.ambientAirC.value).toBeNull();
   });
 
+  it('sets the plot allocation unit by region: Dubai kW, Abu Dhabi kVA, others kept (3 Dec 2026)', () => {
+    let p = projectReducer(empty(), { type: 'region', region: 'dubai' });
+    expect(p.details.plotLoad.unit).toBe('kW');
+    p = projectReducer(p, { type: 'region', region: 'abu-dhabi' });
+    expect(p.details.plotLoad.unit).toBe('kVA');
+    p = projectReducer(p, { type: 'region', region: 'others' });
+    expect(p.details.plotLoad.unit).toBe('kVA');
+  });
+
   it('logs demand-factor changes in the audit log', () => {
     const p = projectReducer(empty(), {
       type: 'demandFactor',

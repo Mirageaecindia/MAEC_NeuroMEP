@@ -1363,7 +1363,7 @@ export function FloorSetupPage() {
  */
 function CapacityChecks({ capacity }: { capacity: CapacitySummary }) {
   const { transformers, plot, limitPct } = capacity;
-  if (transformers.length === 0 && !plot?.over) return null;
+  if (transformers.length === 0 && !plot?.over && !plot?.missingPf) return null;
   return (
     <ul className="capacity-checks" aria-label="Transformer loading">
       {transformers.map((t) => (
@@ -1381,6 +1381,12 @@ function CapacityChecks({ capacity }: { capacity: CapacitySummary }) {
           <strong>W2802 </strong>Project {plot.basis === 'connected' ? 'connected load' : 'demand'}{' '}
           {Math.round(plot.demand)} {plot.unit} is above the plot allocation of {plot.allocation}{' '}
           {plot.unit}
+        </li>
+      )}
+      {plot && plot.missingPf > 0 && (
+        <li className="over">
+          Plot check in kVA: {plot.missingPf} load{plot.missingPf === 1 ? '' : 's'} without a power
+          factor left out - enter it to include {plot.missingPf === 1 ? 'it' : 'them'}
         </li>
       )}
     </ul>

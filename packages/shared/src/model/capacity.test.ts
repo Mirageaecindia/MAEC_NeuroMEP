@@ -31,6 +31,7 @@ describe('#TASK-28 transformer loading and plot allocation (10.15, briefing page
       const b = db('b', 160); // 480 kW / 0.8 = 600 kVA
       p.model.elements = [t1, t2, a, b];
       p.model.cables = [testCable(t1, a), testCable(t2, b)];
+      p.calculation.region = 'others'; // unit as entered
       p.details.plotLoad = { value: 1200, unit: 'kVA' };
     }, 80);
     expect(c.demandKva).toBeCloseTo(1350, 9);
@@ -40,36 +41,52 @@ describe('#TASK-28 transformer loading and plot allocation (10.15, briefing page
       ['TX1', 75, false], // 750 kVA <= 800
       ['TX2', 120, true], // 600 kVA > 400
     ]);
-    // Dubai: the connected load is compared (user request 3 Dec 2026).
     expect(c.plot).toEqual({
       allocation: 1200,
       unit: 'kVA',
-      basis: 'connected',
-      demand: c.connectedKva,
+      basis: 'demand',
+      demand: c.demandKva,
       over: true,
+      missingPf: 0,
     });
   });
 
-  it('compares the connected load in Dubai and the demand in Abu Dhabi and other regions (3 Dec 2026)', () => {
-    const build = (region: 'dubai' | 'abu-dhabi' | 'others') =>
+  it('Dubai: connected load in kW; Abu Dhabi: demand in kVA; others: as entered (3 Dec 2026)', () => {
+    const build = (region: 'dubai' | 'abu-dhabi' | 'others', unit: 'kW' | 'kVA') =>
       setUp((p) => {
         p.calculation.region = region;
-        p.calculation.demandMethod = 'manual';
         for (const f of Object.values(p.calculation.demandFactors.byLoadType)) f.value = 0.5;
         const t = tx('tx', 2000);
-        const a = db('a', 200); // 600 kW connected, 300 kW demand
+        const a = db('a', 200); // 600 kW connected (750 kVA at pf 0.8); 300 kW demand (375 kVA)
         p.model.elements = [t, a];
         p.model.cables = [testCable(t, a)];
-        p.details.plotLoad = { value: 400, unit: 'kW' };
+        p.details.plotLoad = { value: 400, unit };
       });
-    const dubai = build('dubai');
-    expect(dubai.plot).toMatchObject({ basis: 'connected', over: true });
+    // Dubai: kW even when kVA was stored; the connected load.
+    const dubai = build('dubai', 'kVA');
+    expect(dubai.plot).toMatchObject({ unit: 'kW', basis: 'connected', over: true });
     expect(dubai.plot!.demand).toBeCloseTo(600, 9);
-    for (const region of ['abu-dhabi', 'others'] as const) {
-      const c = build(region);
-      expect(c.plot).toMatchObject({ basis: 'demand', over: false });
-      expect(c.plot!.demand).toBeCloseTo(300, 9);
-    }
+    // Abu Dhabi: kVA even when kW was stored; the demand.
+    const ad = build('abu-dhabi', 'kW');
+    expect(ad.plot).toMatchObject({ unit: 'kVA', basis: 'demand', over: false });
+    expect(ad.plot!.demand).toBeCloseTo(375, 9);
+    // Other regions: the unit entered.
+    const other = build('others', 'kW');
+    expect(other.plot).toMatchObject({ unit: 'kW', basis: 'demand' });
+    expect(other.plot!.demand).toBeCloseTo(300, 9);
+  });
+
+  it('counts loads without a power factor apart in a kVA check, never as 0 (3 Dec 2026)', () => {
+    const p = completeProject();
+    p.calculation.region = 'abu-dhabi';
+    const t = tx('tx', 2000);
+    const a = { ...db('a', 100), powerFactor: null } as Element;
+    p.model.elements = [t, a];
+    p.model.cables = [testCable(t, a)];
+    p.details.plotLoad = { value: 400, unit: 'kVA' };
+    // No default power factor either: the load's kVA is unknown.
+    const c = capacitySummary(p, loadSummaries(p, null), { limitPct: 100, defaultPf: null });
+    expect(c.plot!.missingPf).toBe(1);
   });
 
   it('counts a load fed through an ATS once, and a riser tap-off board under its source', () => {
@@ -108,6 +125,7 @@ describe('#TASK-28 transformer loading and plot allocation (10.15, briefing page
 
   it('skips the check of a transformer without a rating', () => {
     const c = setUp((p) => {
+      p.calculation.region = 'others';
       p.model.elements = [tx('tx', null)];
     });
     expect(c.transformers[0]).toMatchObject({ ratingKva: null, over: false, loadedPct: null });
