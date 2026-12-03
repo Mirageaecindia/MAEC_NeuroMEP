@@ -418,3 +418,17 @@
   opacity: 1;
 }
 
+
+/* Rename the chosen floor beside the picker (3 Dec 2026). */
+.floor-rename {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 4px;
+}
+.floor-rename-input {
+  width: 150px;
+  font-size: 12px;
+  padding: 1px 4px;
+}

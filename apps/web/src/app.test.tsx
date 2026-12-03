@@ -1003,7 +1003,9 @@ describe('#TASK-06 / #TASK-17 / #TASK-18 Floor Setup and Building tab (Figma 3.1
     await userEvent.click(screen.getByRole('button', { name: 'DB-db-1 board' }));
     expect(within(summary).getByLabelText('Riser tap-off of DB-db-1')).toBeDisabled();
     expect(
-      within(summary).getByText('Enter a riser length in Busbar Riser Design first.'),
+      within(summary).getByText(
+        'Type a riser length in Busbar Riser Design, or give every floor a height, first.',
+      ),
     ).toBeVisible();
     await userEvent.click(within(summary).getByRole('radio', { name: 'Busbar riser' }));
     await userEvent.type(within(summary).getByLabelText('Riser 1 length'), '26');

@@ -69,9 +69,11 @@ export interface ToolbarProps {
   /** When given, Open shows a menu instead of firing onAction('open'). */
   openMenu?: OpenMenuItem[];
   floorPicker: {
-    options: { id: string; label: string }[];
+    options: { id: string; label: string; title?: string }[];
     value: string | null;
     onChange?: (id: string) => void;
+    /** Rename the chosen floor (Technical Lead); absent = no pencil. */
+    onRename?: (id: string, name: string) => void;
     enabled: boolean;
   };
   statusIcon?: StatusIcon;
@@ -181,12 +183,21 @@ export function Toolbar(props: ToolbarProps) {
             >
               {fp.options.length === 0 && <option value="">-</option>}
               {fp.options.map((o) => (
-                <option key={o.id} value={o.id}>
+                <option key={o.id} value={o.id} title={o.title}>
                   {o.label}
                 </option>
               ))}
             </select>
           </label>
+          {fp.enabled && fp.onRename && fp.value && (
+            <FloorRename
+              key={fp.value}
+              name={
+                fp.options.find((o) => o.id === fp.value)?.label.replace(/ \(no plan\)$/, '') ?? ''
+              }
+              onRename={(name) => fp.onRename!(fp.value!, name)}
+            />
+          )}
           <div className="lock-chips">
             <span className={`lock-chip${props.locks?.mech === false ? ' off' : ''}`}>
               MECH Locked
@@ -244,5 +255,38 @@ export function Toolbar(props: ToolbarProps) {
         )}
       </div>
     </div>
+  );
+}
+
+/** Pencil beside the floor picker: edit the chosen floor's name in place (3 Dec 2026). */
+function FloorRename(props: { name: string; onRename: (name: string) => void }) {
+  const [text, setText] = useState<string | null>(null);
+  const finish = () => {
+    if (text !== null && text.trim() && text.trim() !== props.name) props.onRename(text.trim());
+    setText(null);
+  };
+  return text === null ? (
+    <button
+      type="button"
+      className="floor-rename"
+      aria-label="Rename this floor"
+      title="Rename this floor"
+      onClick={() => setText(props.name)}
+    >
+      ✎
+    </button>
+  ) : (
+    <input
+      className="floor-rename-input"
+      aria-label="Floor name"
+      value={text}
+      autoFocus
+      onChange={(e) => setText(e.target.value)}
+      onBlur={finish}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter') finish();
+        if (e.key === 'Escape') setText(null);
+      }}
+    />
   );
 }

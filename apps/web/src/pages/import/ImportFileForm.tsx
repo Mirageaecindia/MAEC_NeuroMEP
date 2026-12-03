@@ -886,7 +886,7 @@ function SizingCriteriaGrid(props: CardProps) {
 /** Import File floor heights, one per floor type (A-40). */
 const HEIGHT_ROWS: [FloorHeightType, string][] = [
   ['basement', 'Basement'],
-  ['ground', 'GF (ground levels)'],
+  ['ground', 'Ground floor'],
   ['podium', 'Podium'],
   ['typical', 'Typical floor'],
   ['mechanical', 'Mechanical floor'],
