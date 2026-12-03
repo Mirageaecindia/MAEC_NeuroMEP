@@ -420,7 +420,7 @@ export function BuildingTab(props: {
   /** A busbar riser clicked: its properties, source, tap-offs and Delete (22 Nov 2026). */
   const selectedRiser = risers.find((r) => r.id === selected) ?? null;
   /** Risers with a length: the tap-offs a board can be put on. */
-  const usableRisers = risers.flatMap((r, i) => (r.lengthM ? [{ id: r.id, n: i + 1 }] : []));
+  const usableRisers = risers.flatMap((r, i) => (lengthOf(r) ? [{ id: r.id, n: i + 1 }] : []));
 
   // ----- feeders between floors (user request 8 Nov 2026; path drawn by hand, 9 Nov 2026) -----
   /** Feeder being drawn: its start component and the corners so far (diagram units). */
@@ -526,7 +526,7 @@ export function BuildingTab(props: {
   const symbol = (e: Element) => props.symbols?.get(itemOfElement(e)?.key ?? '') ?? null;
   const status = (f: Floor, d: Discipline) => STATUS_ICON[floorStatus(model, f.id, d)];
   const connected = sourceConnected({ ...model, risers });
-  const fedRisers = risers.flatMap((r, i) => (r.lengthM && r.fedFromId ? [i] : []));
+  const fedRisers = risers.flatMap((r, i) => (lengthOf(r) && r.fedFromId ? [i] : []));
   /** One box per source, in riser order; a source with no supply of its own is marked. */
   const sources = [...new Set(fedRisers.map((i) => risers[i]!.fedFromId!))];
   const supplied = new Set([
@@ -1328,7 +1328,9 @@ export function BuildingTab(props: {
                   ))}
                 </select>
                 {usableRisers.length === 0 && (
-                  <span className="muted">Enter a riser length in Busbar Riser Design first.</span>
+                  <span className="muted">
+                    Type a riser length in Busbar Riser Design, or give every floor a height, first.
+                  </span>
                 )}
               </label>
             ) : (
