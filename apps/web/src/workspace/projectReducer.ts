@@ -97,6 +97,8 @@ export type ProjectAction =
   | { type: 'mechanicalFloors'; ids: (string | null)[] }
   /** A floor's display name (Building tab, user request 7 Nov 2026); its code never changes. */
   | { type: 'renameFloor'; floorId: string; name: string }
+  /** Toolbar floor picker name (3 Dec 2026); empty = the PDF file name again. */
+  | { type: 'pickerName'; floorId: string; name: string }
   /** Height per floor type, Import File (A-40, 3 Dec 2026); null clears it. */
   | { type: 'floorTypeHeight'; floorType: FloorHeightType; heightM: number | null }
   /** One floor's own height, Building tab (A-40); null = its type's height again. */
@@ -525,6 +527,12 @@ export function projectReducer(p: Project, a: ProjectAction): Project {
     case 'renameFloor': {
       const name = a.name.trim();
       return name ? mapFloors(p, a.floorId, (f) => ({ ...f, name })) : p;
+    }
+    case 'pickerName': {
+      const name = a.name.trim();
+      return mapFloors(p, a.floorId, ({ pickerName: _old, ...f }) =>
+        name ? { ...f, pickerName: name } : f,
+      );
     }
     case 'floorTypeHeight':
       return {

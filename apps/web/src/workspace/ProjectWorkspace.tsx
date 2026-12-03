@@ -336,15 +336,15 @@ export function useProjectToolbar(
     floorPicker: {
       options: [...project.building.floors].reverse().map((f) => ({
         id: f.id,
-        // The floor's own name (editable); the PDF file name is the tooltip (3 Dec 2026).
-        label: f.plan ? f.name : `${f.name} (no plan)`,
-        title: f.plan?.fileName,
+        // The PDF file name, or the name typed with the pencil (3 Dec 2026).
+        label: f.pickerName ?? (f.plan ? f.plan.fileName : `${f.name} (no plan)`),
+        title: f.plan ? `${f.name} - ${f.plan.fileName}` : f.name,
       })),
       value: floorId,
       onChange: setFloorId,
       onRename: editor.readOnly
         ? undefined
-        : (id: string, name: string) => editor.dispatch({ type: 'renameFloor', floorId: id, name }),
+        : (id: string, name: string) => editor.dispatch({ type: 'pickerName', floorId: id, name }),
       enabled: tab === 'floor' || tab === 'schematic',
     },
     // A-08: floor flagging arrives with WBS 1.3; until then every floor shows 'in progress'.

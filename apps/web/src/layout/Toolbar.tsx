@@ -262,7 +262,8 @@ export function Toolbar(props: ToolbarProps) {
 function FloorRename(props: { name: string; onRename: (name: string) => void }) {
   const [text, setText] = useState<string | null>(null);
   const finish = () => {
-    if (text !== null && text.trim() && text.trim() !== props.name) props.onRename(text.trim());
+    // Empty = back to the PDF file name.
+    if (text !== null && text.trim() !== props.name) props.onRename(text.trim());
     setText(null);
   };
   return text === null ? (

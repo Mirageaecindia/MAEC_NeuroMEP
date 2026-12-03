@@ -124,6 +124,8 @@ export const FloorSchema = z.object({
    * its floor type from Import File (`building.floorHeights`).
    */
   heightM: z.number().nullable(),
+  /** Name in the toolbar floor picker, typed by the user (3 Dec 2026); absent = the PDF name. */
+  pickerName: z.string().min(1).optional(),
   plan: PlanSourceSchema.nullable(),
 });
 export type Floor = z.infer<typeof FloorSchema>;
