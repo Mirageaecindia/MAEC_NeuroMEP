@@ -35,7 +35,15 @@ export interface CapacitySummary {
   loadedPct: number | null;
   transformers: TransformerLoading[];
   /** The project's maximum demand in the plot allocation's unit; null without an allocation. */
-  plot: { allocation: number; unit: 'kW' | 'kVA'; demand: number; over: boolean } | null;
+  plot: {
+    allocation: number;
+    unit: 'kW' | 'kVA';
+    /** What is compared (user request 3 Dec 2026): Dubai the connected load, else the demand. */
+    basis: 'connected' | 'demand';
+    /** The compared load (connected or demand) in the allocation's unit. */
+    demand: number;
+    over: boolean;
+  } | null;
 }
 
 const kva = (kw: number, pf: number | null) => (pf ? kw / pf : null);
@@ -59,7 +67,9 @@ function topLevel(project: Pick<Project, 'model'>) {
 }
 
 export function capacitySummary(
-  project: Pick<Project, 'model' | 'details'>,
+  project: Pick<Project, 'model' | 'details'> & {
+    calculation?: { region: Project['calculation']['region'] };
+  },
   summaries: ReadonlyMap<string, LoadSummary>,
   options: { limitPct: number; defaultPf: number | null },
 ): CapacitySummary {
@@ -102,7 +112,18 @@ export function capacitySummary(
 
   const p = project.details.plotLoad;
   const plotKva = p.value === null ? null : p.unit === 'kVA' ? p.value : kva(p.value, defaultPf);
-  const plotDemand = p.unit === 'kW' ? demandKw : demandKva;
+  // Dubai: the total connected load must stay within the allocation; Abu Dhabi and other regions:
+  // the cumulative maximum demand (user request 3 Dec 2026).
+  const basis = project.calculation?.region === 'dubai' ? 'connected' : 'demand';
+  const connectedKw = sum((s) => s.connectedKw);
+  const plotDemand =
+    basis === 'connected'
+      ? p.unit === 'kW'
+        ? connectedKw
+        : connectedKva
+      : p.unit === 'kW'
+        ? demandKw
+        : demandKva;
   const allowableKva = installed > 0 ? (installed * limitPct) / 100 : plotKva;
   const base = installed > 0 ? installed : plotKva;
   return {
@@ -117,6 +138,12 @@ export function capacitySummary(
     plot:
       p.value === null
         ? null
-        : { allocation: p.value, unit: p.unit, demand: plotDemand, over: plotDemand > p.value },
+        : {
+            allocation: p.value,
+            unit: p.unit,
+            basis,
+            demand: plotDemand,
+            over: plotDemand > p.value,
+          },
   };
 }

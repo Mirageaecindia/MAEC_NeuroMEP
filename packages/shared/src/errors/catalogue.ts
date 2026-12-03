@@ -384,7 +384,7 @@ export const ERROR_CATALOGUE = [
     'W2802',
     'Project load above the plot allocation',
     'warning',
-    'The maximum demand of the whole project (all transformers) is above the plot load allocation entered on Import File.',
+    'The load of the whole project (all transformers) is above the plot load allocation entered on Import File: in Dubai the total connected load (TCL), in Abu Dhabi and other regions the cumulative maximum demand.',
     'Check the loads and demand factors, or confirm a higher allocation with the authority.',
     true,
   ),

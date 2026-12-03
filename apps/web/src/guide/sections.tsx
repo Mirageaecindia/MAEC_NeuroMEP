@@ -312,8 +312,9 @@ export const SECTIONS: GuideSection[] = [
         <h3>Project details</h3>
         <p>
           Name, location, client, plot reference, design stage, project category and the{' '}
-          <Term>plot load allocation</Term> (kVA or kW from the utility - the building&apos;s
-          maximum demand is compared with it, W2802).
+          <Term>plot load allocation</Term> (kVA or kW from the utility - the building&apos;s load
+          is compared with it, W2802: in Dubai the total connected load, in Abu Dhabi and other
+          regions the cumulative maximum demand).
         </p>
         <h3>Site conditions</h3>
         <p>
@@ -1340,8 +1341,9 @@ export const SECTIONS: GuideSection[] = [
       <>
         <p>
           Each transformer&apos;s maximum demand (kVA) is compared with its rating x the loading
-          limit (100 %, or 80 % when ticked on Import File) - warning W2801. The maximum demand of
-          the whole project (each load once) is compared with the plot load allocation - W2802.
+          limit (100 %, or 80 % when ticked on Import File) - warning W2801. The load of the whole
+          project (each load once) is compared with the plot load allocation - W2802: in Dubai the
+          total connected load (TCL), in Abu Dhabi and other regions the cumulative maximum demand.
         </p>
         <CalcButton example="loading" />
       </>

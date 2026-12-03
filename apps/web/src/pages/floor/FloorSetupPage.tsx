@@ -1378,8 +1378,9 @@ function CapacityChecks({ capacity }: { capacity: CapacitySummary }) {
       ))}
       {plot?.over && (
         <li className="over">
-          <strong>W2802 </strong>Project demand {Math.round(plot.demand)} {plot.unit} is above the
-          plot allocation of {plot.allocation} {plot.unit}
+          <strong>W2802 </strong>Project {plot.basis === 'connected' ? 'connected load' : 'demand'}{' '}
+          {Math.round(plot.demand)} {plot.unit} is above the plot allocation of {plot.allocation}{' '}
+          {plot.unit}
         </li>
       )}
     </ul>

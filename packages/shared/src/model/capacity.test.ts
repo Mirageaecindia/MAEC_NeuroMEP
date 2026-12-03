@@ -40,7 +40,36 @@ describe('#TASK-28 transformer loading and plot allocation (10.15, briefing page
       ['TX1', 75, false], // 750 kVA <= 800
       ['TX2', 120, true], // 600 kVA > 400
     ]);
-    expect(c.plot).toEqual({ allocation: 1200, unit: 'kVA', demand: c.demandKva, over: true });
+    // Dubai: the connected load is compared (user request 3 Dec 2026).
+    expect(c.plot).toEqual({
+      allocation: 1200,
+      unit: 'kVA',
+      basis: 'connected',
+      demand: c.connectedKva,
+      over: true,
+    });
+  });
+
+  it('compares the connected load in Dubai and the demand in Abu Dhabi and other regions (3 Dec 2026)', () => {
+    const build = (region: 'dubai' | 'abu-dhabi' | 'others') =>
+      setUp((p) => {
+        p.calculation.region = region;
+        p.calculation.demandMethod = 'manual';
+        for (const f of Object.values(p.calculation.demandFactors.byLoadType)) f.value = 0.5;
+        const t = tx('tx', 2000);
+        const a = db('a', 200); // 600 kW connected, 300 kW demand
+        p.model.elements = [t, a];
+        p.model.cables = [testCable(t, a)];
+        p.details.plotLoad = { value: 400, unit: 'kW' };
+      });
+    const dubai = build('dubai');
+    expect(dubai.plot).toMatchObject({ basis: 'connected', over: true });
+    expect(dubai.plot!.demand).toBeCloseTo(600, 9);
+    for (const region of ['abu-dhabi', 'others'] as const) {
+      const c = build(region);
+      expect(c.plot).toMatchObject({ basis: 'demand', over: false });
+      expect(c.plot!.demand).toBeCloseTo(300, 9);
+    }
   });
 
   it('counts a load fed through an ATS once, and a riser tap-off board under its source', () => {

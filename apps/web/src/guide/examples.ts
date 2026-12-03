@@ -715,7 +715,7 @@ function transformerLoading(): WorkedExample {
     method: [
       'Maximum demand in kVA = MD (kW) / power factor of the load it supplies.',
       'Loaded = MD (kVA) / transformer rating x 100 %. Warning W2801 above rating x limit (100 %, or 80 % when "Limit to 80 %" is ticked).',
-      'The project MD over all transformers (each load once) is compared with the plot load allocation (W2802).',
+      'The project load over all transformers (each load once) is compared with the plot load allocation (W2802): Dubai the total connected load, Abu Dhabi and other regions the maximum demand.',
     ],
     inputs: [
       { label: 'MD', how: 'LV-1', value: s.maxDemandKw, unit: 'kW', digits: 2 },
