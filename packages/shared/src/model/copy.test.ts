@@ -6,6 +6,7 @@ import {
   downstreamOf,
   floorComponents,
   sheetMapping,
+  swapFloorCode,
 } from './copy.js';
 
 /** An SMDB feeding a DB and an isolator with its pump (equipment link) on the Ground Floor. */
@@ -47,6 +48,35 @@ describe('copy / paste and Replicate floor (user request 7 Nov 2026)', () => {
     expect(c!.floorId).toBe(first.id);
     expect(c!.tag).toMatch(/^F1-/);
     expect(c!.construction).toEqual(p.model.cables[0]!.construction);
+  });
+
+  it('keeps the name of a renamed DB with the floor code swapped, and the same loads (3 Dec 2026)', () => {
+    const { p, first, db } = building();
+    const loads = [{ method: 'kw', loadType: '2', kwL1: 4, kwL2: 4, kwL3: 4 }];
+    const named = { ...db, tag: 'DB-GF-KITCHEN', loads } as typeof db;
+    p.model.elements = p.model.elements.map((e) => (e.id === 'db' ? named : e));
+    const [copy] = copyComponents(p, {
+      ids: ['db'],
+      targetFloorId: first.id,
+      newId: sequentialIds('n'),
+    }).elements;
+    expect(copy!.tag).toBe('DB-1-KITCHEN');
+    expect((copy as unknown as { loads: unknown }).loads).toEqual(loads);
+    // Already used on that floor: the next free tag instead.
+    p.model.elements.push({ ...named, id: 'x', tag: 'DB-1-KITCHEN', floorId: first.id });
+    const [again] = copyComponents(p, {
+      ids: ['db'],
+      targetFloorId: first.id,
+      newId: sequentialIds('m'),
+    }).elements;
+    expect(again!.tag).toBe('DB-1-01');
+  });
+
+  it('swaps the floor code only where it is a part of its own', () => {
+    expect(swapFloorCode('DB-1-01', '1', '2')).toBe('DB-2-01');
+    expect(swapFloorCode('Tx_GF_1', 'GF', 'P1')).toBe('Tx_P1_1');
+    expect(swapFloorCode('DB-11-01', '1', '2')).toBeNull();
+    expect(swapFloorCode('KITCHEN DB', '1', '2')).toBeNull();
   });
 
   it('keeps the engineering properties and loads, with a new id', () => {

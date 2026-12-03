@@ -67,11 +67,18 @@ export function copyComponents(
   const originals = elements.filter((e) => wanted.has(e.id));
   const idOf = new Map(originals.map((e) => [e.id, args.newId()]));
   const taken = elements.map((e) => e.tag);
+  const floorCodes = new Map(project.building.floors.map((f) => [f.id, f.code]));
 
   const copies = originals.map((e): Element => {
     const item = itemOfElement(e);
     const rule = item?.tag ?? { pattern: `${e.tag}-{n}`, source: 'proposal' as const };
-    const tag = nextTag(rule, floor.code, taken);
+    // Onto another floor the copy keeps the original's name with the floor code swapped
+    // (user request 3 Dec 2026: DB-1-A -> DB-2-A); else, or if taken, the next free tag.
+    const fromCode = floorCodes.get(e.floorId);
+    const swapped =
+      fromCode && e.floorId !== floor.id ? swapFloorCode(e.tag, fromCode, floor.code) : null;
+    const free = (t: string) => !taken.some((x) => x.toLowerCase() === t.toLowerCase());
+    const tag = swapped && free(swapped) ? swapped : nextTag(rule, floor.code, taken);
     taken.push(tag);
     const linked =
       'fedFromId' in e
@@ -225,4 +232,21 @@ export function cloneComponents(
   const elements =
     ri < 0 ? copy.elements : [copy.elements[ri]!, ...copy.elements.filter((_, i) => i !== ri)];
   return { elements, cables, skipped: all.length - ids.length };
+}
+
+/**
+ * The tag with the floor code swapped where it stands as a part of its own (between '-', '_',
+ * spaces or the ends): DB-1-01 -> DB-2-01, Tx_GF_1 -> Tx_P1_1. Null when the code is not in it.
+ */
+export function swapFloorCode(tag: string, from: string, to: string): string | null {
+  const parts = tag.split(/([-_ ])/);
+  let hit = false;
+  const out = parts.map((p) => {
+    if (p.toLowerCase() === from.toLowerCase()) {
+      hit = true;
+      return to;
+    }
+    return p;
+  });
+  return hit ? out.join('') : null;
 }
