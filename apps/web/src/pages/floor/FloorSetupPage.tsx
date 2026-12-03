@@ -880,6 +880,12 @@ export function FloorSetupPage() {
               ? undefined
               : (floorId, name) => editor.dispatch({ type: 'renameFloor', floorId, name })
           }
+          heights={project.building}
+          onFloorHeight={
+            editor.readOnly
+              ? undefined
+              : (floorId, heightM) => editor.dispatch({ type: 'floorHeight', floorId, heightM })
+          }
           onSave={() => void editor.save()}
           feederArmed={armed === 'cable'}
           stepBackRef={buildingStepBack}

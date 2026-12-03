@@ -26,6 +26,8 @@ import {
   SIZING_LEVELS,
   type SizingCriterion,
   type SizingLevel,
+  buildingHeight,
+  type FloorHeightType,
 } from '@neuromep/shared';
 import {
   demandFactorsFor,
@@ -191,6 +193,8 @@ export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
   const upper = project.building.floors.filter((f) => f.type === 'podium' || f.type === 'typical');
   const typical = typicalSet(project.building);
   // Mechanical floors are optional: one empty row to start, + adds more (7 Nov 2026).
+  // Building height from the floor heights (A-40, 3 Dec 2026).
+  const height = buildingHeight(project.building);
   const mechRows: (string | null)[] =
     project.building.mechanicalFloorIds.length > 0 ? project.building.mechanicalFloorIds : [null];
 
@@ -414,6 +418,41 @@ export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
             used for all of them. Mechanical floors keep their own plan.
           </p>
         )}
+        <p className="form-group-label">
+          Floor Heights (m)
+          {height.heightM !== null && (
+            <span className="muted"> - building height {height.heightM} m</span>
+          )}
+        </p>
+        {HEIGHT_ROWS.map(([key, label]) => (
+          <Row
+            key={key}
+            label={label}
+            field={`building.floorHeights.${key}`}
+            error={errorFor(`building.floorHeights.${key}`)}
+          >
+            <NumberInput
+              id={fieldDomId(`building.floorHeights.${key}`)}
+              className="pill-input"
+              ariaLabel={`${label} height (m)`}
+              value={project.building.floorHeights[key]}
+              disabled={readOnly}
+              commit="blur"
+              onChange={(v) =>
+                dispatch({
+                  type: 'floorTypeHeight',
+                  floorType: key,
+                  heightM: v !== null && v > 0 ? v : null,
+                })
+              }
+            />
+          </Row>
+        ))}
+        <p className="form-hint muted">
+          Floor to floor. Every floor starts with its type&apos;s height and can be changed in the
+          Building tab; the sum is the building height, the length of a busbar riser unless one is
+          typed.
+        </p>
       </section>
 
       <section className="import-right" aria-label="Calculation Setup">
@@ -844,6 +883,15 @@ function SizingCriteriaGrid(props: CardProps) {
  * 26 Nov 2026) unless the Lead types another; empty returns to the rule-pack value. C4 is a
  * warning only until the breaker let-through data exists (OI-03).
  */
+/** Import File floor heights, one per floor type (A-40). */
+const HEIGHT_ROWS: [FloorHeightType, string][] = [
+  ['basement', 'Basement'],
+  ['ground', 'GF (ground levels)'],
+  ['podium', 'Podium'],
+  ['typical', 'Typical floor'],
+  ['mechanical', 'Mechanical floor'],
+];
+
 const CLEARING_TIMES = [
   ['clearingTimePhaseS', 'Phase fault clearing time t1 (s)'],
   ['clearingTimeEarthS', 'Earth fault clearing time t2 (s)'],

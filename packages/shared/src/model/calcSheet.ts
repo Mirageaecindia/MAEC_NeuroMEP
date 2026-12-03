@@ -6,6 +6,7 @@ import type { LoadSummary } from './loads.js';
 import { CheckCodeSchema, type CheckCode, type ElementResult } from './results.js';
 import { sldTree, type SldNode } from './schedule.js';
 import { inputsKey, resultOf, type StoredResult } from './sizing.js';
+import { riserLengthM } from './buildingHeight.js';
 
 /**
  * Calculation sheet (WBS 1.7.3, #TASK-31, Section 14 "Cable schedule"): one row per cable,
@@ -411,7 +412,7 @@ function riserRow(p: Project, index: number, byId: Map<string, Element>, key: st
     voltageV: fig.ibA === null || fig.ibA === undefined ? null : 400,
     phases: fig.ibA === null || fig.ibA === undefined ? null : 3,
     construction: 'Busbar TPN+E (tap-off)',
-    lengthM: r.lengthM,
+    lengthM: riserLengthM(p.building, r),
   };
 }
 

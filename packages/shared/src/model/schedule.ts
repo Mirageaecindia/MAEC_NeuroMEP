@@ -3,6 +3,7 @@ import type { Cable } from './cable.js';
 import type { Element, ElementKind } from './elements.js';
 import type { LoadSummary } from './loads.js';
 import { inputsKey, resultOf, type StoredResult } from './sizing.js';
+import { riserLengthM } from './buildingHeight.js';
 import { categoryDemand } from './sizingCriteria.js';
 import { cableLength, type LengthRule } from './wiring.js';
 
@@ -459,7 +460,7 @@ export function busbarSchedule(
         type: `Busbar ${rating ?? '-'} A`,
         sizeMm2: null,
         eccMm2: null,
-        lengthM: riser.lengthM,
+        lengthM: riserLengthM(p.building, riser),
         ...totals,
         remarks: source ? `From ${source.tag}` : 'Not fed',
         problem: own.problem,

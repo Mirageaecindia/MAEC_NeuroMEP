@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { withRiserLengths } from './buildingHeight.js';
 import type { Project } from '../project/schema.js';
 import { stable } from '../stable.js';
 import type { Cable } from './cable.js';
@@ -104,7 +105,8 @@ export function inputsKey(p: Project): string {
     stable({
       elements,
       cables,
-      risers: p.model.risers,
+      // Risers at the length used: a change of floor heights changes the results (A-40).
+      risers: withRiserLengths(p).model.risers,
       calculation: p.calculation,
       site: p.site,
       rulePackVersion: p.rulePackVersion,

@@ -143,6 +143,13 @@
       "typicals": 4
     },
     "gfLevelM": 0,
+    "floorHeights": {
+      "basement": null,
+      "ground": null,
+      "podium": null,
+      "typical": null,
+      "mechanical": null
+    },
     "mechanicalFloorIds": [],
     "floors": [
       {

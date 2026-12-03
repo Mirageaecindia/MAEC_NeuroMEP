@@ -35,6 +35,7 @@ import {
   type RegistryChange,
   type SizingCriterion,
   type SizingLevel,
+  type FloorHeightType,
 } from '@neuromep/shared';
 import { applyRulePackDefaults, rulePackForRegion } from '@neuromep/rulepacks';
 
@@ -96,6 +97,10 @@ export type ProjectAction =
   | { type: 'mechanicalFloors'; ids: (string | null)[] }
   /** A floor's display name (Building tab, user request 7 Nov 2026); its code never changes. */
   | { type: 'renameFloor'; floorId: string; name: string }
+  /** Height per floor type, Import File (A-40, 3 Dec 2026); null clears it. */
+  | { type: 'floorTypeHeight'; floorType: FloorHeightType; heightM: number | null }
+  /** One floor's own height, Building tab (A-40); null = its type's height again. */
+  | { type: 'floorHeight'; floorId: string; heightM: number | null }
   | { type: 'disciplines'; discipline: Discipline; userIds: string[] }
   | {
       type: 'planUploaded';
@@ -521,6 +526,16 @@ export function projectReducer(p: Project, a: ProjectAction): Project {
       const name = a.name.trim();
       return name ? mapFloors(p, a.floorId, (f) => ({ ...f, name })) : p;
     }
+    case 'floorTypeHeight':
+      return {
+        ...p,
+        building: {
+          ...p.building,
+          floorHeights: { ...p.building.floorHeights, [a.floorType]: a.heightM },
+        },
+      };
+    case 'floorHeight':
+      return mapFloors(p, a.floorId, (f) => ({ ...f, heightM: a.heightM }));
     case 'disciplines':
       return { ...p, disciplines: { ...p.disciplines, [a.discipline]: a.userIds } };
     case 'planUploaded': {

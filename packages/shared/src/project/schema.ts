@@ -119,7 +119,10 @@ export const FloorSchema = z.object({
   code: z.string().min(1),
   name: z.string(),
   type: FloorTypeSchema,
-  /** Not used since A-05 (no floor heights; riser lengths are typed). Kept so stored projects load. */
+  /**
+   * This floor's own height (m), typed in the Building tab (A-40, 3 Dec 2026); null = the height of
+   * its floor type from Import File (`building.floorHeights`).
+   */
   heightM: z.number().nullable(),
   plan: PlanSourceSchema.nullable(),
 });
@@ -221,6 +224,19 @@ export const ProjectSchema = z.object({
     }),
     /** Not used since A-05 (no GF datum). Kept so stored projects load. */
     gfLevelM: z.number(),
+    /**
+     * Floor-to-floor height (m) per floor type, Import File (A-40, 3 Dec 2026): each floor starts
+     * with its type's height (mechanical floors their own); the sum is the building height.
+     */
+    floorHeights: z
+      .object({
+        basement: z.number().positive().nullable(),
+        ground: z.number().positive().nullable(),
+        podium: z.number().positive().nullable(),
+        typical: z.number().positive().nullable(),
+        mechanical: z.number().positive().nullable(),
+      })
+      .default({ basement: null, ground: null, podium: null, typical: null, mechanical: null }),
     /**
      * Mechanical floors 1, 2, 3 ...: ids of registry floors, or null for a row not chosen yet
      * (optional, as many as wanted; user request 7 Nov 2026). Empty rows at the end are dropped

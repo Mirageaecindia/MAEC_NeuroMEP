@@ -6,6 +6,7 @@ import type { LoadPowerFactors, LoadSummary } from './loads.js';
 import { pfcRating } from './pfc.js';
 import { CHECK_LABELS, type CheckCode } from './results.js';
 import { inputsKey, resultOf, type StoredResult } from './sizing.js';
+import { riserLengthM } from './buildingHeight.js';
 import { KIND_LABELS } from './topology.js';
 import { cableLength, type LengthRule } from './wiring.js';
 
@@ -328,7 +329,7 @@ export function revitExchange(p: Project, o: RevitExchangeOptions) {
     .map((x) => ({
       neuromepId: x.id,
       name: `Riser ${risers.indexOf(x) + 1}`,
-      lengthM: x.lengthM,
+      lengthM: riserLengthM(p.building, x),
       widthM: x.widthM,
       source: tagOf(x.fedFromId),
       tapOffs: x.feeds.map((id) => ({

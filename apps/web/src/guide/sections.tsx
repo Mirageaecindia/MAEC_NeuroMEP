@@ -398,6 +398,13 @@ export const SECTIONS: GuideSection[] = [
             more, x to remove one. They stay in the floor list but leave the typical set, so they
             keep their own plan.
           </li>
+          <li>
+            <Term>Floor Heights (m)</Term>: floor-to-floor height of a Basement, GF, Podium, Typical
+            floor and Mechanical floor. Every floor starts with its type&apos;s height (the Building
+            tab can change one floor). Their sum - lowest basement to the top floor - is the{' '}
+            <Term>building height</Term>, shown beside the heading, and the length of every busbar
+            riser whose length is left empty.
+          </li>
         </ul>
         <h3>Discipline assignment</h3>
         <p>
@@ -718,8 +725,11 @@ export const SECTIONS: GuideSection[] = [
         <ol>
           <li>
             Choose <Term>Busbar riser</Term>: Riser 1 is added. <Term>+ Add busbar riser</Term> adds
-            more. In <Term>Busbar Riser Design</Term> type each riser&apos;s length (m) and width;
-            the riser appears in the diagram.
+            more. Its length is the <Term>building height</Term> (the sum of the floor heights,
+            shown below Busbar Riser Design); type a length (m) in <Term>Busbar Riser Design</Term>{' '}
+            to use another one, empty the field to go back to the building height. The riser is
+            drawn from the lowest floor up to its length. Each floor&apos;s height is typed below
+            its name (empty = its floor type&apos;s height from Import File; Technical Lead).
           </li>
           <li>
             Click the riser: its properties show in the Building Summary - length, width, tap-offs,
@@ -1096,7 +1106,9 @@ export const SECTIONS: GuideSection[] = [
         <p>
           The length of a cable is its <Term>route on the plan</Term> converted to metres with the
           floor&apos;s calibration, <Term>plus 5 m</Term> (rule pack) for the ends and vertical
-          drops. A riser&apos;s length is the one typed in Busbar Riser Design.
+          drops. A riser&apos;s length is the one typed in Busbar Riser Design, else the building
+          height (sum of the floor heights, lowest basement to the top floor); while a floor has no
+          height there is none and the riser is blocked until a length is typed.
         </p>
         <p>
           The length can be changed: click the feeder and type a length in <Term>Length (m)</Term>{' '}

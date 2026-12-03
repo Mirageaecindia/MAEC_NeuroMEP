@@ -186,6 +186,17 @@ describe('floors, plans and group edits (user request 7 Nov 2026)', () => {
     expect(next.building.mechanicalFloorIds).toEqual([first.id]);
   });
 
+  it('#TASK-18 A-40 sets a floor type height and one floor of its own height', () => {
+    const p = completeProject();
+    const first = p.building.floors[0]!;
+    let next = projectReducer(p, { type: 'floorTypeHeight', floorType: 'typical', heightM: 3.6 });
+    expect(next.building.floorHeights.typical).toBe(3.6);
+    next = projectReducer(next, { type: 'floorHeight', floorId: first.id, heightM: 4.2 });
+    expect(next.building.floors[0]!.heightM).toBe(4.2);
+    next = projectReducer(next, { type: 'floorHeight', floorId: first.id, heightM: null });
+    expect(next.building.floors[0]!.heightM).toBeNull();
+  });
+
   it('moves a group with the feeders between them, and rotates in steps that wrap at 360', () => {
     const p = completeProject();
     const smdb = { ...testElement('smdb', 'smdb'), position: { x: 0, y: 0 } };

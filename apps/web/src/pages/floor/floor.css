@@ -1024,3 +1024,18 @@ svg.drawing-feeder {
   margin-top: 8px;
   font-size: 13px;
 }
+
+/* Floor height beside the floor name (A-40, 3 Dec 2026). */
+.floor-height {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--text-muted, #9aa4b2);
+}
+.floor-height-input {
+  width: 56px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 11px;
+}

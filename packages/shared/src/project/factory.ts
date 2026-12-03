@@ -55,6 +55,7 @@ export function createEmptyProject(args: { id: string; userId: string; now: stri
     building: {
       counts: { basements: null, grounds: 1, podiums: null, typicals: null },
       gfLevelM: 0,
+      floorHeights: { basement: null, ground: null, podium: null, typical: null, mechanical: null },
       mechanicalFloorIds: [],
       floors: [],
     },

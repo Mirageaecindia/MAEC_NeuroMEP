@@ -30,6 +30,10 @@ import {
   type Floor,
   type Riser,
   type Discipline,
+  buildingHeight,
+  floorHeightM,
+  riserLengthM,
+  typeHeightM,
 } from '@neuromep/shared';
 import {
   useEffect,
@@ -104,6 +108,10 @@ export function BuildingTab(props: {
   readOnly: boolean;
   /** Risers changed; with `distribution` when the Connection Type changes (22 Nov 2026). */
   onRisers: (risers: Riser[], distribution?: Distribution) => void;
+  /** Floor heights per type and the mechanical floors (A-40, 3 Dec 2026). */
+  heights?: Pick<Project['building'], 'floorHeights' | 'mechanicalFloorIds'>;
+  /** A floor's own height typed beside its name; null = its type's height (A-40). */
+  onFloorHeight?: (floorId: string, heightM: number | null) => void;
   /** Rename a floor (Technical Lead; user request 7 Nov 2026); absent = names read-only. */
   onRename?: (floorId: string, name: string) => void;
   onSave: () => void;
@@ -342,14 +350,36 @@ export function BuildingTab(props: {
     const i = rows.findIndex((f) => f.id === c.floorId);
     return i < 0 ? null : { x: BOARD_X + 16 + c.slot * gap, y: floorY(i) + c.dy };
   };
-  const maxLen = Math.max(0, ...risers.map((r) => r.lengthM ?? 0));
+  // Floor heights and the building height (A-40): a riser without a typed length is as long as
+  // the building.
+  const heightBuilding = {
+    floors: props.floors,
+    mechanicalFloorIds: props.heights?.mechanicalFloorIds ?? [],
+    floorHeights: props.heights?.floorHeights,
+  };
+  const height = buildingHeight(heightBuilding);
+  const lengthOf = (r: Riser) => riserLengthM(heightBuilding, r);
+  const maxLen = Math.max(0, ...risers.map((r) => lengthOf(r) ?? 0));
   const tag = (id: string | null) => model.elements.find((e) => e.id === id)?.tag ?? null;
 
-  /** Up to the highest floor it feeds; a riser without tap-offs in proportion to its length. */
+  /**
+   * Drawn from the lowest floor up to its length, floor by floor at the floor heights (A-40); while
+   * a floor has no height, up to the highest floor it feeds, else in proportion to its length.
+   */
   function riserTop(r: Riser) {
+    const len = lengthOf(r);
+    if (len && height.heightM) {
+      let below = 0;
+      for (let i = rows.length - 1; i >= 0; i--) {
+        const h = floorHeightM(heightBuilding, rows[i]!)!;
+        if (len <= below + h) return floorY(i) - ((len - below) / h) * ROW;
+        below += h;
+      }
+      return floorY(0) - ROW + 8;
+    }
     const fed = rows.flatMap((_, i) => (boards[i]!.some((b) => r.feeds.includes(b.id)) ? [i] : []));
     if (fed.length > 0) return floorY(Math.min(...fed)) - 34;
-    return r.lengthM && maxLen ? bottomY - ((bottomY - TOP + 20) * r.lengthM) / maxLen : bottomY;
+    return len && maxLen ? bottomY - ((bottomY - TOP + 20) * len) / maxLen : bottomY;
   }
 
   /**
@@ -630,6 +660,32 @@ export function BuildingTab(props: {
             return (
               <g key={f.id}>
                 <line x1={lastRiserX + 24} y1={y} x2={BOARD_X} y2={y} className="floor-line" />
+                {/* Floor height beside the name (A-40): empty = its floor type's height. */}
+                <foreignObject x={lastRiserX + 30} y={y + 3} width={150} height={20}>
+                  <label className="floor-height">
+                    <NumberInput
+                      className="floor-height-input"
+                      ariaLabel={`Height of ${f.name} (m)`}
+                      value={f.heightM && f.heightM > 0 ? f.heightM : null}
+                      placeholder={String(typeHeightM(heightBuilding, f) ?? '-')}
+                      disabled={props.readOnly || !props.onFloorHeight}
+                      commit="blur"
+                      onChange={(v) => {
+                        if (v !== null && v <= 0) {
+                          notice('A floor height is more than 0 m.');
+                          return;
+                        }
+                        props.onFloorHeight?.(f.id, v);
+                      }}
+                    />
+                    m
+                    {f.heightM && f.heightM > 0
+                      ? ''
+                      : floorHeightM(heightBuilding, f)
+                        ? ' (type)'
+                        : ''}
+                  </label>
+                </foreignObject>
                 {renaming?.id === f.id ? (
                   <foreignObject
                     x={lastRiserX + 30}
@@ -795,7 +851,7 @@ export function BuildingTab(props: {
             );
           })}
           {risers.map((r, idx) =>
-            r.lengthM ? (
+            lengthOf(r) ? (
               <rect
                 key={r.id}
                 className={`riser${picking === r.id ? ' picking' : ''}${selected === r.id ? ' selected' : ''}${flash === r.id ? ' flash' : ''}`}
@@ -813,6 +869,7 @@ export function BuildingTab(props: {
                 }}
               >
                 <title>
+                  {`${lengthOf(r)} m${r.lengthM === null ? ' (building height)' : ''}. `}
                   {r.fedFromId
                     ? `Riser ${idx + 1}: fed from ${tag(r.fedFromId)} - click for its properties`
                     : `Riser ${idx + 1}: no source - click it to choose what feeds it`}
@@ -821,7 +878,7 @@ export function BuildingTab(props: {
             ) : null,
           )}
           {risers.map((r, idx) =>
-            r.lengthM ? (
+            lengthOf(r) ? (
               <text
                 key={`label-${r.id}`}
                 x={riserX(idx) + 4.5}
@@ -1049,6 +1106,11 @@ export function BuildingTab(props: {
                           className="riser-input"
                           ariaLabel={`Riser ${i + 1} ${k === 'lengthM' ? 'length' : 'width'}`}
                           value={r[k]}
+                          placeholder={
+                            k === 'lengthM' && height.heightM !== null
+                              ? String(height.heightM)
+                              : undefined
+                          }
                           disabled={props.readOnly}
                           onChange={(v) => {
                             if (v !== null && v <= 0) {
@@ -1064,6 +1126,12 @@ export function BuildingTab(props: {
                 ))}
               </tbody>
             </table>
+            <p className="summary-hint building-height">
+              Building height:{' '}
+              {height.heightM !== null
+                ? `${height.heightM} m - the length of a riser left empty`
+                : `- (no height for ${height.missing.length} floor${height.missing.length === 1 ? '' : 's'}: enter the floor heights on Import File or beside the floor names)`}
+            </p>
             {risers.length === 0 && <p className="summary-hint">No busbar risers yet.</p>}
             {!props.readOnly && (
               <button
@@ -1169,7 +1237,11 @@ export function BuildingTab(props: {
                 </div>
                 <dl className="riser-props">
                   <dt>Length :</dt>
-                  <dd>{selectedRiser.lengthM === null ? '-' : `${selectedRiser.lengthM} m`}</dd>
+                  <dd>
+                    {lengthOf(selectedRiser) === null
+                      ? '-'
+                      : `${lengthOf(selectedRiser)} m${selectedRiser.lengthM === null ? ' (building height)' : ''}`}
+                  </dd>
                   <dt>Width :</dt>
                   <dd>{selectedRiser.widthM === null ? '-' : `${selectedRiser.widthM} m`}</dd>
                   <dt>Tap-offs :</dt>

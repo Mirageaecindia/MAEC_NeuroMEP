@@ -7,7 +7,7 @@ import {
   type FeederCost,
   type RiserCost,
 } from '@neuromep/engine';
-import type { ElementResult, Project } from '@neuromep/shared';
+import { withRiserLengths, type ElementResult, type Project } from '@neuromep/shared';
 
 /** What a Cable Size run sends back to the page (WBS 1.7.1). */
 export interface EngineReply {
@@ -24,7 +24,9 @@ export interface EngineReply {
 }
 
 /** The whole Cable Size run (10.2): sizing, every check, results and riser cost. */
-export function engineRun(project: Project): EngineReply {
+export function engineRun(stored: Project): EngineReply {
+  // A riser with no typed length runs at the building height (A-40).
+  const project = withRiserLengths(stored);
   const outcome = cableSize(project);
   const cost = riserCosts(project, outcome.risers);
   const feeders = feederCosts(project, outcome.feeders);
