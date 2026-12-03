@@ -67,18 +67,15 @@ export function copyComponents(
   const originals = elements.filter((e) => wanted.has(e.id));
   const idOf = new Map(originals.map((e) => [e.id, args.newId()]));
   const taken = elements.map((e) => e.tag);
-  const floorCodes = new Map(project.building.floors.map((f) => [f.id, f.code]));
 
   const copies = originals.map((e): Element => {
     const item = itemOfElement(e);
     const rule = item?.tag ?? { pattern: `${e.tag}-{n}`, source: 'proposal' as const };
-    // Onto another floor the copy keeps the original's name with the floor code swapped
-    // (user request 3 Dec 2026: DB-1-A -> DB-2-A); else, or if taken, the next free tag.
-    const fromCode = floorCodes.get(e.floorId);
-    const swapped =
-      fromCode && e.floorId !== floor.id ? swapFloorCode(e.tag, fromCode, floor.code) : null;
-    const free = (t: string) => !taken.some((x) => x.toLowerCase() === t.toLowerCase());
-    const tag = swapped && free(swapped) ? swapped : nextTag(rule, floor.code, taken);
+    // A DB copied onto another floor keeps exactly the same name (and loads) on every floor (user
+    // request 3 Dec 2026, DBs only); every other component, and a copy on the same floor, takes
+    // the next free tag.
+    const sameName = e.kind === 'db' && e.floorId !== floor.id;
+    const tag = sameName ? e.tag : nextTag(rule, floor.code, taken);
     taken.push(tag);
     const linked =
       'fedFromId' in e

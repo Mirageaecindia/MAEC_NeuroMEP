@@ -855,10 +855,10 @@ describe('rotate, copy / paste, Replicate floor, floor names (user request 7 Nov
     await waitFor(() => expect(api.saveProject).toHaveBeenCalled());
     const saved = api.saveProject.mock.calls.at(-1)![0];
     const first = saved.building.floors.find((f) => f.code === '1')!;
-    // Replaced, not added: still two, and the freed tags are used again.
+    // Replaced, not added: still two, and the DBs keep the Ground Floor names (3 Dec 2026).
     expect(saved.model.elements.filter((e) => e.floorId === first.id).map((e) => e.tag)).toEqual([
-      'DB-1-01',
-      'DB-1-02',
+      'DB-GF-01',
+      'DB-GF-02',
     ]);
     expect(saved.model.elements).toHaveLength(4);
   });

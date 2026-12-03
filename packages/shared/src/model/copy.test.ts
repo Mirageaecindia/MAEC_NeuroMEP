@@ -38,7 +38,7 @@ describe('copy / paste and Replicate floor (user request 7 Nov 2026)', () => {
       targetFloorId: first.id,
       newId: sequentialIds('n'),
     });
-    expect(r.elements.map((e) => e.tag)).toEqual(['SMDB-1-01', 'DB-1-01']);
+    expect(r.elements.map((e) => e.tag)).toEqual(['SMDB-1-01', 'DB-GF-01']); // a DB keeps its name
     expect(r.elements.every((e) => e.floorId === first.id && e.version === 0)).toBe(true);
     expect(r.elements[0]!.position).toEqual({ x: 1, y: 2 });
     expect(r.cables).toHaveLength(1);
@@ -50,26 +50,18 @@ describe('copy / paste and Replicate floor (user request 7 Nov 2026)', () => {
     expect(c!.construction).toEqual(p.model.cables[0]!.construction);
   });
 
-  it('keeps the name of a renamed DB with the floor code swapped, and the same loads (3 Dec 2026)', () => {
+  it('a DB keeps exactly its name and loads on another floor; other components take new tags (3 Dec 2026)', () => {
     const { p, first, db } = building();
     const loads = [{ method: 'kw', loadType: '2', kwL1: 4, kwL2: 4, kwL3: 4 }];
-    const named = { ...db, tag: 'DB-GF-KITCHEN', loads } as typeof db;
+    const named = { ...db, tag: 'DB-KITCHEN', loads } as typeof db;
     p.model.elements = p.model.elements.map((e) => (e.id === 'db' ? named : e));
-    const [copy] = copyComponents(p, {
-      ids: ['db'],
+    const r = copyComponents(p, {
+      ids: ['smdb', 'db'],
       targetFloorId: first.id,
       newId: sequentialIds('n'),
     }).elements;
-    expect(copy!.tag).toBe('DB-1-KITCHEN');
-    expect((copy as unknown as { loads: unknown }).loads).toEqual(loads);
-    // Already used on that floor: the next free tag instead.
-    p.model.elements.push({ ...named, id: 'x', tag: 'DB-1-KITCHEN', floorId: first.id });
-    const [again] = copyComponents(p, {
-      ids: ['db'],
-      targetFloorId: first.id,
-      newId: sequentialIds('m'),
-    }).elements;
-    expect(again!.tag).toBe('DB-1-01');
+    expect(r.map((e) => e.tag)).toEqual(['SMDB-1-01', 'DB-KITCHEN']);
+    expect((r[1] as unknown as { loads: unknown }).loads).toEqual(loads);
   });
 
   it('swaps the floor code only where it is a part of its own', () => {
@@ -226,7 +218,7 @@ describe('Clone: a component and its downstream onto a floor (user request 28 No
     });
     expect(r.elements.map((e) => e.tag).sort()).toEqual([
       'DB-1-02',
-      'DB-1-03',
+      'DB-GF-01',
       'ISO-1-01',
       'PHE-1-01',
       'SMDB-1-01',

@@ -184,8 +184,8 @@ export function ReplicateDialog(props: {
       <p>
         Copies the {count} component{count === 1 ? '' : 's'} of your layer
         {layers.length === 1 ? '' : 's'} on {source.name}, with the feeders between them, to the
-        floors you tick - same positions, the same names with this floor's code changed, the same
-        loads. Risers and Cable Size results are not copied.
+        floors you tick - same positions and loads; DBs keep exactly the same names, other
+        components take that floor's next tags. Risers and Cable Size results are not copied.
       </p>
       {typical.length > 0 && (
         <button

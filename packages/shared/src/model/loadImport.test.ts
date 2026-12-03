@@ -79,4 +79,12 @@ describe('#TASK-15 DB loads from Excel (FR-35)', () => {
     expect(plan.matched[0]).toMatchObject({ beforeKw: 0, afterKw: 9, changed: true });
     expect(plan.unmatched).toEqual([{ row: 3, tag: 'DB-UNKNOWN' }]);
   });
+
+  it('fills every DB of that name: replicated floors share one name (3 Dec 2026)', () => {
+    const a = { ...sampleDb('f-1', 'db-a'), tag: 'DB-KITCHEN' };
+    const b = { ...sampleDb('f-2', 'db-b'), tag: 'DB-KITCHEN' };
+    const { rows } = parseLoadSheet(sheet([['DB-KITCHEN', { 'Lighting L1 kW': 2 }]]));
+    const plan = planLoadImport([a, b], rows);
+    expect(plan.matched.map((m) => m.element.id)).toEqual(['db-a', 'db-b']);
+  });
 });

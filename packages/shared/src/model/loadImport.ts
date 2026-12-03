@@ -121,26 +121,28 @@ export interface LoadImportPlan {
 
 /** Matches sheet rows to DBs by tag (any case) and lists what would change (FR-35 preview). */
 export function planLoadImport(elements: readonly Element[], rows: SheetRow[]): LoadImportPlan {
-  const dbs = new Map(
-    elements
-      .filter((e): e is Element & { kind: 'db' } => e.kind === 'db')
-      .map((e) => [e.tag.trim().toLowerCase(), e]),
-  );
+  // DBs replicated onto other floors share one name (3 Dec 2026): a row fills every one of them.
+  const dbs = new Map<string, (Element & { kind: 'db' })[]>();
+  for (const e of elements) {
+    if (e.kind !== 'db') continue;
+    const key = e.tag.trim().toLowerCase();
+    dbs.set(key, [...(dbs.get(key) ?? []), e]);
+  }
   const plan: LoadImportPlan = { matched: [], unmatched: [] };
   for (const r of rows) {
-    const db = dbs.get(r.tag.toLowerCase());
-    if (!db) {
+    const found = dbs.get(r.tag.toLowerCase());
+    if (!found) {
       plan.unmatched.push({ row: r.row, tag: r.tag });
       continue;
     }
-    const changed = JSON.stringify(db.loads) !== JSON.stringify(r.lines);
-    plan.matched.push({
-      element: db,
-      lines: r.lines,
-      beforeKw: totalKw(db.loads),
-      afterKw: totalKw(r.lines),
-      changed,
-    });
+    for (const db of found)
+      plan.matched.push({
+        element: db,
+        lines: r.lines,
+        beforeKw: totalKw(db.loads),
+        afterKw: totalKw(r.lines),
+        changed: JSON.stringify(db.loads) !== JSON.stringify(r.lines),
+      });
   }
   return plan;
 }

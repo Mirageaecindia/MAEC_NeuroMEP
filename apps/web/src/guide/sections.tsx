@@ -484,11 +484,12 @@ export const SECTIONS: GuideSection[] = [
             <Term>Copy / Paste</Term>: Ctrl + C, then Ctrl + V on this floor (2 m away) or on
             another floor chosen in the floor picker - at the same place on the sheet, worked out
             with that floor&apos;s own calibration, so the copies sit where they were drawn even
-            when the plans were calibrated differently. Copies keep every property and load and keep
-            their names with the floor code changed (DB-GF-KITCHEN on floor 5 becomes DB-5-KITCHEN);
-            only when that name is taken, or has no floor code in it, the next free tag of that
-            floor is used. Feeders between copied components are copied; a feeder to a board outside
-            the copy is not, so connect the copy&apos;s supply again.
+            when the plans were calibrated differently. Copies keep every property and load. A{' '}
+            <Term>DB</Term> copied onto another floor keeps exactly the same name (DB-KITCHEN on
+            every floor), so an Excel load sheet row fills every DB of that name; every other
+            component takes the next free tag of that floor. Feeders between copied components are
+            copied; a feeder to a board outside the copy is not, so connect the copy&apos;s supply
+            again.
           </li>
           <li>
             <Term>Replicate floor…</Term> copies all components of your layer on this floor to the
