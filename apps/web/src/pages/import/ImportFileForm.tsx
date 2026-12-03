@@ -26,7 +26,6 @@ import {
   SIZING_LEVELS,
   type SizingCriterion,
   type SizingLevel,
-  plotLoadUnitFor,
 } from '@neuromep/shared';
 import {
   demandFactorsFor,
@@ -92,7 +91,6 @@ function Row(props: {
 export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
   const { project, dispatch, readOnly, errorFor, touch, user } = props;
   const d = project.details;
-  const regionUnit = plotLoadUnitFor(project.calculation.region);
   const c = project.calculation;
   const pack =
     project.rulePackId && project.rulePackVersion
@@ -292,13 +290,8 @@ export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
             <select
               className="pill-input pill-select unit"
               aria-label="Plot load unit"
-              value={regionUnit ?? d.plotLoad.unit}
-              disabled={readOnly || regionUnit !== null}
-              title={
-                regionUnit
-                  ? `Set by the region: Dubai in kW, Abu Dhabi in kVA (${regionUnit} here).`
-                  : undefined
-              }
+              value={d.plotLoad.unit}
+              disabled={readOnly}
               onChange={(e) =>
                 dispatch({
                   type: 'details',
@@ -310,6 +303,33 @@ export function ImportFileForm(props: CardProps & { plans?: ReactNode }) {
               <option value="kVA">KVA</option>
             </select>
           </div>
+          <div className="plot-basis" role="radiogroup" aria-label="Plot load compared">
+            {(
+              [
+                ['connected', 'Connected load'],
+                ['demand', 'Demand load'],
+              ] as const
+            ).map(([basis, label]) => (
+              <label key={basis}>
+                <input
+                  type="radio"
+                  name="plot-basis"
+                  checked={(d.plotLoad.basis ?? 'connected') === basis}
+                  disabled={readOnly}
+                  onChange={() =>
+                    dispatch({ type: 'details', patch: { plotLoad: { ...d.plotLoad, basis } } })
+                  }
+                />{' '}
+                {label}
+              </label>
+            ))}
+          </div>
+          {d.plotLoad.unit === 'kVA' && (
+            <span className="field-hint">
+              kVA: the {d.plotLoad.basis === 'demand' ? 'demand' : 'connected'} load (kW) / 0.9 -
+              the PFC bank keeps the supply side at 0.9 or better.
+            </span>
+          )}
         </Row>
         {site('ambientAirC', 'Ambient Air  Temp (Deg)')}
         {site('ambientSoilC', 'Ambient Soil  Temp (Deg)')}

@@ -235,3 +235,17 @@
   width: 64px;
   display: inline-block;
 }
+
+/* Plot load compared: connected or demand load (3 Dec 2026). */
+.plot-basis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.plot-basis label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}

@@ -1,5 +1,4 @@
 import {
-  plotLoadUnitFor,
   applyRegistryChange,
   type LoadLine,
   ElementSchema,
@@ -223,9 +222,6 @@ export function projectReducer(p: Project, a: ProjectAction): Project {
       return { ...p, site: { ...p.site, altitudeM: a.value } };
     case 'region': {
       const next = { ...p, calculation: { ...p.calculation, region: a.region } };
-      // Plot allocation unit follows the region: Dubai kW, Abu Dhabi kVA (3 Dec 2026).
-      const unit = plotLoadUnitFor(a.region);
-      if (unit) next.details = { ...p.details, plotLoad: { ...p.details.plotLoad, unit } };
       const pack = rulePackForRegion(a.region);
       return pack ? applyRulePackDefaults(next, pack) : next;
     }

@@ -28,7 +28,7 @@ export function completeProject(): Project {
     designStage: 'SD',
     revision: 'A',
     category: 'OFFICE',
-    plotLoad: { value: 2500, unit: 'kVA' },
+    plotLoad: { value: 2500, unit: 'kVA', basis: 'connected' },
   };
   p.site.ambientAirC = { value: 50, source: 'rulepack' };
   p.site.ambientSoilC = { value: 35, source: 'rulepack' };

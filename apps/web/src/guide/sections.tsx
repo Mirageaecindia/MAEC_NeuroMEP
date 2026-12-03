@@ -312,9 +312,11 @@ export const SECTIONS: GuideSection[] = [
         <h3>Project details</h3>
         <p>
           Name, location, client, plot reference, design stage, project category and the{' '}
-          <Term>plot load allocation</Term> (kVA or kW from the utility - the building&apos;s load
-          is compared with it, W2802: in Dubai the total connected load, in Abu Dhabi and other
-          regions the cumulative maximum demand).
+          <Term>plot load allocation</Term> (kVA or kW from the utility - W2802). Below the unit
+          choose <Term>Connected load</Term> (the total connected load, no factors) or{' '}
+          <Term>Demand load</Term> (after the demand factors). In kW that load is compared as it is;
+          in kVA it is divided by 0.9, since the PFC bank keeps the supply side at a power factor of
+          0.9 or better.
         </p>
         <h3>Site conditions</h3>
         <p>
@@ -1343,11 +1345,8 @@ export const SECTIONS: GuideSection[] = [
         <p>
           Each transformer&apos;s maximum demand (kVA) is compared with its rating x the loading
           limit (100 %, or 80 % when ticked on Import File) - warning W2801. The load of the whole
-          project (each load once) is compared with the plot load allocation - W2802: in Dubai the
-          total connected load (TCL) in kW, in Abu Dhabi the cumulative maximum demand in kVA, in
-          other regions the maximum demand in the unit entered. The unit on Import File is set by
-          the region for Dubai and Abu Dhabi. A load without a power factor cannot be put in kVA: it
-          is left out of a kVA check and the right panel says how many.
+          project (each load once) is compared with the plot load allocation - W2802: the connected
+          or demand load chosen on Import File, in kW as it is or in kVA as kW / 0.9.
         </p>
         <CalcButton example="loading" />
       </>

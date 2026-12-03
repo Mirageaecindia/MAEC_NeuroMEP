@@ -19,7 +19,7 @@ export function createEmptyProject(args: { id: string; userId: string; now: stri
       designStage: null,
       revision: '',
       category: null,
-      plotLoad: { value: null, unit: 'kVA' },
+      plotLoad: { value: null, unit: 'kVA', basis: 'connected' },
     },
     site: {
       ambientAirC: untouched(),

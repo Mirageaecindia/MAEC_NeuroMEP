@@ -157,7 +157,12 @@ export const ProjectSchema = z.object({
     designStage: DesignStageSchema.nullable(),
     revision: z.string(),
     category: ProjectCategorySchema.nullable(),
-    plotLoad: z.object({ value: z.number().nullable(), unit: z.enum(['kW', 'kVA']) }),
+    plotLoad: z.object({
+      value: z.number().nullable(),
+      unit: z.enum(['kW', 'kVA']),
+      /** Compared with the allocation (user decision 3 Dec 2026): connected (also when absent) or demand. */
+      basis: z.enum(['connected', 'demand']).optional(),
+    }),
   }),
 
   site: z.object({

@@ -38,25 +38,21 @@ export interface CapacitySummary {
   plot: {
     allocation: number;
     unit: 'kW' | 'kVA';
-    /** What is compared (user request 3 Dec 2026): Dubai the connected load, else the demand. */
+    /** What is compared, chosen on Import File (3 Dec 2026): connected load or demand load. */
     basis: 'connected' | 'demand';
-    /** The compared load (connected or demand) in the allocation's unit. */
+    /** The compared load in the allocation's unit: kW as it is, kVA = kW / 0.9. */
     demand: number;
     over: boolean;
-    /** Loads left out of a kVA comparison because their power factor is missing (never 0). */
-    missingPf: number;
   } | null;
 }
 
 const kva = (kw: number, pf: number | null) => (pf ? kw / pf : null);
 
 /**
- * The plot allocation's unit by region (user request 3 Dec 2026): Dubai (DEWA) in kW, Abu Dhabi
- * in kVA; null = other regions, the unit entered on Import File.
+ * Power factor of a kVA plot check (user decision 3 Dec 2026): the PFC bank holds the supply side
+ * at 0.9 or better whatever the loads are, so the compared kW is divided by 0.9.
  */
-export function plotLoadUnitFor(region: string | null | undefined): 'kW' | 'kVA' | null {
-  return region === 'dubai' ? 'kW' : region === 'abu-dhabi' ? 'kVA' : null;
-}
+export const PLOT_KVA_POWER_FACTOR = 0.9;
 
 /**
  * The project's top-level items: each load counted once. A load reaches the transformers through
@@ -77,9 +73,7 @@ function topLevel(project: Pick<Project, 'model'>) {
 }
 
 export function capacitySummary(
-  project: Pick<Project, 'model' | 'details'> & {
-    calculation?: { region: Project['calculation']['region'] };
-  },
+  project: Pick<Project, 'model' | 'details'>,
   summaries: ReadonlyMap<string, LoadSummary>,
   options: { limitPct: number; defaultPf: number | null },
 ): CapacitySummary {
@@ -120,21 +114,12 @@ export function capacitySummary(
   });
   const installed = transformers.reduce((t, x) => t + (x.ratingKva ?? 0), 0);
 
-  const entered = project.details.plotLoad;
-  const p = { ...entered, unit: plotLoadUnitFor(project.calculation?.region) ?? entered.unit };
+  const p = project.details.plotLoad;
   const plotKva = p.value === null ? null : p.unit === 'kVA' ? p.value : kva(p.value, defaultPf);
-  // Dubai: the total connected load must stay within the allocation; Abu Dhabi and other regions:
-  // the cumulative maximum demand (user request 3 Dec 2026).
-  const basis = project.calculation?.region === 'dubai' ? 'connected' : 'demand';
-  const connectedKw = sum((s) => s.connectedKw);
-  const plotDemand =
-    basis === 'connected'
-      ? p.unit === 'kW'
-        ? connectedKw
-        : connectedKva
-      : p.unit === 'kW'
-        ? demandKw
-        : demandKva;
+  // Connected or demand load as chosen on Import File; kVA = that kW / 0.9 (3 Dec 2026).
+  const basis = p.basis ?? 'connected';
+  const comparedKw = basis === 'connected' ? sum((s) => s.connectedKw) : demandKw;
+  const plotDemand = p.unit === 'kW' ? comparedKw : comparedKw / PLOT_KVA_POWER_FACTOR;
   const allowableKva = installed > 0 ? (installed * limitPct) / 100 : plotKva;
   const base = installed > 0 ? installed : plotKva;
   return {
@@ -155,7 +140,6 @@ export function capacitySummary(
             basis,
             demand: plotDemand,
             over: plotDemand > p.value,
-            missingPf: p.unit === 'kVA' ? tops.filter((s) => !s.pf && s.connectedKw > 0).length : 0,
           },
   };
 }
