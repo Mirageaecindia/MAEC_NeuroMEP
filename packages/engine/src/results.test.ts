@@ -225,7 +225,7 @@ describe('Building tab Cost reasons (5 Nov 2026)', () => {
     expect(cost.risers.map((r) => r.reasons)).toEqual([
       [
         'Riser 1 feeds no boards: click a board on a floor to connect it to a tap-off of this riser.',
-        'Riser 1 has no length: enter it in Riser Design.',
+        'Riser 1 has no length: type it in Busbar Riser Design, or give every floor a height (building height).',
       ],
     ]);
   });

@@ -177,7 +177,10 @@ export function checkNetworkFeeders(
         `Riser ${n} feeds no boards: click a board on a floor to connect it to a tap-off of this riser.`,
       );
     }
-    if (!r.lengthM) missing.push(`Riser ${n} has no length: type it in Busbar Riser Design, or give every floor a height (building height).`);
+    if (!r.lengthM)
+      missing.push(
+        `Riser ${n} has no length: type it in Busbar Riser Design, or give every floor a height (building height).`,
+      );
     if (!maker) {
       missing.push(
         'No busbar manufacturer chosen: choose it on Import File (Busbar Manufacturer).',

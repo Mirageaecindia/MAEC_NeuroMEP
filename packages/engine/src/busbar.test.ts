@@ -181,7 +181,7 @@ describe('#TASK-22 riser and busbar edge cases', () => {
     const noLength = riserBuilding();
     noLength.project.model.risers[0]!.lengthM = null;
     expect(checkNetworkFeeders(noLength.project).risers[0]!.notes).toEqual([
-      'Riser 1 has no length: enter it in Riser Design.',
+      'Riser 1 has no length: type it in Busbar Riser Design, or give every floor a height (building height).',
     ]);
     // Everything missing at once is listed together, not one reason at a time.
     const bare = riserBuilding();
@@ -193,7 +193,7 @@ describe('#TASK-22 riser and busbar edge cases', () => {
     };
     expect(checkNetworkFeeders(bare.project).risers[0]!.notes).toEqual([
       'Riser 1 has no source: click the riser in the diagram to choose the transformer, LV panel or MDB that feeds it.',
-      'Riser 1 has no length: enter it in Riser Design.',
+      'Riser 1 has no length: type it in Busbar Riser Design, or give every floor a height (building height).',
       'No busbar manufacturer chosen: choose it on Import File (Busbar Manufacturer).',
     ]);
     const huge = riserBuilding();
